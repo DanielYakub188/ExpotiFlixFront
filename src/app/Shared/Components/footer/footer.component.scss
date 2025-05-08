@@ -1,0 +1,10 @@
+.footer-toolbar {
+  width: 100%;
+  height: 56px; /* altura típica de toolbar */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background-color: #2d0a48; /* fondo oscuro */
+  color: white; /* color de texto blanco */
+}

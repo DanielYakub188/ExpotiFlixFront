@@ -1,0 +1,25 @@
+mat-toolbar
+{
+    display:flex;
+    justify-content:space-between;
+    background-color:var(--personal-background-header-footer);
+    align-content:center;
+    padding-left:6%;
+    padding-right:3%
+}
+mat-toolbar a
+{
+    border-radius:15px;
+}
+.logodiv
+{
+    width:20%;
+    display:flex;
+    gap:25px;
+}
+.logo
+{
+    height:2vw;
+    width:2.2vw;
+    font-size:2em;
+}

@@ -1,1 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
+background-color: var(--personal-background-color);}
+:root
+{
+    --personal-background-color:#2d0e58;
+    --personal-background-header-footer:#2d0a48;
+}

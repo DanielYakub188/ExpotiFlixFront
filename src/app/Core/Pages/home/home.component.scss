@@ -1,0 +1,54 @@
+/* Establecemos el color de fondo utilizando el color principal de Material (morado) */  
+  .home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--primary-color);  /* Fondo morado */
+    width: 100%;  /* Ocupa todo el ancho */
+    min-height: 100vh;  /* Altura mínima de la pantalla */
+    padding: 10px;  /* Padding para mantener espacio */
+  }
+  
+  .home-card {
+    width: 100%;
+    max-width: 800px;  /* Ancho máximo para la tarjeta */
+    min-width: 300px;  /* Ancho mínimo para la tarjeta */
+    padding: 20px;
+    background-color: #ffffff;  /* Fondo blanco para la tarjeta */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Sombra sutil */
+  }
+  
+  mat-card-header {
+    background-color: var(--primary-color);  /* Tono morado de fondo en el header */
+    color: #ffffff;  /* Color blanco para el texto del título */
+  }
+  
+  mat-card-title {
+    font-size: 1.5rem;
+    color: #ffffff;  /* Blanco en el título */
+    text-align: center;
+  }
+  
+  mat-card-content {
+    text-align: center;
+    font-size: 1rem;
+    color: #333333;  /* Texto en gris oscuro para contraste */
+  }
+  
+  @media screen and (max-width: 600px) {
+    .home-card {
+      padding: 15px;
+      width: 100%;
+      max-width: none;  /* Sin restricción de máximo ancho */
+    }
+  
+    mat-card-title {
+      font-size: 1.2rem;  /* Ajuste de tamaño de texto para pantallas pequeñas */
+    }
+  
+    mat-card-content {
+      font-size: 0.9rem;  /* Ajuste de tamaño de texto */
+    }
+  }
+  

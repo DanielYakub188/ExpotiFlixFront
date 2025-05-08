@@ -1,0 +1,86 @@
+/* Estilo para la página de privacidad */
+.privacy-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #2a0e52; /* Fondo morado oscuro */
+    min-height: 100vh;
+  }
+  
+  /* Estilo de la tarjeta que contiene el contenido */
+  .privacy-card {
+    width: 100%;
+    max-width: 600px; /* Hacemos la tarjeta más pequeña */
+    padding: 16px; /* Reducimos el padding para que sea más compacto */
+    background: #ffffff; /* Fondo blanco para la tarjeta */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Título de la tarjeta */
+  .privacy-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem; /* Hacemos el tamaño del título un poco más pequeño */
+    color: #9a4eaf; /* Color morado claro para el título */
+    text-align: center;
+  }
+  
+  .privacy-title mat-icon {
+    margin-right: 10px;
+    color: #9a4eaf; /* Icono morado claro */
+  }
+  
+  /* Estilo del contenido */
+  .privacy-content {
+    font-size: 0.9rem; /* Reducimos el tamaño de la fuente del contenido */
+    line-height: 1.5;
+    color: #333333;
+  }
+  
+  .privacy-content p {
+    margin-bottom: 1rem; /* Reducimos el espacio entre los párrafos */
+  }
+  
+  .privacy-content h2 {
+    color: #9a4eaf; /* Color morado claro para los subtítulos */
+    font-size: 1.3rem; /* Reducimos el tamaño de los subtítulos */
+    margin-top: 1.2rem; /* Ajustamos el margen superior */
+  }
+  
+  .privacy-content a {
+    color: #9a4eaf; /* Enlaces en color morado claro */
+    text-decoration: none;
+  }
+  
+  .privacy-content a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Estilo para el botón de regresar al inicio */
+  mat-card-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px; /* Reducimos el margen superior para que el botón no quede tan separado */
+  }
+  
+  button {
+    padding: 10px 20px; /* Reducimos el padding del botón */
+    background-color: #9a4eaf; /* Morado claro para el botón */
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #521e78; /* Morado más oscuro cuando se pasa el mouse */
+  }
+  
+  mat-divider {
+    margin: 20px 0;
+    border-color: #9a4eaf; /* Color morado para los divisores */
+  }
+  

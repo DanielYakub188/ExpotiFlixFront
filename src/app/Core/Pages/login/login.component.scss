@@ -1,0 +1,45 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    background: var(--personal-background-color);
+    min-height: 84vh;
+  }
+  mat-card-title
+  {
+    mat-icon
+    {
+        color: gold;
+    }
+    font-size:1.5vw;
+    color:white;
+    margin-bottom:10px;
+  }
+  mat-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    gap:5px;
+    background: #2d0a48;
+    color: white;
+    border-radius: 15px;
+  }
+  
+  .full-width {
+    width: 100%;
+    color:red;
+    margin-bottom: 0px;
+  }
+  button
+  {
+    transition:1.3s;
+  }
+  button[disabled] {
+    color: red !important;
+  }
+  
+  button:not([disabled]) {
+    color: white !important;
+    background-color:rgb(25, 104, 25)
+  }
