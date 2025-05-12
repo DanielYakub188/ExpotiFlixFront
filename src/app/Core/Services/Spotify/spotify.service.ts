@@ -1,30 +1,42 @@
+//Token
+//1. AUTORIZAR: login.component.ts
+//2. Token : spotify.service.ts
+//3. Recoger Observable: spotify-callback.component.ts
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+
+//Imports especificos para realizar la tarea de recoger el TOKEN
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SpotifyService {
 
-//Datos y Credeciales, Obtener en DashBoard de Spotify Developers
-public credenciales = 
-{
-  clientId: '76015d073195471d9659c8692e581274', 
-  clientSecret: 'b41c1d527c1c409595a9cd8e1d1c7d89',
-  accessToken: ''   //Se tiene que renovar cada cierto tiempo
-}
+//0. Datos y Credeciales, Obtener en DashBoard de Spotify Developers
+clientId = '76015d073195471d9659c8692e581274';
+url = 'https://accounts.spotify.com/api/token'
+redirectURL = 'http://127.0.0.1:4200/Callback'
 
-//Agarrar las credenciales de usuario
-public poolURLS = 
-{
-  authorize: '',
-  refreshAccessToken: 'https://accounts.spotify.com/api/token'
-}
+//1. Encabezado de la petición : 
+headers = new HttpHeaders({'Content-Type':'application/x-www-form-urlencoded'})
 
-
+//2. Traigo en el constructor todos los metodos HttpClient
 constructor(private _http: HttpClient) 
+{}
+//3. Realizar la petición Get para traer los datos
+getData(code: string, codeVerifier:string): Observable<any>
 {
+  //3.1 Lo que llevará el cuerpo de la petición
+  const body = new HttpParams()
+  .set('code',code)
+  .set('redirect_url',this.redirectURL)
+  .set('grant_type', 'authorization_code')
+  .set('client_id', this.clientId)
+  .set('code_verifier', codeVerifier)
 
+  //Devuelvo como observable lo recogido mediante una petición POST
+  return this._http.post(this.url,body,{headers:this.headers})
 }
 
 }

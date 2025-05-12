@@ -5,10 +5,10 @@ import { PrivacyComponent } from './Core/Pages/privacy/privacy.component';
 import { SpotifyCallbackComponent } from './Core/Services/Spotify/spotify-callback/spotify-callback.component';
 export const routes: Routes = 
 [
+    {path: '', redirectTo: '/Home', pathMatch: 'full'},
     {path: 'Home', component: HomeComponent },
     {path: 'Privacy', component:PrivacyComponent},
     {path: 'Login', component: LoginComponent},
     {path: 'Callback', component: SpotifyCallbackComponent},
-    {path: '', redirectTo: '/Home', pathMatch: 'full'},
     // Ejemplo {path: 'detail/:id', component: HeroDetailComponent },
 ];

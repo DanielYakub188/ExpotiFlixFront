@@ -1,3 +1,7 @@
+//Autorizar
+//1. AUTORIZAR: login.component.ts
+//2. Token : spotify.service.ts
+//3. Recoger Observable: spotify-callback.component.ts
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -46,6 +50,10 @@ export class LoginComponent {
  {
   alert('Autorizacion en curso');
   
+  //En este archivo, realizaré la autorización, 
+  //luego mas adelante en spotify.service.ts recogeré el token
+
+  //Para hacer esto seguiré el siguiente tutorial:
   //Codigo del tutorial Daniel mccdannsayles https://danielmccannsayles.medium.com/angular-tutorial-spotify-oauth2-authorization-code-flow-with-pkce-bbe9ecc3680a
   const generated_state: string = randomString(16)
   const codeVerifier: string = randomString(128)  //Estado generado y verificador del codigo
@@ -63,7 +71,7 @@ export class LoginComponent {
   localStorage.setItem('auth-state', generated_state)
   localStorage.setItem('code-verifier', codeVerifier)
 
-  //Authorization Link
+  //Authorization Link    
   const baseURL: string = 'https://accounts.spotify.com/en/authorize?'
   const paramObject = {
   response_type: 'code',
