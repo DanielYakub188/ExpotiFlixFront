@@ -5,7 +5,12 @@
       </mat-card-header>
       <mat-card-content>
         <p>Home works!</p>
+        <!------>
+        <div *ngIf="userAuthenticated">
+          <pre>{{authObject | json}}</pre>
+        </div>
+        <!------>
       </mat-card-content>
     </mat-card>
-  </div>
+</div>
   
