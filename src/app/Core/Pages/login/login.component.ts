@@ -6,6 +6,20 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule,Validators,FormGroup,FormControl} from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 
+
+import * as shajs from 'sha.js';  //Importamos las librerias para realizar el cifrado y
+import { HttpParams } from '@angular/common/http';
+
+//Funcion para generar un String aleatorio
+function randomString (length: number) {
+  const chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  var result = ''
+  for (var i = length; i > 0; --i)
+    result += chars[Math.floor(Math.random() * chars.length)]
+  return result
+}
+//Fin Funcion generar String
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -22,39 +36,52 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class LoginComponent {
 
-  //Formulario Login FormGroup
-  FormularioLogin = new FormGroup({
-    usuario: new FormControl('',[Validators.required, Validators.email]),
-    password: new FormControl('',Validators.required)
-  });
-
-  //Datos del Login
-  LoginDatos : 
-  {
-    usuario: string,
-    password: string
-  } | any;
-
-
-  Enviar()
-  {
-    if(this.FormularioLogin.valid) //Si el formulario es valido...
-      {
-        
-        console.log(this.FormularioLogin.value); 
-
-        //Introduzco los datos a los datos del login
-        this.LoginDatos =   
-        {
-          usuario: this.FormularioLogin.get('usuario')?.value,
-          password: this.FormularioLogin.get('password')?.value
-        }
+  //Variables de la APP de Spotify developer
+  IdDeCliente:string = '76015d073195471d9659c8692e581274';
+  UrlDeRedireccion:string='http://127.0.0.1:4200/Callback';
 
 
 
-        this.FormularioLogin.reset(); //Reinicio el formulario
+ onAuthClick()
+ {
+  alert('Autorizacion en curso');
+  
+  //Codigo del tutorial Daniel mccdannsayles https://danielmccannsayles.medium.com/angular-tutorial-spotify-oauth2-authorization-code-flow-with-pkce-bbe9ecc3680a
+  const generated_state: string = randomString(16)
+  const codeVerifier: string = randomString(128)  //Estado generado y verificador del codigo
 
-      }
+  var codeVerifierHash = shajs.default('sha256')
+  .update(codeVerifier)
+  .digest()
+  .toString('base64')
+
+  const codeChallenge = codeVerifierHash
+  .replace(/=+$/, '')
+  .replace(/\+/g, '-')
+  .replace(/\//g, '_')
+
+  localStorage.setItem('auth-state', generated_state)
+  localStorage.setItem('code-verifier', codeVerifier)
+
+  //Authorization Link
+  const baseURL: string = 'https://accounts.spotify.com/en/authorize?'
+  const paramObject = {
+  response_type: 'code',
+  //TODO: replace this w/ your client_id from the spotify developer page  
+  client_id: this.IdDeCliente,
+  scope: 'user-read-private user-read-email',
+  redirect_uri: this.UrlDeRedireccion, 
+  state: generated_state,
+  code_challenge: codeChallenge,
+  code_challenge_method: 'S256'
   }
+  const paramString = new HttpParams({ fromObject: paramObject }).toString()
+  const authLink = baseURL + paramString
+  window.location.href = authLink
+
+  console.log(paramString);
+  console.log(baseURL);
+  console.log(authLink);  //Veo el resultado por consola.
+}
 
 }

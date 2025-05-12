@@ -6,24 +6,9 @@
         Inicia Sesión en ExpotiFlix  
         <mat-icon matSuffix color="primary">person</mat-icon>
     </mat-card-title>
-  
-      <form [formGroup]="FormularioLogin" (ngSubmit)="Enviar()"> <!--Formulario Login-->
-
-        <mat-form-field color="primary" class="full-width">
-          <mat-label>Correo / Usuario</mat-label>
-          <input matInput placeholder="usuario@email.com" type="text" formControlName="usuario" /> <!--Input Usuario / Email-->
-          <mat-icon matSuffix color="primary">person</mat-icon>
-        </mat-form-field>
-  
-        <mat-form-field color="primary" class="full-width">
-          <mat-label>Password</mat-label>
-          <input matInput placeholder="*****" type="password" formControlName="password"/> <!--Input Usuario Contraseña-->
-          <mat-icon matSuffix color="primary">lock</mat-icon>
-        </mat-form-field>
-  
         <!--Boton de envio-->
-        <button mat-raised-button color="green" [disabled]="FormularioLogin.invalid" class="full-width">Iniciar Sesión</button>
+        <button mat-raised-button color="primary" class="full-width" (click)="onAuthClick()" >Iniciar Sesión</button>
        
-      </form>
+  
     </mat-card>
 </div>

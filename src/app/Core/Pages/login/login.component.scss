@@ -28,18 +28,16 @@
   
   .full-width {
     width: 100%;
-    color:red;
+    color:gold;
     margin-bottom: 0px;
+    height:7rem;
   }
   button
   {
     transition:1.3s;
   }
-  button[disabled] {
-    color: red !important;
-  }
-  
-  button:not([disabled]) {
-    color: white !important;
-    background-color:rgb(25, 104, 25)
+  button:hover
+  {
+    transform: scale(1.07);
+    background-color:#400f65;
   }
