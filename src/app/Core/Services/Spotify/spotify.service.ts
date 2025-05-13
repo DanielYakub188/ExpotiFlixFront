@@ -30,7 +30,7 @@ getData(code: string, codeVerifier:string): Observable<any>
   //3.1 Lo que llevará el cuerpo de la petición
   const body = new HttpParams()
   .set('code',code)
-  .set('redirect_url',this.redirectURL)
+  .set('redirect_uri',this.redirectURL)
   .set('grant_type', 'authorization_code')
   .set('client_id', this.clientId)
   .set('code_verifier', codeVerifier)

@@ -29,6 +29,12 @@ export class SpotifyCallbackComponent {
     const returnedState = returnedData.get('state')
     const returnedCode = returnedData.get('code')
 
+    console.log(previousState)
+    console.log(previousCodeVerifier)
+
+    console.log(returnedData)
+    console.log(returnedState)
+    console.log(returnedCode)
     //Condicion 1
     if
     (

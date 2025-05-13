@@ -3,10 +3,12 @@ import { HomeComponent } from './Core/Pages/home/home.component';
 import { LoginComponent } from './Core/Pages/login/login.component';
 import { PrivacyComponent } from './Core/Pages/privacy/privacy.component';
 import { SpotifyCallbackComponent } from './Core/Services/Spotify/spotify-callback/spotify-callback.component';
+import { SearchComponent } from './Core/Pages/search/search.component';
 export const routes: Routes = 
 [
     {path: '', redirectTo: '/Home', pathMatch: 'full'},
     {path: 'Home', component: HomeComponent },
+    {path: 'Search', component:SearchComponent},
     {path: 'Privacy', component:PrivacyComponent},
     {path: 'Login', component: LoginComponent},
     {path: 'Callback', component: SpotifyCallbackComponent},

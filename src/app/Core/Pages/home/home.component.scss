@@ -1,3 +1,6 @@
+
+
+
 /* Establecemos el color de fondo utilizando el color principal de Material (morado) */  
   .home-container {
     display: flex;
@@ -30,6 +33,7 @@
   mat-card-header {
     background-color: var(--primary-color);  /* Tono morado de fondo en el header */
     color: #ffffff;  /* Color blanco para el texto del título */
+    display:flex;
   }
   
   mat-card-title {

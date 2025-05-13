@@ -72,7 +72,7 @@ export class LoginComponent {
   localStorage.setItem('code-verifier', codeVerifier)
 
   //Authorization Link    
-  const baseURL: string = 'https://accounts.spotify.com/en/authorize?'
+  const baseURL: string = 'https://accounts.spotify.com/authorize?'
   const paramObject = {
   response_type: 'code',
   //TODO: replace this w/ your client_id from the spotify developer page  
@@ -85,11 +85,12 @@ export class LoginComponent {
   }
   const paramString = new HttpParams({ fromObject: paramObject }).toString()
   const authLink = baseURL + paramString
-  window.location.href = authLink
-
+  
   console.log(paramString);
   console.log(baseURL);
   console.log(authLink);  //Veo el resultado por consola.
+  window.location.href = authLink
+
 }
 
 }
