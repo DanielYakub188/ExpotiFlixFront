@@ -1,29 +1,50 @@
 <div class="home-container">
     <mat-card class="home-card">
         <mat-card-header>
-            <mat-card-title>Search : </mat-card-title>
+            <mat-card-title>Busqueda : </mat-card-title>
 
 
             <!--INPUT-->
+        <div id="Search">
             <mat-form-field class="example-full-width">
                 <mat-label>¿Que deseas reproducir?</mat-label>
-                <input matInput placeholder=".........">
+                <input [(ngModel)]="searchText" matInput [value]="searchText" placeholder="Buscar...">
+                <!--Boton Busqueda-->
+                <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="buscar()">
+                    <mat-icon>search</mat-icon>
+                </button>
+                <!--Boton Busqueda-->
+                <!--Boton Borrado-->
+                <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="borrarTexto()">
+                    <mat-icon>close</mat-icon>
+                </button>
+                <!--Boton Borrado-->
             </mat-form-field>
+            
             <!--INPUT-->
             <!--Select-->
-            <mat-form-field>
-                <mat-label>Tracks, Albums, </mat-label>
-                <mat-select>
-                    <mat-option value="one">First option</mat-option>
+            <mat-form-field class="select">
+                <mat-label>Tracks, Albums... </mat-label>
+                <mat-select [(ngModel)]="OpcionElegida">
+                    <mat-option *ngFor="let opcion of Opciones" [value]="opcion">{{opcion}}</mat-option>
                 </mat-select>
             </mat-form-field>
             <!--Select-->
+        </div>
         </mat-card-header>
 
         <mat-card-content>
+            <!--RESULTADOS-->
             <p>Search works!</p>
             <!------>
+            <br>
+            <div *ngFor="let album of results">
+                <h3>{{album.name}}</h3>
+                <p>Artista: {{album.artists[0]?.name}}</p>
+                <img *ngIf="album.images.length" [src]="album.images[0].url" width="200"/>
+            </div>
             <!------>
+            <!--RESULTADOS-->
         </mat-card-content>
     </mat-card>
 </div>

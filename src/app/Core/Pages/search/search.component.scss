@@ -1,62 +1,116 @@
-/* Establecemos el color de fondo utilizando el color principal de Material (morado) */  
-  .home-container {
+//Encabezado busqueda
+//Encabezado y busqueda
+mat-card-header {
+    width: 80%;
+    height:4.5rem;
+    background-color: var(--primary-color);
+    box-shadow: 0px 1px  hsl(0, 0%, 0%);
+    /* Tono morado de fondo en el header */
+    color: #ffffff;
+    /* Color blanco para el texto del título */
+    display: flex;
+    gap: 15px;
+    border-radius: 5px;
+    padding-left: 3rem;
+}
+
+.example-full-width {
+    width: 70%;
+}
+
+.select {
+    width: 30%;
+}
+
+.selectSel {
+    background-color: rgb(234, 231, 231);
+}
+
+mat-card-title {
+    font-size: 1.7rem;
+    color: #ffffff;
+    /* Blanco en el título */
+    text-align: center;
+    margin-top: 8%;
+}
+
+#botonClear {
+    border-radius: 35px;
+    border-width: 1px;margin-right:5px;
+}
+
+#botonClear:focus {transform:scale(0.93)}
+
+#Search {
+    margin-left: 0rem;
+    width: 65%;
+    height: 55%;
+    background-color: #ffffff;
+    border-radius: 14px;
+    transform: scale(0.93)
+}
+
+//M
+/* Establecemos el color de fondo utilizando el color principal de Material (morado) */
+.home-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--primary-color);  /* Fondo morado */
-    width: 100%;  /* Ocupa todo el ancho */
-    min-height: 100vh;  /* Altura mínima de la pantalla */
-    padding: 10px;  /* Padding para mantener espacio */
-    
-    padding-top:25px;
-  
-  }
-  p 
-  {
-    color:white;
-  }
-  .home-card {
+    background-color: var(--primary-color);
+    /* Fondo morado */
     width: 100%;
-    max-width: 85vw;  /* Ancho máximo para la tarjeta */
-    min-width: 300px;  /* Ancho mínimo para la tarjeta */
-    height:100vh;
+    /* Ocupa todo el ancho */
+    min-height: 100vh;
+    /* Altura mínima de la pantalla */
+    padding: 10px;
+    /* Padding para mantener espacio */
+
+    padding-top: 25px;
+
+}
+
+p {
+    color: white;
+}
+
+.home-card {
+    width: 100%;
+    max-width: 85vw;
+    /* Ancho máximo para la tarjeta */
+    min-width: 300px;
+    /* Ancho mínimo para la tarjeta */
+    height: 100vh;
     padding: 20px;
-    background-color: var( --personal-background-div-color);  /* Fondo blanco para la tarjeta */
-    color:gold;
+    background-color: var(--personal-background-div-color);
+    /* Fondo blanco para la tarjeta */
+    color: gold;
     border-radius: 8px;
-    box-shadow: 4px 4px 7px 8px rgba(0, 0, 0, 0.3);  /* Sombra sutil */
-  }
-  
-  mat-card-header {
-    background-color: var(--personal-background-search-color);  /* Tono morado de fondo en el header */
-    color: #ffffff;  /* Color blanco para el texto del título */
-  }
-  
-  mat-card-title {
-    font-size: 1.5rem;
-    color: #ffffff;  /* Blanco en el título */
-    text-align: center;
-  }
-  
-  mat-card-content {
+    box-shadow: 4px 4px 7px 8px rgba(0, 0, 0, 0.3);
+    /* Sombra sutil */
+}
+
+mat-card-content {
     text-align: center;
     font-size: 1rem;
-    color: #333333;  /* Texto en gris oscuro para contraste */
-  }
-  
-  @media screen and (max-width: 600px) {
+    color: #333333;
+    /* Texto en gris oscuro para contraste */
+}
+
+@media screen and (max-width: 600px) {
     .home-card {
-      padding: 15px;
-      width: 100%;
-      max-width: none;  /* Sin restricción de máximo ancho */
+        padding: 15px;
+        width: 100%;
+        max-width: none;
+        /* Sin restricción de máximo ancho */
     }
-  
+
     mat-card-title {
-      font-size: 1.2rem;  /* Ajuste de tamaño de texto para pantallas pequeñas */
+        font-size: 1.2rem;
+        /* Ajuste de tamaño de texto para pantallas pequeñas */
     }
-  
+
     mat-card-content {
-      font-size: 0.9rem;  /* Ajuste de tamaño de texto */
+        font-size: 0.9rem;
+        /* Ajuste de tamaño de texto */
     }
-  }
-  
+}

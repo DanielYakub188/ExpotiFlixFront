@@ -17,7 +17,7 @@ export class SpotifyService {
 clientId = '76015d073195471d9659c8692e581274';
 url = 'https://accounts.spotify.com/api/token'
 redirectURL = 'http://127.0.0.1:4200/Callback'
-
+token=''
 //1. Encabezado de la petición : 
 headers = new HttpHeaders({'Content-Type':'application/x-www-form-urlencoded'})
 
@@ -25,18 +25,39 @@ headers = new HttpHeaders({'Content-Type':'application/x-www-form-urlencoded'})
 constructor(private _http: HttpClient) 
 {}
 //3. Realizar la petición Get para traer los datos
-getData(code: string, codeVerifier:string): Observable<any>
-{
-  //3.1 Lo que llevará el cuerpo de la petición
-  const body = new HttpParams()
-  .set('code',code)
-  .set('redirect_uri',this.redirectURL)
-  .set('grant_type', 'authorization_code')
-  .set('client_id', this.clientId)
-  .set('code_verifier', codeVerifier)
+  getData(code: string, codeVerifier:string): Observable<any>
+  {
+    //3.1 Lo que llevará el cuerpo de la petición
+    const body = new HttpParams()
+    .set('code',code)
+    .set('redirect_uri',this.redirectURL)
+    .set('grant_type', 'authorization_code')
+    .set('client_id', this.clientId)
+    .set('code_verifier', codeVerifier)
 
-  //Devuelvo como observable lo recogido mediante una petición POST
-  return this._http.post(this.url,body,{headers:this.headers})
+    //Devuelvo como observable lo recogido mediante una petición POST
+    return this._http.post(this.url,body,{headers:this.headers})
+  }
+
+buscarAlbums(query: string): Observable<any> {
+  let tokenTemp = localStorage.getItem('Auth_Token');
+
+  if (!tokenTemp) {
+    throw new Error('Token de autenticación no encontrado en localStorage.');
+  }
+
+  // Elimina posibles comillas al inicio/final
+  tokenTemp = tokenTemp.replace(/^"|"$/g, '');
+
+  console.log(`Token usado para búsqueda de álbumes: ${tokenTemp}`);
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${tokenTemp}`
+  });
+
+  const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=album`;
+
+  return this._http.get(url, { headers });
 }
 
 }

@@ -23,3 +23,15 @@ mat-toolbar a
     width:2.2vw;
     font-size:2em;
 }
+
+@media screen and (max-width: 600px) {
+   a {
+    transform:scale(0.9);
+    gap:0px;
+    margin-left:0px;
+   }
+   mat-toolbar
+   {
+    padding-left:0%;
+   }
+}

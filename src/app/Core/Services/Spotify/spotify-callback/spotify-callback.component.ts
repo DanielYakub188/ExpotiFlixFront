@@ -55,6 +55,9 @@ export class SpotifyCallbackComponent {
           next: result=>{
             console.log(result)
             localStorage.setItem('auth_object',JSON.stringify(result)) //Devuelvo el objeto como un JSON
+            localStorage.setItem('Auth_Token',JSON.stringify(result.access_token)) //Guardo mi propio token
+            localStorage.setItem('Refresh_Token',JSON.stringify(result.refresh_token)) 
+            console.log(localStorage.getItem('Auth_Token'))
           },//Fin Nexxt
           complete: () =>{
 
