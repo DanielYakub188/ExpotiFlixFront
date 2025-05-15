@@ -1,1 +1,22 @@
-<p>album-card works!</p>
+<div id="Slider">
+    <h1>Álbumes:</h1>
+
+    <div id="albumslider">
+        <!--Albums buscados-->
+        <mat-card class="albumCard" *ngFor="let album of albums">
+
+            <img mat-card-lg-image *ngIf="album.images.length" [src]="album.images[0].url"/>
+            <mat-card-content>
+                <h4>{{album.name}}</h4> 
+            </mat-card-content>
+
+            <mat-card-footer><p> {{album.release_date | date: 'yyyy'}} </p> • <p> {{album.artists[0]?.name}} </p></mat-card-footer>
+
+        </mat-card>
+
+        <!--Albums buscados-->
+
+       
+       
+    </div>
+</div>

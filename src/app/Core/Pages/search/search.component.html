@@ -5,46 +5,45 @@
 
 
             <!--INPUT-->
-        <div id="Search">
-            <mat-form-field class="example-full-width">
-                <mat-label>¿Que deseas reproducir?</mat-label>
-                <input [(ngModel)]="searchText" matInput [value]="searchText" placeholder="Buscar...">
-                <!--Boton Busqueda-->
-                <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="buscar()">
-                    <mat-icon>search</mat-icon>
-                </button>
-                <!--Boton Busqueda-->
-                <!--Boton Borrado-->
-                <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="borrarTexto()">
-                    <mat-icon>close</mat-icon>
-                </button>
-                <!--Boton Borrado-->
-            </mat-form-field>
-            
-            <!--INPUT-->
-            <!--Select-->
-            <mat-form-field class="select">
-                <mat-label>Tracks, Albums... </mat-label>
-                <mat-select [(ngModel)]="OpcionElegida">
-                    <mat-option *ngFor="let opcion of Opciones" [value]="opcion">{{opcion}}</mat-option>
-                </mat-select>
-            </mat-form-field>
-            <!--Select-->
-        </div>
+            <div id="Search">
+                <mat-form-field class="example-full-width">
+                    <mat-label>¿Que deseas reproducir?</mat-label>
+                    <input [(ngModel)]="searchText" matInput [value]="searchText" placeholder="Buscar...">
+                    <!--Boton Busqueda-->
+                    <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="buscar()">
+                        <mat-icon>search</mat-icon>
+                    </button>
+                    <!--Boton Busqueda-->
+                    <!--Boton Borrado-->
+                    <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="borrarTexto()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                    <!--Boton Borrado-->
+                </mat-form-field>
+
+                <!--INPUT-->
+                <!--Select-->
+                <mat-form-field class="select">
+                    <mat-label>Tracks, Albums... </mat-label>
+                    <mat-select [(ngModel)]="OpcionElegida">
+                        <mat-option *ngFor="let opcion of Opciones" [value]="opcion">{{opcion}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <!--Select-->
+            </div>
         </mat-card-header>
 
         <mat-card-content>
-            <!--RESULTADOS-->
-            <p>Search works!</p>
-            <!------>
-            <br>
-            <div *ngFor="let album of results">
-                <h3>{{album.name}}</h3>
-                <p>Artista: {{album.artists[0]?.name}}</p>
-                <img *ngIf="album.images.length" [src]="album.images[0].url" width="200"/>
+
+            <!-- SPINNER DE CARGA -->
+            <div *ngIf="isLoading" class="loading-container">
+                <mat-spinner></mat-spinner> <!-- Spinner de Angular Material -->
+                <p>Cargando álbumes...</p>
             </div>
-            <!------>
-            <!--RESULTADOS-->
+
+            <!-- RESULTADOS -->
+            <app-album-card *ngIf="!isLoading && results.length > 0" [albums]="results"></app-album-card>
+
         </mat-card-content>
     </mat-card>
 </div>

@@ -60,4 +60,22 @@ buscarAlbums(query: string): Observable<any> {
   return this._http.get(url, { headers });
 }
 
+getQuery(query: string, type: string, limit: number){
+  let token = localStorage.getItem('Auth_Token');
+
+  if (!token) {
+    throw new Error('Token de autenticación no encontrado en localStorage.');
+  }
+
+  token = token.replace(/^"|"$/g, '');
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+
+  const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=${type}&limit=${limit}`;
+
+  return url;
+}
+
 }

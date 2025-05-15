@@ -1,6 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; overflow-x: hidden;}
+html, body { height: 100%; overflow-x: hidden;
+    /* WebKit */
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--personal-background-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--personal-background-search-color);
+    border-radius: 5px;
+  }
+}
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
 background-color: var(--personal-background-color);}
 :root
@@ -8,5 +22,5 @@ background-color: var(--personal-background-color);}
     --personal-background-color:#2d0e58;
     --personal-background-header-footer:#2d0a48;
     --personal-background-div-color:#3c016a;
-    --personal-background-search-color:#470c73;
+    --personal-background-search-color:#6717a4;
 }

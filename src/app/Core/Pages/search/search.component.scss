@@ -11,7 +11,7 @@ mat-card-header {
     display: flex;
     gap: 15px;
     border-radius: 5px;
-    padding-left: 3rem;
+    padding-left: 2.1rem;
 }
 
 .example-full-width {
@@ -92,10 +92,18 @@ p {
 mat-card-content {
     text-align: center;
     font-size: 1rem;
-    color: #333333;
+    color: #ffffff;
     /* Texto en gris oscuro para contraste */
 }
-
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+  color: white;
+  text-align: center;
+}
 @media screen and (max-width: 600px) {
     .home-card {
         padding: 15px;
