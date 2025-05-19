@@ -39,28 +39,7 @@ constructor(private _http: HttpClient)
     return this._http.post(this.url,body,{headers:this.headers})
   }
 
-buscarAlbums(query: string): Observable<any> {
-  let tokenTemp = localStorage.getItem('Auth_Token');
-
-  if (!tokenTemp) {
-    throw new Error('Token de autenticación no encontrado en localStorage.');
-  }
-
-  // Elimina posibles comillas al inicio/final
-  tokenTemp = tokenTemp.replace(/^"|"$/g, '');
-
-  console.log(`Token usado para búsqueda de álbumes: ${tokenTemp}`);
-
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${tokenTemp}`
-  });
-
-  const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=album`;
-
-  return this._http.get(url, { headers });
-}
-
-getQuery(query: string, type: string, limit: number){
+getQuery(query: string, type: string, limit: number): Observable<any> {
   let token = localStorage.getItem('Auth_Token');
 
   if (!token) {
@@ -75,7 +54,7 @@ getQuery(query: string, type: string, limit: number){
 
   const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=${type}&limit=${limit}`;
 
-  return url;
+  return this._http.get(url, { headers });
 }
 
 }

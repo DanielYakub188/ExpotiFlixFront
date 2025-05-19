@@ -6,7 +6,6 @@
   border-width:2px;
   border-color:var(--personal-background-search-color);
   border-bottom-style: groove;
-  
 }
 
 #albumslider {
@@ -45,12 +44,15 @@
   flex-shrink: 0; /* Evita que se reduzcan en el scroll horizontal */
   text-overflow: ellipsis;
   
+  margin-top:15px;
   cursor: pointer;                         /* 👈 Apunta a que es clicable */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .albumCard:hover {
-  transform: scale(1.01);                 /* 👈 Ligeramente más grande */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* 👈 Sombra más suave y profunda */
+  transform: scale(1.05);                 /* 👈 Ligeramente más grande */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); /* 👈 Sombra más suave y profunda */
+  background-color: rgba(19, 19, 19, 0.5);
+  transition:0.3s;
   border-radius:8px
 }
 .albumCard img{

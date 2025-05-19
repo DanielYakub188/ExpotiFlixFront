@@ -1,0 +1,147 @@
+#Slider {
+    border-top-style: groove;
+    border-bottom-style: groove;
+    border-width: 2px;
+    border-color: var(--personal-background-search-color);
+  height:350px;
+    padding: 1rem;
+    padding-bottom: 0.5rem; /* Reduce padding inferior */
+    margin-top: 10px;
+    box-sizing: border-box;
+    overflow: hidden; /* 👈 Esto es clave */
+    position: relative;
+}
+
+#albumslider {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+    margin-bottom: 0; /* 👈 Elimina márgenes extra */
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: var(--personal-background-div-color);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--personal-background-search-color);
+        border-radius: 5px;
+    }
+}
+
+h1 {
+    text-align: left;
+}
+
+.albumCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+    min-width: 205px;
+    /* más padding */
+    background-color: var(--personal-background-color);
+    color: white;
+    box-shadow: none;
+    margin-top: 15px;
+    margin-left:25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    .circle-img-container {
+        margin-top:7px;
+        width: 150px;
+        height: 150px;
+        overflow: hidden;
+        border-radius: 50%;
+        margin-bottom: 10px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    mat-card-content {
+        text-align: center;
+
+        h4 {
+            font-size: 1rem;
+            margin: 0;
+            max-width: 100%;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* máximo 2 líneas */
+            -webkit-box-orient: vertical;
+            text-overflow: ellipsis;
+        }
+
+        p {
+            color: #aaa;
+            font-size: 0.8rem;
+            margin: 0.2rem 0 0;
+        }
+    }
+}
+.albumCard:hover {
+  transform: scale(1.05);                 /* 👈 Ligeramente más grande */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); /* 👈 Sombra más suave y profunda */
+  background-color: rgba(19, 19, 19, 0.5);
+  transition:0.3s;
+  border-radius:8px
+}
+@media (max-width: 1024px) {
+    .albumCard {
+        height: 240px;
+    }
+
+    .albumCard h4 {
+        font-size: 0.9rem;
+    }
+
+    mat-card-footer {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .albumCard {
+        height: 230px;
+        min-width: 160px;
+    }
+
+    .albumCard h4 {
+        font-size: 0.75rem;
+    }
+
+    mat-card-footer {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .albumCard {
+        height: 220px;
+        padding-left: 10px;
+    }
+
+    .albumCard h4 {
+        font-size: 0.7rem;
+    }
+
+    mat-card-footer {
+        font-size: 0.55rem;
+        gap: 2px;
+    }
+}

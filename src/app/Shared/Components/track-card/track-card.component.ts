@@ -1,0 +1,33 @@
+import { Component, Input,ChangeDetectionStrategy } from '@angular/core';
+
+import { CommonModule } from '@angular/common';
+
+
+//Imports de material
+import {MatDividerModule} from '@angular/material/divider';
+import {MatListModule} from '@angular/material/list';
+import {MatTableModule} from '@angular/material/table';
+import {MatSortModule } from '@angular/material/sort';
+import {MatPaginatorModule } from '@angular/material/paginator';
+import {MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+
+@Component({
+  selector: 'app-track-card',
+  standalone: true,
+  imports: [MatCardModule,MatSortModule,MatPaginatorModule,MatButtonModule,CommonModule,MatDividerModule,MatListModule,MatTableModule],
+  templateUrl: './track-card.component.html',
+  styleUrl: './track-card.component.scss'
+})
+export class TrackCardComponent {
+
+  @Input() canciones: any[] = [];
+
+  displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration'];
+
+  getDuration(ms: number): string {
+    const minutes = Math.floor(ms / 60000);
+    const seconds = Math.floor((ms % 60000) / 1000);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  }
+}

@@ -19,10 +19,12 @@ import { SpotifyService } from '../../Services/Spotify/spotify.service';
 
 //Imports Componentes
 import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
+import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
+import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [MatCardModule,AlbumCardComponent,MatProgressSpinnerModule,HttpClientModule,FormsModule,CommonModule,MatIconModule, MatFormField, MatFormFieldModule,MatInputModule,MatInput,MatSelectionList,MatSelectModule,CommonModule],
+  imports: [MatCardModule, TrackCardComponent, AlbumCardComponent, MatProgressSpinnerModule, HttpClientModule, FormsModule, CommonModule, MatIconModule, MatFormField, MatFormFieldModule, MatInputModule, MatInput, MatSelectionList, MatSelectModule, CommonModule, ArtistCardComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })
@@ -48,6 +50,10 @@ export class SearchComponent {
   {
     this.searchText= '';
   }
+    onOpcionChange() {
+    this.results = [];         // Vacía resultados
+    this.isLoading = false;    // Asegura que el spinner no quede visible
+  }
   buscar()
   {
     console.log(`Busqueda de: ${this.searchText}`);
@@ -55,17 +61,41 @@ export class SearchComponent {
 
     this.isLoading = true;  //Esta cargando
 
-    if(this.OpcionElegida == 'Tracks')
-      {
-        console.log('Consulta de pistas');
-      }
+//BUSQUEDA DE TRACKS CANCIONES
 
+  if(this.searchText == ''){
+    alert('rellena el texto');
+  }
+  else{
+    if(this.OpcionElegida == 'Tracks')  
+      {
+        this.results= []; //Reinicio la busqueda
+
+        console.log('Consulta de pistas');
+        const opcion ='track';
+        this.spotifyService.getQuery(this.searchText,opcion,8).subscribe(
+          {
+            next:(res:any) =>{
+              this.results = res.tracks.items;
+              console.log(`Canciones encontradas : ${this.results}`);
+              this.isLoading = false; 
+            },
+            error: (err)=>
+              {
+                console.log('error al solicitar',err)
+              }
+          });
+      }
+//BUSQUEDA DE TRACKS CANCIONES
+
+//BUSQUEDA DE ALBUMS
     if(this.OpcionElegida == 'Albums')
       {
-        
+        this.results= []; //Reinicio la busqueda
+        const opcion = 'album'
         console.log('Consulta de Albums');
         //Recojo el Observable JSON
-        this.spotifyService.buscarAlbums(this.searchText).subscribe({
+        this.spotifyService.getQuery(this.searchText,opcion,10).subscribe({
           next: (res:any) => {
             this.results = res.albums.items.slice(0,10);
             console.log('Albumes encontrados : ', this.results)
@@ -76,15 +106,35 @@ export class SearchComponent {
           }
         });
       }
+//BUSQUEDA DE ALBUMS
 
+//Busqueda de artistas
     if(this.OpcionElegida == 'Artists')
       {
+        this.results= []; //Reinicio la busqueda
+        const opcion = 'artist'
         console.log('Consulta de Artistas');
-      }
+        
+        this.spotifyService.getQuery(this.searchText,opcion,10)
+        .subscribe({
+          next: (res:any) =>
+            {
+              this.results = res.artists.items;
+              console.log('Artistas encontrados : ', this.results)
+              this.isLoading = false;
+            },
+            error: (err)=>{
+              console.log('error al solicitar',err)
+            }
+        })
 
+      }
+//Busqueda de artistas
     if(this.OpcionElegida == 'Playlists')
       {
+        this.results= []; //Reinicio la busqueda
         console.log('Consulta de Playlist');
       }
   }
+}
 }
