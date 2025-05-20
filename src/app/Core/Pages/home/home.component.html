@@ -4,9 +4,16 @@
         <mat-card-title>Bienvenido a ExpotiFlix</mat-card-title>
       </mat-card-header>
       <mat-card-content>
-        <p>Home works!</p>
+        <br>
         <!------>
-        
+                    <!-- SPINNER DE CARGA -->
+            <div *ngIf="isLoading" class="loading-container">
+                <mat-spinner></mat-spinner> <!-- Spinner de Angular Material -->
+                <p>Cargando...</p>
+            </div>
+         <app-album-card [tipo]="tipoalbum" [albums]="resultsNewAlbums"></app-album-card>
+         <app-track-card [tipo]="tipoTrack" [canciones]="resultsTopTracks"></app-track-card>
+
         <!------>
       </mat-card-content>
     </mat-card>

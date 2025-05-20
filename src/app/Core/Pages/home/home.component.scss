@@ -22,7 +22,7 @@
     width: 100%;
     max-width: 95vw;  /* Ancho máximo para la tarjeta */
     min-width: 300px;  /* Ancho mínimo para la tarjeta */
-    height:100vh;
+    min-height:100vh;
     padding: 20px;
     background-color: var( --personal-background-div-color);  /* Fondo blanco para la tarjeta */
     color:gold;
@@ -34,6 +34,7 @@
     background-color: var(--primary-color);  /* Tono morado de fondo en el header */
     color: #ffffff;  /* Color blanco para el texto del título */
     display:flex;
+    padding-left:2rem;
   }
   
   mat-card-title {
@@ -45,9 +46,19 @@
   mat-card-content {
     text-align: center;
     font-size: 1rem;
-    color: #333333;  /* Texto en gris oscuro para contraste */
+    color: #ffffff;  /* Texto en gris oscuro para contraste */
   }
   
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+  color: white;
+  text-align: center;
+}
+
   @media screen and (max-width: 600px) {
     .home-card {
       padding: 15px;

@@ -22,7 +22,7 @@ import { MatCardModule } from '@angular/material/card';
 export class TrackCardComponent {
 
   @Input() canciones: any[] = [];
-
+  @Input() tipo : string = "";
   displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration'];
 
   getDuration(ms: number): string {

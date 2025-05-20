@@ -1,3 +1,5 @@
+<div class="trackdiv">
+  <h1>{{tipo}}</h1>
 <table mat-table [dataSource]="canciones" class="mat-elevation-z2 full-width">
 
   <!-- Posición -->
@@ -42,5 +44,5 @@
   <!-- Encabezado y Filas -->
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-
 </table>
+</div>

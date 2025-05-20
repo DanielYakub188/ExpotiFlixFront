@@ -2,12 +2,17 @@
     <div class="logodiv">
         <mat-icon class="logo" color="accent">equalizer</mat-icon>
         <span> ExpotiFlix</span>
-    <mat-icon class="logo" color="accent">equalizer</mat-icon>
+        <mat-icon class="logo" color="accent">equalizer</mat-icon>
     </div>
-    <div>
-        <a mat-button color="accent"  routerLink="/Home"><mat-icon>home</mat-icon>Home</a> 
+    <div class="toolbar-buttons">
+        <a mat-button color="accent" routerLink="/Home"><mat-icon>home</mat-icon>Home</a>
         <a mat-button color="accent" routerLink="/Search"><mat-icon>search</mat-icon>Search</a>
-        <a mat-button color="accent" routerLink="/Privacy"><mat-icon>security</mat-icon>Privacy</a> 
+        <a mat-button color="accent" routerLink="/Privacy"><mat-icon>security</mat-icon>Privacy</a>
         <a mat-button color="accent" routerLink="/Login"> <mat-icon>person</mat-icon> Login</a>
+        <!-- Botón circular con imagen -->
+        <button mat-icon-button class="avatar-button" aria-label="Perfil">
+            <img [src]="results.images[0]?.url" alt="Usuario" class="avatar-img" />
+        </button>
     </div>
+            
 </mat-toolbar>

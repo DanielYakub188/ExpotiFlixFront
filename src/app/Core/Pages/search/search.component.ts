@@ -36,11 +36,10 @@ export class SearchComponent {
   [
     'Tracks',
     'Albums',
-    'Artists',
-    'Playlists'
+    'Artists'
   ] 
   searchText = '';            //Texto de busqueda
-  OpcionElegida='';           //Opcion escogida
+  OpcionElegida=this.Opciones[0];           //Opcion escogida
   isLoading:boolean = false;  //Posibilidad de que esté cargando resultados
   results: any[] = [];        //Almacen de resultados
   //Variables
@@ -64,7 +63,7 @@ export class SearchComponent {
 //BUSQUEDA DE TRACKS CANCIONES
 
   if(this.searchText == ''){
-    alert('rellena el texto');
+
   }
   else{
     if(this.OpcionElegida == 'Tracks')  
@@ -128,12 +127,6 @@ export class SearchComponent {
             }
         })
 
-      }
-//Busqueda de artistas
-    if(this.OpcionElegida == 'Playlists')
-      {
-        this.results= []; //Reinicio la busqueda
-        console.log('Consulta de Playlist');
       }
   }
 }
