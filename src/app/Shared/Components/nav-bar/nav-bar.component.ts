@@ -17,18 +17,4 @@ export class NavBarComponent {
   constructor(private spotifyService: SpotifyService){}
   results: any = [];
   
-  ngOnInit()
-  { 
-    this.spotifyService.getQueryMe().subscribe(
-    {
-      next:(res:any) => {
-        this.results = res
-        console.log(this.results)
-      },
-      error:(err)=>
-        {
-          console.log('Error al solicitar',err)
-        }
-    })  
-  }
 }

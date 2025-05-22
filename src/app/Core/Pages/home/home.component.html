@@ -11,8 +11,8 @@
                 <mat-spinner></mat-spinner> <!-- Spinner de Angular Material -->
                 <p>Cargando...</p>
             </div>
-         <app-album-card [tipo]="tipoalbum" [albums]="resultsNewAlbums"></app-album-card>
-         <app-track-card [tipo]="tipoTrack" [canciones]="resultsTopTracks"></app-track-card>
+         <app-album-card *ngIf="resultsNewAlbums" [tipo]="tipoalbum" [albums]="resultsNewAlbums"></app-album-card>
+         <app-track-card *ngIf="resultsTopTracks" [canciones]="resultsTopTracks"></app-track-card>
 
         <!------>
       </mat-card-content>

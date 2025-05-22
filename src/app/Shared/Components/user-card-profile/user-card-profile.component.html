@@ -1,0 +1,20 @@
+<div class="home-container">
+    <mat-card class="home-card">
+        <mat-card-header>
+            <div id="image-container">
+                <img [src]="" alt="profile-image"/>
+            </div>
+            <div id="user-name">
+                <div id="user-name-name">
+                    <h1>{{this.results?.display_name}}</h1> <!--Nombre de usuario-->
+                    <div id="Profile-seguidores"><h4>Profile</h4>  <h4> • </h4>  <h4> <a href=""> {{this.results?.followers?.total}} Seguidor </a> </h4> </div>    
+                </div>
+                
+            </div>
+        </mat-card-header>
+        <mat-card-content>
+
+        </mat-card-content>
+        </mat-card>
+    </div>
+

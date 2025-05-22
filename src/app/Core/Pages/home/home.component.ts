@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,AfterViewInit} from '@angular/core';
 import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { SpotifyService } from '../../Services/Spotify/spotify.service';
@@ -30,9 +30,10 @@ export class HomeComponent {
   isLoading:boolean = false;
   
   //Componente de inicio
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
+    
     this.isLoading=true;
-    const authObjectJson = localStorage.getItem('auth_object')
+    const authObjectJson = localStorage.getItem('auth_object');
     if (authObjectJson) {
       this.authObject = JSON.parse(authObjectJson)
       this.userAuthenticated = true
@@ -40,7 +41,7 @@ export class HomeComponent {
 
     this.spotifyService.getNewReleases().subscribe({
       next: (res: any) => {
-        this.resultsNewAlbums = res.albums.items
+        this.resultsNewAlbums = res.albums.items 
 
         this.isLoading=false;
       },
