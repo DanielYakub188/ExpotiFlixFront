@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 
-import { SpotifyArtistsResponse, Artist,Image } from '../../../../Pages/perfil-usuario/artists';
+import { SpotifyArtistsResponse, Artist,Image } from '../../../../../Shared/Models/artists';
 import { Track } from '../../../../../Shared/Models/tracks';
 import { TracksResponse } from '../../../../../Shared/Models/track-response';
 @Injectable({
@@ -26,7 +26,7 @@ constructor(private _http: HttpClient) { }
 
     return this._http.get<SpotifyArtistsResponse>(`https://api.spotify.com/v1/me/top/artists`, { headers });
   }
-
+  
   getTopUserFavoriteTracks()
   { 
     if (!this.token) {

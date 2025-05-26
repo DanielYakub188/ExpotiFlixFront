@@ -3,7 +3,11 @@ export interface SpotifyArtistsResponse {
   items: Artist[];
   limit: number;
   next: string | null;
-  offset: number;
+  cursors: 
+  {
+    after: undefined | null
+  },
+  offset: number | undefined;
   previous: string | null;
   total: number;
 }

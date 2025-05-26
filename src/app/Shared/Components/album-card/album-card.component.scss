@@ -1,10 +1,10 @@
 #Slider {
   border-top-style: groove;
   padding: 1rem;
-  height:325px;
-  margin-top:10px;
-  border-width:2px;
-  border-color:var(--personal-background-search-color);
+  height: 325px;
+  margin-top: 10px;
+  border-width: 2px;
+  border-color: var(--personal-background-search-color);
   border-bottom-style: groove;
 }
 
@@ -33,63 +33,85 @@
   }
 }
 
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
 .albumCard {
   background-color: var(--personal-background-color);
   width: 18%;
-  min-width: 200px; /* Asegura visibilidad en slider */
+  min-width: 200px;
+  /* Asegura visibilidad en slider */
   height: 225px;
   border-radius: 8px;
-  padding:10px;
+  padding: 10px;
   box-shadow: 1px 1px black;
-  flex-shrink: 0; /* Evita que se reduzcan en el scroll horizontal */
+  flex-shrink: 0;
+  /* Evita que se reduzcan en el scroll horizontal */
   text-overflow: ellipsis;
-  
-  margin-top:15px;
-  cursor: pointer;                         /* 👈 Apunta a que es clicable */
+
+  margin-top: 15px;
+  /* 👈 Apunta a que es clicable */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .albumCard:hover {
-  transform: scale(1.05);                 /* 👈 Ligeramente más grande */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4); /* 👈 Sombra más suave y profunda */
+  transform: scale(1.05);
+  /* 👈 Ligeramente más grande */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+  /* 👈 Sombra más suave y profunda */
   background-color: rgba(19, 19, 19, 0.5);
-  transition:0.3s;
-  border-radius:8px
+  transition: 0.3s;
+  border-radius: 8px
 }
-.albumCard img{
-    max-width: 97%;
-    max-height:83%;
-    border-radius: 8px;
-    margin:0 auto;
+
+.albumCard img {
+  max-width: 97%;
+  max-height: 83%;
+  border-radius: 8px;
+  margin: 0 auto;
 }
+
 .albumCard h4 {
   font-size: 0.9rem;
   margin: 5px 0;
-  white-space: nowrap;         /* ✅ Evita salto de línea */
-  overflow: hidden;            /* ✅ Oculta exceso */
-  text-overflow: ellipsis;     /* ✅ Muestra ... */
-  overflow-wrap:break-word;
-  max-width: 100%;             /* ✅ Para seguridad */
+  white-space: nowrap;
+  /* ✅ Evita salto de línea */
+  overflow: hidden;
+  /* ✅ Oculta exceso */
+  text-overflow: ellipsis;
+  /* ✅ Muestra ... */
+  overflow-wrap: break-word;
+  max-width: 100%;
+  /* ✅ Para seguridad */
 }
-mat-card-content
-{
-    text-align: left;
-    padding: 0 10px;
-    height: 30px; /* Altura fija para evitar que crezca mucho */
-    display: flex;
-    align-items: center;
-    padding-left:15px;
-    margin-left:15px;
+
+mat-card-content {
+  text-align: left;
+  padding: 0 10px;
+  height: 30px;
+  /* Altura fija para evitar que crezca mucho */
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
+  margin-left: 15px;
 }
-mat-card-footer
-{
-    text-align:left;
-    display:flex;
-    flex-wrap: wrap;
-    gap:4px;
-    font-size:0.73rem;
-    margin-left:15px;
-    padding-left:15px;
+
+mat-card-footer {
+  text-align: left;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.73rem;
+  margin-left: 15px;
+  padding-left: 15px;
 }
+
 h1 {
   text-align: left;
   padding-top: 10px;

@@ -75,7 +75,7 @@ export class LoginComponent {
   response_type: 'code',
   //TODO: replace this w/ your client_id from the spotify developer page  
   client_id: this.IdDeCliente,
-  scope: 'user-read-private user-read-email playlist-read-private playlist-read-collaborative user-top-read',
+  scope: 'user-read-private user-read-email playlist-read-private playlist-read-collaborative user-top-read user-follow-read user-library-read',
   redirect_uri: this.UrlDeRedireccion, 
   state: generated_state,
   code_challenge: codeChallenge,

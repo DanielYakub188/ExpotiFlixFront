@@ -3,7 +3,7 @@ import { Component} from '@angular/core';
 import { Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 
-import { SpotifyArtistsResponse,Artist,Image } from '../../../Core/Pages/perfil-usuario/artists';
+import { SpotifyArtistsResponse,Artist,Image } from '../../Models/artists';
 
 @Component({
   selector: 'app-artist-card',

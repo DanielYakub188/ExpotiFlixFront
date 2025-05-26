@@ -12,14 +12,18 @@ import {MatPaginatorModule } from '@angular/material/paginator';
 import {MatButtonModule } from '@angular/material/button';
 import { MatCard, MatCardModule } from '@angular/material/card';
 import { MatTableDataSource } from '@angular/material/table';
-
+import { MatIconModule } from '@angular/material/icon';
+import {MatMenuModule} from '@angular/material/menu';
 //Import interfaz
 import { Track } from '../../Models/tracks';
 import { TracksResponse } from '../../Models/track-response';
+
+//Import Pipe
+import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 @Component({
   selector: 'app-track-card-profile',
   standalone: true,
-  imports: [MatDividerModule,MatListModule,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule],
+  imports: [MatDividerModule,MatListModule,MatMenuModule,PipeDdMmYyyyPipe,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
   templateUrl: './track-card-profile.component.html',
   styleUrl: './track-card-profile.component.scss'
 })
@@ -27,7 +31,7 @@ export class TrackCardProfileComponent {
     
     @Input() canciones: Track[] = [];
     @Input() tipo : string = "";
-    displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration'];
+    displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration', '...'];
 
     getDuration(ms: number): string {
     const minutes = Math.floor(ms / 60000);

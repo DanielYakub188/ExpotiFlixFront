@@ -1,7 +1,7 @@
 .trackdiv {
   border-top: groove;
   border-width: 2px;
-  padding: 1rem;
+  padding: 0.9rem;
   
   padding-bottom: 10px;
   padding-bottom: 0.5rem;
@@ -17,12 +17,11 @@ h1 {
 
 // Fondo general y colores base
 table {
-  width: 80%;
+  width: 70%;
   background-color: var(--personal-background-div-color); // morado oscuro
   border-collapse: separate;
   border-radius: 8px;
   overflow: hidden;
-  margin-top: 10px;
   color: white;
 }
 
@@ -69,7 +68,8 @@ tr:hover {
   background-color: rgba(19, 19, 19, 0.1);
   transition: 0.5s;
 }
-
+a {color:white; text-decoration:none}
+a:hover{text-decoration:underline;}
 
 
 

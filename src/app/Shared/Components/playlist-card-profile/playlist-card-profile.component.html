@@ -11,9 +11,9 @@
           />
         </a>
         <div class="playlist-info">
-          <h3 class="playlist-title">{{ playlist.name }}</h3>
-          <p class="playlist-owner">By {{ playlist.owner.display_name }}</p>
-          <p class="playlist-tracks">{{ playlist.tracks.total }} songs</p>
+          <h3 class="playlist-title"> <a href="">{{ playlist.name }}</a>  </h3>
+          <p class="playlist-owner">By <a href="">{{ playlist.owner.display_name }} </a></p>
+          <p class="playlist-tracks">{{ playlist.tracks.total }} Canciones  - <span> {{playlist.public | privacidad}} </span></p>
         </div>
       </div>
     </div>

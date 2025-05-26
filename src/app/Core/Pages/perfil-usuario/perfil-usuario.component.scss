@@ -40,6 +40,7 @@
     background-color: var(--personal-background-div-color);
     border-radius: 8px;
     box-shadow: 4px 4px 7px 8px rgba(0, 0, 0, 0.3);
+    transition: 1s
     /* Sombra sutil */
 }
 
@@ -67,7 +68,10 @@ mat-card-header {
         text-align: center;
     }
 }
-
+playlist-owner a
+{
+    text-decoration:underline;
+}
 mat-card-content {
     text-align: center;
     font-size: 1rem;

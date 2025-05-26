@@ -13,10 +13,14 @@ import {MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableDataSource } from '@angular/material/table';
 import { Track } from '../../Models/tracks';
+import { MatIconModule } from '@angular/material/icon';
+//Import Pipe
+import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
+
 @Component({
   selector: 'app-track-card',
   standalone: true,
-  imports: [MatCardModule,MatSortModule,MatPaginatorModule,MatButtonModule,CommonModule,MatDividerModule,MatListModule,MatTableModule],
+  imports: [MatCardModule,MatIconModule,MatSortModule,PipeDdMmYyyyPipe,MatPaginatorModule,MatButtonModule,CommonModule,MatDividerModule,MatListModule,MatTableModule],
   templateUrl: './track-card.component.html',
   styleUrl: './track-card.component.scss'
 })

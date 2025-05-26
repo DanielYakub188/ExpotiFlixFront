@@ -14,7 +14,11 @@
 h1 {
   text-align: left;
 }
-
+a
+{
+  text-decoration: none;
+}
+a:hover{text-decoration: underline;}
 // Fondo general y colores base
 table {
   width: 90%;

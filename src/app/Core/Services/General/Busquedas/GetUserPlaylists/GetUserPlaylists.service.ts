@@ -14,11 +14,10 @@ export class GetUserPlaylistsService {
   private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
 
 GetMyPersonalPlaylists(): Observable<MyPlaylistsResponse> {
-  const token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
-  if (!token) throw new Error('Token no encontrado');
+  if (!this.token) throw new Error('Token no encontrado');
 
   const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`,
+    Authorization: `Bearer ${this.token}`,
   });
 
   const url = "https://api.spotify.com/v1/me/playlists";
