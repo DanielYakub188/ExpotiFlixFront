@@ -21,7 +21,14 @@ mat-card-header {
 .select {
     width: 30%;
 }
-
+.round
+{
+    transition:0.3s;
+    border-radius:50%;
+    border-color:var(--primary-color);
+    border-width:2px;
+    margin-left:4px;
+}
 .selectSel {
     background-color: rgb(234, 231, 231);
 }

@@ -13,8 +13,19 @@
     /* Altura mínima de la pantalla */
     padding: 5px;
     /* Padding para mantener espacio */
-
     padding-top: 25px;
+     .mdc-tab__text-label
+{
+    --mat-tab-header-inactive-label-text-color:white ;
+}
+
+.mat-mdc-tab-header.mat-mdc-tab-header:active {
+    color:aquamarine;
+}
+
+.mat-mdc-tab-header.mat-mdc-tab-header:not(:active) {
+    color:rgb(255, 255, 255);
+}
 
 }
 
@@ -33,9 +44,9 @@
 }
 
 mat-card-header {
-    width: 80%;
+    width: 95%;
     min-height: 5.5rem;
-    max-height: 11rem;
+    max-height: 9rem;
     background-color: var(--primary-color);
     box-shadow: 0px 1px var(--personal-background-search-color);
     /* Tono morado de fondo en el header */
@@ -170,3 +181,4 @@ p {
         /* Ajuste de tamaño de texto */
     }
 }
+

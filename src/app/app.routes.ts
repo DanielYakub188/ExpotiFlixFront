@@ -7,7 +7,7 @@ import { SearchComponent } from './Core/Pages/search/search.component';
 import { PerfilUsuarioComponent } from './Core/Pages/perfil-usuario/perfil-usuario.component';
 export const routes: Routes = 
 [
-    {path: '', redirectTo: '/Home', pathMatch: 'full'},
+    {path: '', redirectTo: '/Login', pathMatch: 'full'},
     {path: 'Home', component: HomeComponent },
     {path: 'Search', component:SearchComponent},
     {path: 'Privacy', component:PrivacyComponent},

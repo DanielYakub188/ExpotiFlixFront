@@ -7,16 +7,17 @@
             <!--INPUT-->
             <div id="Search">
                 <mat-form-field class="example-full-width">
-                    <mat-label>¿Que deseas reproducir?</mat-label>
-                    <input [(ngModel)]="searchText" matInput [value]="searchText" placeholder="Buscar...">
+                    <mat-label>¿Qué deseas reproducir?</mat-label>
+                    <input [(ngModel)]="searchText" matInput [value]="searchText" (keyup.enter)="buscar()"
+                        placeholder="Buscar...">
                     <!--Boton Busqueda-->
-                    <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="buscar()">
-                        <mat-icon>search</mat-icon>
+                    <button class="round"  mat-icon-button matIconPrefix aria-label="Buscar" (click)="buscar()">
+                        <mat-icon color="primary">search</mat-icon>
                     </button>
                     <!--Boton Busqueda-->
                     <!--Boton Borrado-->
-                    <button id="botonClear" matSuffix mat-icon-button aria-label="Clear" (click)="borrarTexto()">
-                        <mat-icon>close</mat-icon>
+                    <button class="round" *ngIf="searchText" mat-icon-button matSuffix aria-label="Borrar" (click)="borrarTexto()">
+                        <mat-icon color="primary">close</mat-icon>
                     </button>
                     <!--Boton Borrado-->
                 </mat-form-field>
@@ -38,13 +39,16 @@
             <!-- SPINNER DE CARGA -->
             <div *ngIf="isLoading" class="loading-container">
                 <mat-spinner></mat-spinner> <!-- Spinner de Angular Material -->
-                <p>Cargando...</p>
+                <p>Loading...</p>
             </div>
 
             <!-- RESULTADOS -->
-            <app-album-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Albums'" [tipo]="OpcionElegida" [albums]="results"></app-album-card>
-            <app-track-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Tracks'" [tipo]="OpcionElegida"[canciones]="results"></app-track-card>
-            <app-artist-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Artists'"[artistas]="results"></app-artist-card>
+            <app-album-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Albums'"
+                [tipo]="OpcionElegida" [albums]="results"></app-album-card>
+            <app-track-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Tracks'"
+                [tipo]="OpcionElegida" [canciones]="results"></app-track-card>
+            <app-artist-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Artists'"
+                [tituloTexto]="'Artistas Encontrados : '" [artistas]="results"></app-artist-card>
         </mat-card-content>
     </mat-card>
 </div>

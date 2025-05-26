@@ -3,6 +3,8 @@ import { Component} from '@angular/core';
 import { Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 
+import { SpotifyArtistsResponse,Artist,Image } from '../../../Core/Pages/perfil-usuario/artists';
+
 @Component({
   selector: 'app-artist-card',
   standalone: true,
@@ -12,6 +14,6 @@ import { MatCardModule } from '@angular/material/card';
 })
 export class ArtistCardComponent {
 
-  @Input() artistas: any [] = [];
-
+  @Input() artistas: Artist [] = [];
+  @Input() tituloTexto: string = "";
 }

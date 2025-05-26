@@ -14,10 +14,10 @@ import { Observable } from 'rxjs';
 export class SpotifyService {
 
   //0. Datos y Credeciales, Obtener en DashBoard de Spotify Developers
-  clientId = '76015d073195471d9659c8692e581274';
-  url = 'https://accounts.spotify.com/api/token'
-  redirectURL = 'http://127.0.0.1:4200/Callback'
-  token = ''
+  clientId:string = '76015d073195471d9659c8692e581274';
+  url:string = 'https://accounts.spotify.com/api/token'
+  redirectURL:string = 'http://127.0.0.1:4200/Callback'
+  token:string = ''
   //1. Encabezado de la petición : 
   headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' })
 
@@ -34,7 +34,7 @@ export class SpotifyService {
       .set('code_verifier', codeVerifier)
 
     //Devuelvo como observable lo recogido mediante una petición POST
-    return this._http.post(this.url, body, { headers: this.headers })
+    return this._http.post<any>(this.url, body, { headers: this.headers })
   }
   //Buscar cualquier cosa
   getQuery(query: string, type: string, limit: number): Observable<any> {
@@ -72,7 +72,7 @@ export class SpotifyService {
     return this._http.get(url, { headers });
   }
   
-  getTop50GlobalTracks() {
+  getTop50GlobalTracks():Observable<any> {
     const token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
 
     if (!token) throw new Error('Token no encontrado');
@@ -87,7 +87,7 @@ export class SpotifyService {
 
     return this._http.get(url, { headers });
   }
-  getNewReleases() {
+  getNewReleases():Observable<any> {
     let token = localStorage.getItem('Auth_Token');
 
     if (!token) {
@@ -100,6 +100,15 @@ export class SpotifyService {
     });
 
     return this._http.get('https://api.spotify.com/v1/browse/new-releases?limit=10', { headers });
+  }
+  CheckToken() 
+  {
+    let token = localStorage.getItem('Auth_Token');
+    if (!token) {
+      throw new Error('Token de autenticación no encontrado en localStorage.');
+      return false;
+    }
+    else {return true;}
   }
 
 }

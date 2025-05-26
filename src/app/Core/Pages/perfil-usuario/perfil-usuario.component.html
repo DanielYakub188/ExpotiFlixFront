@@ -19,10 +19,14 @@
 
             <mat-tab-group color="accent" class="white-tab-theme" (selectedTabChange)="onTabChange($event)">
                 <mat-tab label="Tus más escuchados">
-                    a
+                    <app-artist-card  [tituloTexto]="'¡ Tus Artistas mas escuchados ! :'" [artistas]="resultsMasEscuchadosArtists"></app-artist-card>
+                    <app-track-card-profile  [tipo]="'Tus Canciones mas escuchadas'" [canciones]="resultsTusTracksMasEscuchados"></app-track-card-profile>
                 </mat-tab>
-                <mat-tab label="Los Artistas que sigues">b</mat-tab>
-                <mat-tab label="Tus Playlist">c</mat-tab>
+                <mat-tab label="Los Artistas que sigues"></mat-tab>
+                <mat-tab label="Tus Favoritos"></mat-tab>
+                <mat-tab label="Tus Playlist">
+                    <app-playlist-card-profile [playlists]="resultsTusPlaylists"></app-playlist-card-profile>
+                </mat-tab>   
             </mat-tab-group>
 
         </mat-card-content>

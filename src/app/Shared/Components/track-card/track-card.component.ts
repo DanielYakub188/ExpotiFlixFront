@@ -11,7 +11,8 @@ import {MatSortModule } from '@angular/material/sort';
 import {MatPaginatorModule } from '@angular/material/paginator';
 import {MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-
+import { MatTableDataSource } from '@angular/material/table';
+import { Track } from '../../Models/tracks';
 @Component({
   selector: 'app-track-card',
   standalone: true,
@@ -21,7 +22,7 @@ import { MatCardModule } from '@angular/material/card';
 })
 export class TrackCardComponent {
 
-  @Input() canciones: any[] = [];
+  @Input() canciones: Track[] = [];
   @Input() tipo : string = "";
   displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration'];
 

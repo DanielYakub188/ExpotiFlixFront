@@ -1,0 +1,98 @@
+.playlist-scroll-container {
+  width:98%;
+  transform:scale(0.9);
+  height:350px;
+  border-top-style:groove;
+  border-color:var(--personal-background-search-color);
+  border-bottom-style:groove;
+  border-width:2px;
+  max-height: 400px; /* Puedes ajustar la altura máxima según tus necesidades */
+  overflow-y: auto;  /* Habilita el scroll vertical */
+  overflow-x:hidden;
+  padding-right: 10px; /* Para evitar que se corte el contenido por el scrollbar */
+   /* WebKit */
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--personal-background-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--personal-background-search-color);
+    border-radius: 5px;
+  }
+}
+
+h1 {
+  text-align: left;
+  padding: 15px;
+}
+
+.playlist-grid {
+  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(4, 300px); /* ✅ Fijo y más compacto */
+  gap: 0.9rem;
+  padding: 1.2rem;
+}
+
+.playlist-card {
+  width: 180px; /* ✅ Fijo */
+  height: 260px; /* ✅ Fijo */
+  background-color: var(--personal-background-color);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-left:40px;
+  transition: background-color 0.2s ease-in-out;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    background-color: var(--personal-background-hover-color);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .playlist-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* ✅ Cuadrada */
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .playlist-info {
+    color: #fff;
+    margin-top: 0.5rem;
+
+    .playlist-title {
+      font-size: 0.95rem;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .playlist-owner,
+    .playlist-tracks {
+      font-size: 0.8rem;
+      color: #b3b3b3;
+      margin: 0.2rem 0;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .playlist-grid {
+    grid-template-columns: repeat(2, 220px);
+  }
+}
+
+@media (max-width: 600px) {
+  .playlist-grid {
+    grid-template-columns: 1fr 220px;
+  }
+}

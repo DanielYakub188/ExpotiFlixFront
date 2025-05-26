@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { Usuario } from '../../../Core/Pages/perfil-usuario/usuario';
+import { Usuario } from '../../Models/usuario';
 @Component({
   selector: 'app-user-card-profile',
   standalone: true,

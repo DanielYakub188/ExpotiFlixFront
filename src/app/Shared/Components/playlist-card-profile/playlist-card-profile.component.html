@@ -1,0 +1,21 @@
+<div id="">
+  <h1 *ngIf="tituloTexto">{{tituloTexto}}</h1>
+  <div class="playlist-scroll-container">
+    <div class="playlist-grid">
+      <div class="playlist-card" *ngFor="let playlist of playlists">
+        <a [href]="playlist.external_urls.spotify" target="_blank">
+          <img
+            [src]="playlist.images[0]?.url || 'assets/defaultplaylist.png'"
+            alt="{{ playlist.name }}"
+            class="playlist-image"
+          />
+        </a>
+        <div class="playlist-info">
+          <h3 class="playlist-title">{{ playlist.name }}</h3>
+          <p class="playlist-owner">By {{ playlist.owner.display_name }}</p>
+          <p class="playlist-tracks">{{ playlist.tracks.total }} songs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

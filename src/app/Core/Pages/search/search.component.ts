@@ -31,6 +31,8 @@ import { ArtistCardComponent } from '../../../Shared/Components/artist-card/arti
 export class SearchComponent {
   constructor(private spotifyService: SpotifyService){}
 
+  
+
   //Variables
   Opciones = 
   [
