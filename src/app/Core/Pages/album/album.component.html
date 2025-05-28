@@ -1,0 +1,41 @@
+<div class="home-container" *ngIf="resultadoAlbum">
+  <div class="album-header">
+    <!-- Imagen del álbum -->
+    <div class="album-cover">
+      <img [src]="resultadoAlbum.images[0]?.url" [alt]="resultadoAlbum.name">
+    </div>
+
+    <!-- Información del álbum -->
+    <div class="album-info">
+      <span class="album-type">{{ resultadoAlbum.album_type | titlecase }}</span>
+
+      <h1 class="album-title">{{ resultadoAlbum.name }}</h1>
+
+      <div class="album-meta">
+        <!-- Nombre del artista -->
+        <ng-container *ngIf="resultadoAlbum?.artists?.length">
+          <a 
+            *ngFor="let artist of resultadoAlbum?.artists; let last = last"
+            [routerLink]="['/artist', artist.id]" 
+            class="artist-name">
+            {{ artist.name }}<span *ngIf="!last">, </span>
+          </a>
+        </ng-container>
+
+        <!-- Año de lanzamiento -->
+        <span class="album-year">• {{ resultadoAlbum.release_date | date: 'yyyy' }}</span>
+
+        <!-- Total de canciones -->
+        <span class="album-details">• {{ resultadoAlbum.total_tracks }} canciones</span>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="album-buttons">
+        <button class="btn-play">▶</button>
+        <button class="btn-like">✔</button>
+        <button class="btn-download">⬇</button>
+        <button class="btn-more">⋯</button>
+      </div>
+    </div>
+  </div>
+</div>

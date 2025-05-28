@@ -7,7 +7,7 @@
 
             <img mat-card-lg-image *ngIf="album.images.length" [src]="album.images[0].url"/>
             <mat-card-content>
-                <h4> <a href="">{{album.name}}</a></h4> 
+                <h4> <a [routerLink]="['/Album',album.id]">{{album.name}}</a></h4> 
             </mat-card-content>
 
             <mat-card-footer><p> {{album.release_date | date: 'yyyy'}} </p> • <p> <a href="">{{album.artists[0]?.name}}</a>  </p></mat-card-footer>

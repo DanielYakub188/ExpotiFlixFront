@@ -5,6 +5,7 @@ import { PrivacyComponent } from './Core/Pages/privacy/privacy.component';
 import { SpotifyCallbackComponent } from './Core/Services/Spotify/spotify-callback/spotify-callback.component';
 import { SearchComponent } from './Core/Pages/search/search.component';
 import { PerfilUsuarioComponent } from './Core/Pages/perfil-usuario/perfil-usuario.component';
+import { AlbumComponent } from './Core/Pages/album/album.component';
 export const routes: Routes = 
 [
     {path: '', redirectTo: '/Login', pathMatch: 'full'},
@@ -13,6 +14,7 @@ export const routes: Routes =
     {path: 'Privacy', component:PrivacyComponent},
     {path: 'Login', component: LoginComponent},
     {path: 'Callback', component: SpotifyCallbackComponent},
-    {path: 'Profile', component: PerfilUsuarioComponent}
+    {path: 'Profile', component: PerfilUsuarioComponent},
+    { path: 'Album/:id', component: AlbumComponent }, //Ruta Album ID
     // Ejemplo {path: 'detail/:id', component: HeroDetailComponent },
 ];

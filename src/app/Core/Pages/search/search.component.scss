@@ -82,7 +82,7 @@ p {
 
 .home-card {
     width: 100%;
-    max-width: 93vw;
+    max-width: var(--home-container-width);
     /* Ancho máximo para la tarjeta */
     min-width: 300px;
     /* Ancho mínimo para la tarjeta */

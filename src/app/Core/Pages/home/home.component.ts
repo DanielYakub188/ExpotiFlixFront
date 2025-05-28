@@ -5,10 +5,11 @@ import { SpotifyService } from '../../Services/Spotify/spotify.service';
 import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
 import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AlbumComponent } from '../album/album.component';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [MatCard, MatCardHeader, MatCardContent, MatCardTitle, CommonModule, TrackCardComponent, AlbumCardComponent,MatProgressSpinnerModule],
+  imports: [MatCard, MatCardHeader, AlbumComponent,MatCardContent, MatCardTitle, CommonModule, TrackCardComponent, AlbumCardComponent,MatProgressSpinnerModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

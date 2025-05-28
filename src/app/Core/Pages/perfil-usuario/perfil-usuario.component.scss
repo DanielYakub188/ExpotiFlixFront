@@ -11,7 +11,7 @@
     /* Ocupa todo el ancho */
     min-height: 100vh;
     /* Altura mínima de la pantalla */
-    padding: 5px;
+    padding: 10px;
     /* Padding para mantener espacio */
     padding-top: 25px;
      .mdc-tab__text-label
@@ -31,12 +31,12 @@
 
 .home-card {
     width: 100%;
-    max-width: 95vw;
+    max-width: var(--home-container-width);
     /* Ancho máximo para la tarjeta */
     min-width: 300px;
     /* Ancho mínimo para la tarjeta */
     min-height: 100vh;
-    padding: 15px;
+    padding: 20px;
     background-color: var(--personal-background-div-color);
     border-radius: 8px;
     box-shadow: 4px 4px 7px 8px rgba(0, 0, 0, 0.3);
