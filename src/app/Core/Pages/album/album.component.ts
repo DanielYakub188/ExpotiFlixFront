@@ -42,8 +42,6 @@ export class AlbumComponent {
     });
   }
 
-
-
   recogerId() {
     this.route.paramMap.subscribe(parametro => {
       this.albumId = parametro.get('id') || '';

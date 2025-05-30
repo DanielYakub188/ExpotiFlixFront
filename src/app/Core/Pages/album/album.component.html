@@ -16,7 +16,7 @@
         <ng-container *ngIf="resultadoAlbum?.artists?.length">
           <a 
             *ngFor="let artist of resultadoAlbum?.artists; let last = last"
-            [routerLink]="['/artist', artist.id]" 
+            [routerLink]="['/Artist', artist.id]" 
             class="artist-name">
             {{ artist.name }}<span *ngIf="!last">, </span>
           </a>

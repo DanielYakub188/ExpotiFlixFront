@@ -1,8 +1,12 @@
+* {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;}
 .trackdiv {
   border-top: groove;
   border-width: 2px;
   padding: 1rem;
-  
+
   padding-bottom: 10px;
   padding-bottom: 0.5rem;
   /* Reduce padding inferior */
@@ -14,11 +18,15 @@
 h1 {
   text-align: left;
 }
-a
-{
+
+a {
   text-decoration: none;
 }
-a:hover{text-decoration: underline;}
+
+a:hover {
+  text-decoration: underline;
+}
+
 // Fondo general y colores base
 table {
   width: 90%;
@@ -153,6 +161,33 @@ td.mat-cell {
   color: #b0b0b0;
 }
 
+.song-name,
+.artist-name,
+td.mat-cell.album-cell,
+td.mat-cell.song-title-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  /* asegura que no se expanda */
+  display: block;
+  /* necesario para que ellipsis funcione correctamente */
+}
+
+
+
+.title-cell {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.title-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
 /* ------------------------------------ */
 /* 📺 Ultra-wide screens (1440px +)     */
 /* ------------------------------------ */
@@ -227,6 +262,13 @@ td.mat-cell {
 /* 📱 Móviles grandes (481px - 767px)   */
 /* ------------------------------------ */
 @media (max-width: 767px) and (min-width: 481px) {
+
+  .song-name,
+  .artist-name,
+  td.mat-cell.album-cell,
+  td.mat-cell.song-title-cell {
+    max-width: 120px; // ajusta según necesidad
+  }
 
   .mat-header-row,
   .mat-row {

@@ -1,0 +1,23 @@
+<div class="home-container" >
+ <mat-card class="artist-card" *ngIf="resultadoArtist?.images?.length" [ngStyle]="{'background-image': 'url(' + resultadoArtist?.images?.at(0)?.url}">
+  <div class="overlay"></div>
+
+  <div class="artist-content">
+    <span class="verified-badge">
+      <mat-icon class="badge-icon">verified</mat-icon>
+      Artista verificado
+    </span>
+
+    <h1 class="artist-name">{{resultadoArtist?.name}}</h1>
+    <p class="monthly-listeners">{{resultadoArtist?.followers?.total | compactnumber}} Seguidores</p>
+
+    <div class="artist-buttons">
+      <button mat-button mat-raised-button color="accent" class="play-button">▶</button>
+      <button mat-button mat-raised-button color="accent" class="follow-button">Seguir</button>
+      <button mat-button mat-icon-button color="accent" class="more-button">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </div>
+  </div>
+</mat-card>
+</div>

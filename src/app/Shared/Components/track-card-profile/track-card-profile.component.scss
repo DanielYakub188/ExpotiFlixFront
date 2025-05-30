@@ -1,3 +1,4 @@
+
 .trackdiv {
   border-top: groove;
   border-width: 2px;
@@ -14,10 +15,57 @@
 h1 {
   text-align: left;
 }
+.song-title-cell, .album-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e7d3ff;
+}
 
+.title-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cover-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.title-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.song-name {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.artist-name {
+  font-size: 0.8rem;
+  color: #b0b0b0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
 // Fondo general y colores base
 table {
-  width: 70%;
+  width: 60%;
   background-color: var(--personal-background-div-color); // morado oscuro
   border-collapse: separate;
   border-radius: 8px;

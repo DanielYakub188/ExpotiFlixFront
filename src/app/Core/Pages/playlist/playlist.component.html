@@ -1,0 +1,36 @@
+<div class="home-container" *ngIf="resultadoPlaylist">
+  <div class="playlist-header">
+    <!-- Imagen de la playlist -->
+    <div class="playlist-cover">
+      <img src="{{ resultadoPlaylist?.images?.at(0)?.url }}" alt="Cover Image">
+    </div>
+
+    <!-- Información de la playlist -->
+    <div class="playlist-info">
+      <span class="playlist-type">Playlist</span>
+
+      <h1 class="playlist-title">{{ resultadoPlaylist?.name }}</h1>
+      
+      <span class="playlist-type">{{resultadoPlaylist.description}}</span>
+      <div class="playlist-meta">
+        <!-- Nombre del creador/artista -->
+        <ng-container *ngIf="resultadoPlaylist?.owner?.display_name">
+          <a class="owner-name" href="#">{{ resultadoPlaylist?.owner?.display_name }}</a>
+        </ng-container>
+
+        <!-- Total de canciones -->
+        <span class="playlist-details">
+          • {{ resultadoPlaylist?.tracks?.total }} canciones
+        </span>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="playlist-buttons">
+        <button class="btn-play">▶</button>
+        <button class="btn-like">✔</button>
+        <button class="btn-download">⬇</button>
+        <button class="btn-more">⋯</button>
+      </div>
+    </div>
+  </div>
+</div>

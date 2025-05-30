@@ -23,6 +23,7 @@ import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yy
   templateUrl: './track-card-album.component.html',
   styleUrl: './track-card-album.component.scss'
 })
+  
 export class TrackCardAlbumComponent {
     getDuration(ms: number): string {
     const minutes = Math.floor(ms / 60000);

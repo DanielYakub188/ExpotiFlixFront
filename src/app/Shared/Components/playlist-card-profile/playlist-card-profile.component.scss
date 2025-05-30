@@ -29,21 +29,22 @@
   }
 }
 
- a {
-    color: white;
-  }
+a {
+  color: white;
+}
 
-  a:hover {
-    text-decoration: underline;
-  }
+a:hover {
+  text-decoration: underline;
+}
+
 h1 {
   text-align: left;
   padding: 15px;
 
- 
+
 }
-h3:hover
-{
+
+h3:hover {
   text-decoration: underline;
 }
 
@@ -96,6 +97,11 @@ h3:hover
       font-size: 0.95rem;
       margin: 0;
       font-weight: 600;
+
+      /* 🎯 Añade estas tres líneas */
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     .playlist-owner,
@@ -103,7 +109,8 @@ h3:hover
       font-size: 0.8rem;
       color: #b3b3b3;
       margin: 0.2rem 0;
-      a:hover{
+
+      a:hover {
         text-decoration: underline;
       }
     }

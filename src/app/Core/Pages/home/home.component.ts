@@ -6,10 +6,11 @@ import { TrackCardComponent } from '../../../Shared/Components/track-card/track-
 import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AlbumComponent } from '../album/album.component';
+import { ArtistComponent } from '../artist/artist.component';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [MatCard, MatCardHeader, AlbumComponent,MatCardContent, MatCardTitle, CommonModule, TrackCardComponent, AlbumCardComponent,MatProgressSpinnerModule],
+  imports: [MatCard, MatCardHeader,MatCardContent, MatCardTitle, CommonModule, TrackCardComponent, AlbumCardComponent,MatProgressSpinnerModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

@@ -49,6 +49,9 @@
                 [tipo]="OpcionElegida" [canciones]="results"></app-track-card>
             <app-artist-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Artists'"
                 [tituloTexto]="'Artistas Encontrados : '" [artistas]="results"></app-artist-card>
+            <app-playlist-card-profile *ngIf="!isLoading && this.resultadosPlaylist.at(0)?.id" [tituloTexto]="'Playlists :'" [playlists]="this.resultadosPlaylist">
+
+            </app-playlist-card-profile>
         </mat-card-content>
     </mat-card>
 </div>

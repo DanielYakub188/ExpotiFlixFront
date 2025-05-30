@@ -23,17 +23,8 @@
     </ng-container>
 
 
-    <!-- Álbum -->
-    <ng-container matColumnDef="album">
-      <th mat-header-cell *matHeaderCellDef>Álbum</th>
-      <td mat-cell *matCellDef="let track"> <a href=""> {{ track.album.name }} </a></td>
-    </ng-container>
 
-    <!-- Fecha de Lanzamiento -->
-    <ng-container matColumnDef="release">
-      <th mat-header-cell *matHeaderCellDef>Fecha de Lanzamiento</th>
-      <td mat-cell *matCellDef="let track">{{ track.album.release_date |fechaCorta}}</td>
-    </ng-container>
+
 
     <!-- Duración -->
     <ng-container matColumnDef="duration">

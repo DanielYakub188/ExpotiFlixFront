@@ -20,10 +20,11 @@ import { TracksResponse } from '../../Models/track-response';
 
 //Import Pipe
 import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-track-card-profile',
   standalone: true,
-  imports: [MatDividerModule,MatListModule,MatMenuModule,PipeDdMmYyyyPipe,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
+  imports: [MatDividerModule,RouterLink,MatListModule,MatMenuModule,PipeDdMmYyyyPipe,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
   templateUrl: './track-card-profile.component.html',
   styleUrl: './track-card-profile.component.scss'
 })
