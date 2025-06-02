@@ -7,15 +7,17 @@ import { RouterLink } from '@angular/router';
 import { PipeDdMmYyyyPipe } from '../../../Shared/Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Pipe } from '@angular/core';
+import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TrackCardAlbumComponent } from '../../../Shared/Components/track-card-album/track-card-album.component';
 @Component({
   selector: 'app-album',
   standalone: true,
-  imports: [MatIcon,RouterLink,PipeDdMmYyyyPipe,DatePipe,CommonModule],
+  imports: [MatIcon,RouterLink,PipeDdMmYyyyPipe,DatePipe,CommonModule,TrackCardAlbumComponent],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss'
 })
 export class AlbumComponent {
-  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService) { }
+  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService,private checkService: CheckUsersAnyService) { }
   albumId: string = '';
   resultadoAlbum: Album | null = null;
   tipos =
@@ -24,10 +26,12 @@ export class AlbumComponent {
       'artists',
       'tracks'
     ];
+    loSigo:boolean=false;
   totalTiempo: number = 0;
   ngOnInit() {
     this.recogerId();
     this.viewSelectedAlbum();
+    this.checkSiSigoalAlbum();
   }
 
   viewSelectedAlbum() {
@@ -41,6 +45,19 @@ export class AlbumComponent {
       }
     });
   }
+checkSiSigoalAlbum() {
+  this.checkService.SelectQuery<boolean[]>('me/albums/contains', {
+    ids: this.albumId
+  }).subscribe({
+    next: (res: boolean[]) => {
+      this.loSigo = res[0];
+      console.log('¿Sigo el álbum?', this.loSigo);
+    },
+    error: (err) => {
+      console.error('Error verificando si sigues el álbum:', err);
+    }
+  });
+}
 
   recogerId() {
     this.route.paramMap.subscribe(parametro => {

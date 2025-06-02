@@ -14,9 +14,7 @@
       <div class="album-meta">
         <!-- Nombre del artista -->
         <ng-container *ngIf="resultadoAlbum?.artists?.length">
-          <a 
-            *ngFor="let artist of resultadoAlbum?.artists; let last = last"
-            [routerLink]="['/Artist', artist.id]" 
+          <a *ngFor="let artist of resultadoAlbum?.artists; let last = last" [routerLink]="['/Artist', artist.id]"
             class="artist-name">
             {{ artist.name }}<span *ngIf="!last">, </span>
           </a>
@@ -29,13 +27,18 @@
         <span class="album-details">• {{ resultadoAlbum.total_tracks }} canciones</span>
       </div>
 
-      <!-- Botones de acción -->
-      <div class="album-buttons">
-        <button class="btn-play">▶</button>
-        <button class="btn-like">✔</button>
-        <button class="btn-download">⬇</button>
-        <button class="btn-more">⋯</button>
+      <div class="artist-buttons">
+        <button mat-button mat-raised-button color="accent" class="play-button">▶</button>
+        <button mat-button mat-raised-button color="accent" class="follow-button">{{ loSigo ? 'Siguiendo' : 'Seguir'
+          }}</button>
+        <button mat-button mat-icon-button color="accent" class="more-button">
+          <mat-icon>more_vert</mat-icon>
+        </button>
       </div>
     </div>
   </div>
-</div>
+  <app-track-card-album
+  [canciones]="resultadoAlbum.tracks?.items"
+  >
+</app-track-card-album>
+  </div>

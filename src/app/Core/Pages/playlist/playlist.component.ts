@@ -1,23 +1,27 @@
 import { Component } from '@angular/core';
 import { Playlist } from '../../../Shared/Models/myplaylist-response';
-import { RouterLink,ActivatedRoute } from '@angular/router'; 
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 @Component({
   selector: 'app-playlist',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, MatIconModule],
   templateUrl: './playlist.component.html',
   styleUrl: './playlist.component.scss'
 })
 export class PlaylistComponent {
-    constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService) { }
-  
-  playlistId : string = ' ';
+  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
+
+  playlistId: string = ' ';
   resultadoPlaylist: Playlist | null = null;
-  ngOnInit(){
+  meSigue: boolean = false;
+  ngOnInit() {
     this.recogerId();
-    this.viewSelectedPlaylist()
+    this.viewSelectedPlaylist();
+    this.checkSiSigoLaPlaylist();
   }
 
   recogerId() {
@@ -32,8 +36,21 @@ export class PlaylistComponent {
         console.log(this.resultadoPlaylist);
       },
       error: (err) => {
-        console.error('Error al obtener el álbum:', err);
+        console.error('Error al obtener la playlist:', err);
       }
     });
   }
-}
+  checkSiSigoLaPlaylist() {
+    this.checkfollowService.SelectQuery<boolean[]>(
+      `playlists/${this.playlistId}/followers/contains`,
+    ).subscribe({
+      next: (res: boolean[]) => {
+        this.meSigue = res[0]; // true si sigue la playlist
+        console.log(this.meSigue)
+      },
+      error: (err) => {
+        console.error('Error verificando si sigue la playlist:', err);
+      }
+    });
+  }
+  }

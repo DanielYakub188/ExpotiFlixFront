@@ -22,9 +22,11 @@ export interface Track {
   track_number: number;
   type: string;
   uri: string;
+  saved?: boolean;
 }
 
 export interface Album {
+tracks: any;
   album_type: string;
   artists: Artist[];
   available_markets: string[];
@@ -56,4 +58,15 @@ export interface Image {
   height?: number;
   url: string;
   width?: number;
+}
+interface AlbumWithTracks extends Album {
+  tracks: {
+    href: string;
+    items: Track[];  // Aquí están las canciones
+    limit: number;
+    next: string | null;
+    offset: number;
+    previous: string | null;
+    total: number;
+  };
 }

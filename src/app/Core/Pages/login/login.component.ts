@@ -83,10 +83,6 @@ export class LoginComponent {
   }
   const paramString = new HttpParams({ fromObject: paramObject }).toString()
   const authLink = baseURL + paramString
-  
-  console.log(paramString);
-  console.log(baseURL);
-  console.log(authLink);  //Veo el resultado por consola.
   window.location.href = authLink
 
 }

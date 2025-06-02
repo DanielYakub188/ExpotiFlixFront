@@ -1,37 +1,54 @@
 import { Component } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
-import { MatCardModule } from '@angular/material/card';
-import { Usuario } from '../../../Shared/Models/usuario';
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
+
+
+//Import Componentes
+import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
+//Import Servicios
 import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { GetUserFollowedPlaylistService } from '../../Services/General/Busquedas/Get-User-Followed-Playlist/Get-User-Followed-Playlist.service';
+import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+
+//Import Material
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+
+//Import interfaces
+import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist-response';
+import { Usuario } from '../../../Shared/Models/usuario';
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [MatTabsModule, MatCardModule, CommonModule, MatIconModule],
+  imports: [MatTabsModule, MatCardModule, CommonModule, MatIconModule,PlaylistCardProfileComponent],
   templateUrl: './user.component.html',
   styleUrl: './user.component.scss'
 })
 export class UserComponent {
-  constructor(private route: ActivatedRoute, private checkService: CheckUsersAnyService, private SelectQueryService: GetSelectAlbumArtistTrackService) { }
+  constructor(private route: ActivatedRoute, private checkService: CheckUsersAnyService, private SelectQueryService: GetSelectAlbumArtistTrackService, private ViewUserPlaylistService : GetUserFollowedPlaylistService) { }
+  
+  
   resultadoUsuario: Usuario | null = null;
   userId: string = ''
 
   totalPlaylists: number = 10; // ➜ debes obtenerlo desde Spotify
   meSigue: boolean = true;     // Debo conseguirlo con los check
+
+  ResultadoPlaylist: Playlist [] = [];
+
   ngOnInit() {
     this.recogerId();
-    this.viewSelectedArtist();
+    this.viewSelectedUser();
     this.checkSiSigoAlUsuario();
+    this.viewUserPlaylists()
   }
   recogerId() {
     this.route.paramMap.subscribe(parametro => {
       this.userId = parametro.get('id') || '';
     })
   }
-  viewSelectedArtist() {
+  viewSelectedUser() {
     this.SelectQueryService.SelectQuery<Usuario>('users', this.userId)?.subscribe({
       next: (res: Usuario) => {
         this.resultadoUsuario = res;
@@ -55,4 +72,16 @@ export class UserComponent {
       }
     });
   }
+    viewUserPlaylists()
+    {
+      this.ViewUserPlaylistService.GetUserFollowedPlaylist(this.userId).subscribe({
+        next:(res: MyPlaylistsResponse)=>
+          {
+            this.ResultadoPlaylist = res.items;
+            console.log(this.ResultadoPlaylist)
+
+          } 
+      })
+    }
+    
 }

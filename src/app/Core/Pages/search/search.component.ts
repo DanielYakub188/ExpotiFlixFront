@@ -125,7 +125,6 @@ export class SearchComponent {
         this.results = [];
         this.resultadosPlaylist = [];
         const opcion = 'playlist'
-        console.log('consulta de playlist')
 
         this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
           next: (res: { playlists: MyPlaylistsResponse }) => {
