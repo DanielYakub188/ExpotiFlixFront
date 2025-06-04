@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
-import { Playlist } from '../../../Shared/Models/myplaylist-response';
+import { Playlist, PlaylistTrackItem } from '../../../Shared/Models/myplaylist-response';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TrackCardPlaylistComponent } from '../../../Shared/Components/track-card-playlist/track-card-playlist.component';
+import { Track } from '../../../Shared/Models/tracks';
 @Component({
   selector: 'app-playlist',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatIconModule],
+  imports: [CommonModule, RouterLink, MatIconModule,TrackCardPlaylistComponent],
   templateUrl: './playlist.component.html',
   styleUrl: './playlist.component.scss'
 })
@@ -17,6 +19,7 @@ export class PlaylistComponent {
 
   playlistId: string = ' ';
   resultadoPlaylist: Playlist | null = null;
+  resultadoPlaylistTracks: PlaylistTrackItem[] = [];
   meSigue: boolean = false;
   ngOnInit() {
     this.recogerId();
@@ -33,6 +36,7 @@ export class PlaylistComponent {
     this.SelectQueryService.SelectQuery<Playlist>('playlists', this.playlistId)?.subscribe({
       next: (res: Playlist) => {
         this.resultadoPlaylist = res;
+        this.resultadoPlaylistTracks = res.tracks.items;
         console.log(this.resultadoPlaylist);
       },
       error: (err) => {
@@ -46,7 +50,6 @@ export class PlaylistComponent {
     ).subscribe({
       next: (res: boolean[]) => {
         this.meSigue = res[0]; // true si sigue la playlist
-        console.log(this.meSigue)
       },
       error: (err) => {
         console.error('Error verificando si sigue la playlist:', err);

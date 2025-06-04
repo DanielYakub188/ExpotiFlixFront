@@ -1,3 +1,5 @@
+import { Track } from "./tracks";
+
 export interface MyPlaylistsResponse {
   href: string;
   items: Playlist[];
@@ -46,5 +48,17 @@ export interface Owner {
 
 export interface TracksInfo {
   href: string;
+  items: PlaylistTrackItem[];  // <== aquí está la diferencia
+  limit: number;
+  next: string | null;
+  offset: number;
+  previous: string | null;
   total: number;
+}
+
+export interface PlaylistTrackItem {
+  added_at: string;
+  added_by: Owner;
+  is_local: boolean;
+  track: Track;  // Este es tu Track definido normalmente
 }

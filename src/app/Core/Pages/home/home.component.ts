@@ -14,14 +14,14 @@ import { ArtistComponent } from '../artist/artist.component';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit {
 
   //Objetos principales, el usuario autentificado y el auth object
   authObject: string | null = null
   userAuthenticated: boolean = false;
 
 
-
+  
   tipoalbum = "Nuevos Lanzamientos :";
   tipoTrack = "Las mas escuchadas : ";
 
@@ -35,11 +35,6 @@ export class HomeComponent {
   ngAfterViewInit(): void {
     
     this.isLoading=true;
-    const authObjectJson = localStorage.getItem('auth_object');
-    if (authObjectJson) {
-      this.authObject = JSON.parse(authObjectJson)
-      this.userAuthenticated = true
-    }
 
     this.spotifyService.getNewReleases().subscribe({
       next: (res: any) => {

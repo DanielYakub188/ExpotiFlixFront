@@ -5,15 +5,15 @@
       <div class="playlist-card"  *ngFor="let playlist of playlists">
         <a [href]="playlist?.external_urls?.spotify" target="_blank">
           <img
-            [src]="playlist?.images?.at(0)?.url"
+            [src]="playlist?.images?.at(0)?.url | defaultimage"
             alt="{{ playlist?.name }}"
             class="playlist-image"
           />
         </a>
         <div class="playlist-info">
-          <h3 class="playlist-title"> <a [routerLink]="['/Playlist',playlist.id]">{{ playlist?.name }}</a>  </h3>
+          <h3 class="playlist-title"> <a [routerLink]="['/Playlist',playlist?.id]">{{ playlist?.name }}</a>  </h3>
           <p class="playlist-owner">By <a [routerLink]="['/User',playlist?.owner?.id]">{{ playlist?.owner?.display_name }} </a></p>
-          <p class="playlist-tracks">{{ playlist.tracks.total }} Canciones  - <span> {{playlist.public | privacidad}} </span></p>
+          <p class="playlist-tracks">{{ playlist?.tracks?.total }} Canciones  - <span> {{playlist?.public | privacidad}} </span></p>
         </div>
       </div>
     </div>

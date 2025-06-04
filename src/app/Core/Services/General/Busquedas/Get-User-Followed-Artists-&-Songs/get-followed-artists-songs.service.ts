@@ -9,8 +9,8 @@ import { TracksResponse } from '../../../../../Shared/Models/track-response';
 })
 export class GetFollowedArtistsSongsService {
 
-  constructor(private SpotifyService: SpotifyService, private _http: HttpClient) { }
-  private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
+  constructor(private spotifyService: SpotifyService, private _http: HttpClient) { }
+  private token = this.spotifyService.token
 
   GetFollowedArtists(): Observable<SpotifyArtistsResponse> {
     const headers = new HttpHeaders({

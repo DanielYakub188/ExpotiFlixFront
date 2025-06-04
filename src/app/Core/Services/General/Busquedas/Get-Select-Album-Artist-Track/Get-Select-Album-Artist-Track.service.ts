@@ -10,8 +10,8 @@ import { Observable } from 'rxjs';
 export class GetSelectAlbumArtistTrackService {
 
   constructor(private spotifyService: SpotifyService, private _http: HttpClient) { }
-  private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
-
+  private token =  this.spotifyService.token;
+  
   SelectQuery<T>(type: string, id: string):Observable<T> {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`,

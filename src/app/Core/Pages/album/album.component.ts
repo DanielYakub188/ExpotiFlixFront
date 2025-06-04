@@ -38,7 +38,6 @@ export class AlbumComponent {
     this.SelectQueryService.SelectQuery<Album>('albums', this.albumId)?.subscribe({
       next: (res: Album) => {
         this.resultadoAlbum = res;
-        console.log(this.resultadoAlbum)
       },
       error: (err) => {
         console.error('Error al obtener el álbum:', err);
@@ -51,7 +50,6 @@ checkSiSigoalAlbum() {
   }).subscribe({
     next: (res: boolean[]) => {
       this.loSigo = res[0];
-      console.log('¿Sigo el álbum?', this.loSigo);
     },
     error: (err) => {
       console.error('Error verificando si sigues el álbum:', err);
@@ -62,7 +60,6 @@ checkSiSigoalAlbum() {
   recogerId() {
     this.route.paramMap.subscribe(parametro => {
       this.albumId = parametro.get('id') || '';
-      console.log('id del album:', this.albumId);
     })
   }
 }

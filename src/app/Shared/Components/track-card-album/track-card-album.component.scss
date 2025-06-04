@@ -1,9 +1,11 @@
 .trackdiv {
   border-top: groove;
   border-width: 2px;
+  padding: 0.9rem;
 
   padding-bottom: 0.5rem;
   /* Reduce padding inferior */
+  margin-top: 15px;
   border-color: var(--personal-background-search-color);
   border-bottom-style: groove;
 }

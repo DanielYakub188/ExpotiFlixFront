@@ -42,7 +42,15 @@ tracks: any;
   type: string;
   uri: string;
 }
-
+export interface AlbumResponse {
+  href: string;
+  items: Album[];
+  limit: number;
+  next: string | null;
+  offset: number;
+  previous: string | null;
+  total: number;
+}
 export interface Artist {
   external_urls: {
     spotify: string;

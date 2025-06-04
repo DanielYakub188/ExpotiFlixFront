@@ -1,3 +1,7 @@
+export interface SpotifyArtistResponse0
+{
+  artists: SpotifyArtistResponse0
+}
 export interface SpotifyArtistsResponse {
   href: string;
   items: Artist[];

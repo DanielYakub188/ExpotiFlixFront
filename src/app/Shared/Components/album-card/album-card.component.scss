@@ -6,6 +6,7 @@
   border-width: 2px;
   border-color: var(--personal-background-search-color);
   border-bottom-style: groove;
+  transform:scale(0.93)
 }
 
 #albumslider {
@@ -110,13 +111,16 @@ mat-card-footer {
   font-size: 0.73rem;
   margin-left: 15px;
   padding-left: 15px;
+  color:white;
 }
 
 h1 {
   text-align: left;
   padding-top: 10px;
   padding-bottom: 10px;
+  padding-left:25px;
   display: block;
+  color:white;
 }
 
 

@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 export class GetUserFollowedPlaylistService {
 
   constructor(private spotifyService: SpotifyService, private _http: HttpClient) { }
-  private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
+  private token = this.spotifyService.token
 
   GetUserFollowedPlaylist(userId:string):Observable<MyPlaylistsResponse> {
 

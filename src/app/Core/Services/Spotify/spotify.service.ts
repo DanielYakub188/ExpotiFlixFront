@@ -2,11 +2,12 @@
 //1. AUTORIZAR: login.component.ts
 //2. Token : spotify.service.ts
 //3. Recoger Observable: spotify-callback.component.ts
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 //Imports especificos para realizar la tarea de recoger el TOKEN
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -17,12 +18,16 @@ export class SpotifyService {
   clientId:string = '76015d073195471d9659c8692e581274';
   url:string = 'https://accounts.spotify.com/api/token'
   redirectURL:string = 'http://127.0.0.1:4200/Callback'
-  token:string = ''
+  token!: string | null;
   //1. Encabezado de la petición : 
   headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' })
 
   //2. Traigo en el constructor todos los metodos HttpClient
-  constructor(private _http: HttpClient) { }
+  constructor(@Inject(PLATFORM_ID) private platformId: Object,private _http: HttpClient) { 
+    if (isPlatformBrowser(this.platformId)) {    
+      this.token = localStorage.getItem('Auth_Token');
+    }
+  }
   //3. Realizar la petición Get para traer los datos
   getData(code: string, codeVerifier: string): Observable<any> {
     //3.1 Lo que llevará el cuerpo de la petición
@@ -36,18 +41,23 @@ export class SpotifyService {
     //Devuelvo como observable lo recogido mediante una petición POST
     return this._http.post<any>(this.url, body, { headers: this.headers })
   }
+
+  setToken(token: string) {
+      this.token = token;
+      localStorage.setItem('Auth_Token',(token))
+    }
   //Buscar cualquier cosa
   getQuery(query: string, type: string, limit: number): Observable<any> {
-    let token = localStorage.getItem('Auth_Token');
 
-    if (!token) {
+    if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
 
-    token = token.replace(/^"|"$/g, '');
+    
+
 
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${this.token}`
     });
 
     const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=${type}&limit=${limit}`;
@@ -56,16 +66,13 @@ export class SpotifyService {
   }
   //Auto busqueda
   getQueryMe(): Observable<any> {
-    let token = localStorage.getItem('Auth_Token');
-
-    if (!token) {
+    if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
 
-    token = token.replace(/^"|"$/g, '');
 
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${this.token}`
     });
     const url = `https://api.spotify.com/v1/me`;
 
@@ -73,12 +80,10 @@ export class SpotifyService {
   }
   
   getTop50GlobalTracks():Observable<any> {
-    const token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
-
-    if (!token) throw new Error('Token no encontrado');
+    if (!this.token) throw new Error('Token no encontrado');
 
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${this.token}`,
     });
 
     // Playlist de demostración (EDM Hits)
@@ -88,23 +93,20 @@ export class SpotifyService {
     return this._http.get(url, { headers });
   }
   getNewReleases():Observable<any> {
-    let token = localStorage.getItem('Auth_Token');
 
-    if (!token) {
+    if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
 
-    token = token.replace(/^"|"$/g, '');
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${this.token}`,
     });
 
     return this._http.get('https://api.spotify.com/v1/browse/new-releases?limit=10', { headers });
   }
   CheckToken() 
   {
-    let token = localStorage.getItem('Auth_Token');
-    if (!token) {
+    if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
       return false;
     }

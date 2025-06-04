@@ -124,8 +124,6 @@ export class PerfilUsuarioComponent {
     this.PlaylistQueryService.GetMyPersonalPlaylists()?.subscribe({
       next: (res: MyPlaylistsResponse) => {
         this.resultsTusPlaylists = res.items;
-        console.log(res.items)
-        console.log(res)
       },
       error: (err) => {
         console.log('error al recoger playlists personales', err)
@@ -138,7 +136,7 @@ export class PerfilUsuarioComponent {
     next: (res: TracksResponse) => {
       // Mapear correctamente los tracks desde los items
       this.resultsTusTracksFavoritos = res.items.map((item: { track: any; }) => item.track);
-      console.log(this.resultsTusTracksFavoritos);
+
     },
     error: (err: any) => {
       console.log('Error al solicitar canciones favoritas', err);

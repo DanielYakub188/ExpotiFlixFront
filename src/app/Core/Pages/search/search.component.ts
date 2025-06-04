@@ -23,6 +23,8 @@ import { TrackCardComponent } from '../../../Shared/Components/track-card/track-
 import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
 import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist-response';
 import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
+import { Album, Artist, Track } from '../../../Shared/Models/tracks';
+import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../../Shared/Models/artists';
 @Component({
   selector: 'app-search',
   standalone: true,
@@ -47,8 +49,12 @@ export class SearchComponent {
   OpcionElegida = this.Opciones[0];           //Opcion escogida
   isLoading: boolean = false;  //Posibilidad de que esté cargando resultados
   results: any[] = [];        //Almacen de resultados
-  resultadosPlaylist: Playlist[] = [];
 
+
+  resultadosTracks : Track[] = [];
+  resultadoAlbums : Album [] = [];
+  resultadosArtists : Artist[] = [];
+  resultadosPlaylist: Playlist[] = [];
   
   //Variables
   borrarTexto() {
@@ -69,8 +75,7 @@ export class SearchComponent {
     }
     else {
       if (this.OpcionElegida == 'Tracks') {
-        this.results = []; //Reinicio la busqueda
-        this.resultadosPlaylist = [];
+        this.vaciarResultados();
         const opcion = 'track';
         this.spotifyService.getQuery(this.searchText, opcion, 8).subscribe(
           {
@@ -87,8 +92,7 @@ export class SearchComponent {
 
       //BUSQUEDA DE ALBUMS
       if (this.OpcionElegida == 'Albums') {
-        this.results = []; //Reinicio la busqueda
-        this.resultadosPlaylist = [];
+        this.vaciarResultados();
         const opcion = 'album'
         //Recojo el Observable JSON
         this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
@@ -105,15 +109,16 @@ export class SearchComponent {
 
       //Busqueda de artistas
       if (this.OpcionElegida == 'Artists') {
-        this.results = []; //Reinicio la busqueda
-        this.resultadosPlaylist = [];
-        const opcion = 'artist'
+        this.vaciarResultados();
+        const opcion = 'artist';
 
         this.spotifyService.getQuery(this.searchText, opcion, 10)
           .subscribe({
             next: (res: any) => {
               this.results = res.artists.items;
               this.isLoading = false;
+              console.log(res)
+              console.log(res.items)
             },
             error: (err) => {
               console.log('error al solicitar', err)
@@ -138,5 +143,13 @@ export class SearchComponent {
 
       }
     }
+  }
+  vaciarResultados()
+  {
+    
+    this.resultadosTracks = [];
+    this.resultadoAlbums = [];
+    this.resultadosArtists = [];
+    this.resultadosPlaylist = [];
   }
 }

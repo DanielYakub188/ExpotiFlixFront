@@ -5,14 +5,15 @@ import { HttpClient } from '@angular/common/http';
 import { SpotifyArtistsResponse, Artist,Image } from '../../../../../Shared/Models/artists';
 import { Track } from '../../../../../Shared/Models/tracks';
 import { TracksResponse } from '../../../../../Shared/Models/track-response';
+import { SpotifyService } from '../../../Spotify/spotify.service';
 @Injectable({
   providedIn: 'root'
 })
 export class GetTopUserFavoritesService {
 
-constructor(private _http: HttpClient) { }
+constructor(private _http: HttpClient, private spotifyService:SpotifyService) { }
 
-  private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
+  private token = this.spotifyService.token
 
   getTopUserFavoritesArtists()
   { 

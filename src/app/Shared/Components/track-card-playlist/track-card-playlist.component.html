@@ -1,0 +1,83 @@
+<div class="trackdiv">
+  <h1>{{ tipo }}</h1>
+  <div class="responsive-table-wrapper">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 full-width">
+
+    <!-- Posición -->
+    <ng-container matColumnDef="position">
+      <th mat-header-cell *matHeaderCellDef class="col-position">#</th>
+      <td mat-cell *matCellDef="let track; let i = index" class="col-position">{{ i + 1 }}</td>
+    </ng-container>
+
+    <!-- Título con imagen -->
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef class="col-title header-title">Título</th>
+      <td mat-cell class="mat-cell song-title-cell col-title" *matCellDef="let track">
+        <div class="title-cell">
+          <img [src]="track.track.album.images[0]?.url" alt="Portada" class="cover-img" />
+          <div class="title-text">
+            <div class="song-name">
+              <a [routerLink]="['/Track', track.track.id]">{{ track.track.name }}</a>
+            </div>
+            <div class="artist-name">
+              <a [routerLink]="['/Artist', track.track.artists[0]?.id]">
+                {{ track.track.artists[0]?.name }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Álbum -->
+    <ng-container matColumnDef="album">
+      <th mat-header-cell *matHeaderCellDef class="col-album">Álbum</th>
+      <td mat-cell *matCellDef="let track" class="mat-cell album-cell col-album">
+        <a [routerLink]="['/Album', track.track.album.id]">
+          {{ track.track.album.name }}
+        </a>
+      </td>
+    </ng-container>
+
+    <!-- Fecha añadida -->
+    <ng-container matColumnDef="added">
+      <th mat-header-cell *matHeaderCellDef class="col-added">Añadida el ...</th>
+      <td mat-cell *matCellDef="let track" class="col-added">
+        {{ track.added_at | fechacortaes }}
+      </td>
+    </ng-container>
+
+    <!-- Duración -->
+    <ng-container matColumnDef="duration">
+      <th mat-header-cell *matHeaderCellDef class="col-duration">Duración</th>
+      <td mat-cell *matCellDef="let track" class="col-duration">
+        {{ getDuration(track.track.duration_ms)}}
+      </td>
+    </ng-container>
+
+    <!-- Opciones -->
+    <ng-container matColumnDef="options">
+      <th mat-header-cell *matHeaderCellDef class="col-options">Opciones</th>
+      <td mat-cell *matCellDef="let track" class="col-options">
+        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Opciones">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item>
+            <mat-icon color="primary">favorite</mat-icon>
+            <span>Marcar como favorito</span>
+          </button>
+        </mat-menu>
+      </td>
+    </ng-container>
+
+    <!-- Filas -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  <mat-paginator [pageSize]="10"
+               [pageSizeOptions]="[5, 10, 25, 50]"
+               showFirstLastButtons>
+</mat-paginator>
+</div>
+</div>

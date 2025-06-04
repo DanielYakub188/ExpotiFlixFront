@@ -9,9 +9,9 @@ import { MyPlaylistsResponse } from '../../../../../Shared/Models/myplaylist-res
 })
 export class GetUserPlaylistsService {
 
-  constructor(private SpotifyService: SpotifyService, private _http: HttpClient) { }
+  constructor(private spotifyService: SpotifyService, private _http: HttpClient) { }
 
-  private token = localStorage.getItem('Auth_Token')?.replace(/^"|"$/g, '');
+  private token = this.spotifyService.token
 
 GetMyPersonalPlaylists(): Observable<MyPlaylistsResponse> {
   if (!this.token) throw new Error('Token no encontrado');

@@ -18,10 +18,11 @@ import { TracksResponse } from '../../Models/track-response';
 
 //Import pipe
 import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-track-card-album',
   standalone: true,
-  imports: [MatDividerModule,PipeDdMmYyyyPipe,MatListModule,RouterLink,MatMenuModule,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
+  imports: [MatDividerModule,CommonModule,PipeDdMmYyyyPipe,MatListModule,RouterLink,MatMenuModule,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
   templateUrl: './track-card-album.component.html',
   styleUrl: './track-card-album.component.scss'
 })
