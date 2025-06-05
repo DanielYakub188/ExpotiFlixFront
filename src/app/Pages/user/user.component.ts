@@ -4,11 +4,11 @@ import { CommonModule } from '@angular/common';
 
 
 //Import Componentes
-import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
+import { PlaylistCardProfileComponent } from '../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
 //Import Servicios
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
-import { GetUserFollowedPlaylistService } from '../../Services/General/Busquedas/Get-User-Followed-Playlist/Get-User-Followed-Playlist.service';
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { GetUserFollowedPlaylistService } from '../../Core/Services/General/Busquedas/Get-User-Followed-Playlist/Get-User-Followed-Playlist.service';
+import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 
 //Import Material
 import { MatTabsModule } from '@angular/material/tabs';
@@ -16,8 +16,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 
 //Import interfaces
-import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist-response';
-import { Usuario } from '../../../Shared/Models/usuario';
+import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-response';
+import { Usuario } from '../../Shared/Models/usuario';
 @Component({
   selector: 'app-user',
   standalone: true,

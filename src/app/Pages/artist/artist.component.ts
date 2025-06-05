@@ -3,23 +3,23 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CompactNumberPipePipe } from '../../../Shared/Pipes/compact-number/compact-number-pipe.pipe';
+import { CompactNumberPipePipe } from '../../Shared/Pipes/compact-number/compact-number-pipe.pipe';
 //Import services
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
-import { Artist } from '../../../Shared/Models/artists';
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+import { Artist } from '../../Shared/Models/artists';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 
 //Import componentes
-import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
-import { TrackCardProfileComponent } from '../../../Shared/Components/track-card-profile/track-card-profile.component';
-import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
-import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
+import { TrackCardComponent } from '../../Shared/Components/track-card/track-card.component';
+import { TrackCardProfileComponent } from '../../Shared/Components/track-card-profile/track-card-profile.component';
+import { AlbumCardComponent } from '../../Shared/Components/album-card/album-card.component';
+import { ArtistCardComponent } from '../../Shared/Components/artist-card/artist-card.component';
 //Import interfaces
-import { Album, AlbumResponse, Track } from '../../../Shared/Models/tracks';
+import { Album, AlbumResponse, Track } from '../../Shared/Models/tracks';
 @Component({
   selector: 'app-artist',
   standalone: true,
-  imports: [MatCardModule, MatIconModule, CompactNumberPipePipe, TrackCardComponent, CommonModule, TrackCardProfileComponent, AlbumCardComponent, ArtistCardComponent, TrackCardComponent],
+  imports: [MatCardModule, MatIconModule, CompactNumberPipePipe, TrackCardComponent, CommonModule, AlbumCardComponent, TrackCardComponent],
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss'
 })

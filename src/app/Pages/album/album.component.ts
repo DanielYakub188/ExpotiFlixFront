@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
-import { Album } from '../../../Shared/Models/tracks';
+import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+import { Album } from '../../Shared/Models/tracks';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { PipeDdMmYyyyPipe } from '../../../Shared/Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
+import { PipeDdMmYyyyPipe } from '../../Shared/Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Pipe } from '@angular/core';
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
-import { TrackCardAlbumComponent } from '../../../Shared/Components/track-card-album/track-card-album.component';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TrackCardAlbumComponent } from '../../Shared/Components/track-card-album/track-card-album.component';
+import { DurationPipePipe } from '../../Shared/Pipes/duration-time/durationPipe.pipe';
 @Component({
   selector: 'app-album',
   standalone: true,
-  imports: [MatIcon, RouterLink, PipeDdMmYyyyPipe, DatePipe, CommonModule, TrackCardAlbumComponent],
+  imports: [MatIcon, RouterLink, PipeDdMmYyyyPipe,DurationPipePipe, DatePipe, CommonModule, TrackCardAlbumComponent],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss'
 })

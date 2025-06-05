@@ -1,7 +1,7 @@
 import { Component, AfterViewChecked, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SpotifyService } from '../../Services/Spotify/spotify.service';
-import { GetUserPlaylistsService } from '../../Services/General/Busquedas/GetUserPlaylists/GetUserPlaylists.service';
+import { SpotifyService } from '../../Core/Services/Spotify/spotify.service';
+import { GetUserPlaylistsService } from '../../Core/Services/General/Busquedas/GetUserPlaylists/GetUserPlaylists.service';
 
 //Import Material
 import { MatCardModule } from '@angular/material/card';
@@ -9,28 +9,28 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { MatIcon } from '@angular/material/icon';
 //Import Interfaces
-import { SpotifyArtistsResponse, Artist, Image } from '../../../Shared/Models/artists';
-import { Usuario } from '../../../Shared/Models/usuario';
-import { TracksResponse } from '../../../Shared/Models/track-response';
-import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist-response';
+import { SpotifyArtistsResponse, Artist, Image } from '../../Shared/Models/artists';
+import { Usuario } from '../../Shared/Models/usuario';
+import { TracksResponse } from '../../Shared/Models/track-response';
+import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-response';
 
 //Import Componente
-import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
-import { Track } from '../../../Shared/Models/tracks';
-import { TrackCardProfileComponent } from '../../../Shared/Components/track-card-profile/track-card-profile.component';
-import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
+import { ArtistCardComponent } from '../../Shared/Components/artist-card/artist-card.component';
+import { Track } from '../../Shared/Models/tracks';
+import { TrackCardProfileComponent } from '../../Shared/Components/track-card-profile/track-card-profile.component';
+import { PlaylistCardProfileComponent } from '../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
 
 //Import Services
-import { GetTopUserFavoritesService } from '../../Services/General/Busquedas/GetTopUserFavorites/GetTopUserFavorites.service';
-import { GetFollowedArtistsSongsService } from '../../Services/General/Busquedas/Get-User-Followed-Artists-&-Songs/get-followed-artists-songs.service';
+import { GetTopUserFavoritesService } from '../../Core/Services/General/Busquedas/GetTopUserFavorites/GetTopUserFavorites.service';
+import { GetFollowedArtistsSongsService } from '../../Core/Services/General/Busquedas/Get-User-Followed-Artists-&-Songs/get-followed-artists-songs.service';
 
 import { map, tap } from 'rxjs';
-import { TrackCardComponent } from "../../../Shared/Components/track-card/track-card.component";
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TrackCardComponent } from "../../Shared/Components/track-card/track-card.component";
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 @Component({
   selector: 'app-perfil-usuario',
   standalone: true,
-  imports: [MatCardModule, MatTabsModule, ArtistCardComponent, TrackCardProfileComponent, PlaylistCardProfileComponent, MatIcon, TrackCardComponent],
+  imports: [MatCardModule, MatTabsModule, ArtistCardComponent, TrackCardProfileComponent, PlaylistCardProfileComponent, TrackCardComponent],
   templateUrl: './perfil-usuario.component.html',
   styleUrl: './perfil-usuario.component.scss'
 })

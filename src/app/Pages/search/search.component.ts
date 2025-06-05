@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -16,17 +16,17 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // Imports Web
 import { HttpClientModule } from '@angular/common/http';
-import { SpotifyService } from '../../Services/Spotify/spotify.service';
+import { SpotifyService } from '../../Core/Services/Spotify/spotify.service';
 
 // Imports Componentes
-import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
-import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
-import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
-import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist-response';
-import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
-import { Album, Artist, Track } from '../../../Shared/Models/tracks';
-import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../../Shared/Models/artists';
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { AlbumCardComponent } from '../../Shared/Components/album-card/album-card.component';
+import { TrackCardComponent } from '../../Shared/Components/track-card/track-card.component';
+import { ArtistCardComponent } from '../../Shared/Components/artist-card/artist-card.component';
+import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-response';
+import { PlaylistCardProfileComponent } from '../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
+import { Album, Artist, Track } from '../../Shared/Models/tracks';
+import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../Shared/Models/artists';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User's-Any/Check-User's-Any.service';
 
 @Component({
   selector: 'app-search',
@@ -53,14 +53,31 @@ import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-Use
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })
-export class SearchComponent {
-    constructor(
+export class SearchComponent implements OnInit {
+  constructor(
     private spotifyService: SpotifyService,
     private checkfollowService: CheckUsersAnyService
-  ) {}
+  ) { }
+
+  
+  private searchSubject = new Subject<string>();
+  ngOnInit(): void {
+    this.searchSubject.pipe(
+      debounceTime(400),               // Espera 400ms después de la última tecla
+      distinctUntilChanged(),          // Solo si cambia el texto
+      filter(text => text.length >= 3) // Solo si tiene al menos 2 letras
+    ).subscribe(text => {
+      this.buscar(); // Llama a tu función de búsqueda
+    });
+  }
+
+
+
+
+
 
   tracksFavoritos: boolean[] = [];
-  private searchSubject = new Subject<string>();
+
 
   // Variables
   Opciones = ['Tracks', 'Albums', 'Artists', 'Playlists'];
@@ -170,4 +187,8 @@ export class SearchComponent {
     this.resultadosArtists = [];
     this.resultadosPlaylist = [];
   }
+  
+  onSearchTextChanged(text: string): void {
+  this.searchSubject.next(text);
+}
 }

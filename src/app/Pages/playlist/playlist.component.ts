@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { Playlist, PlaylistTrackItem } from '../../../Shared/Models/myplaylist-response';
+import { Playlist, PlaylistTrackItem } from '../../Shared/Models/myplaylist-response';
 import { RouterLink, ActivatedRoute } from '@angular/router';
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
-import { TrackCardPlaylistComponent } from '../../../Shared/Components/track-card-playlist/track-card-playlist.component';
-import { Track } from '../../../Shared/Models/tracks';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TrackCardPlaylistComponent } from '../../Shared/Components/track-card-playlist/track-card-playlist.component';
+import { Track } from '../../Shared/Models/tracks';
 @Component({
   selector: 'app-playlist',
   standalone: true,

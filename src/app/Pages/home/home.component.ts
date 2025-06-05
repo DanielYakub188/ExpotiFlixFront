@@ -1,20 +1,20 @@
 import { Component, AfterViewInit } from '@angular/core';
 import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
-import { SpotifyService } from '../../Services/Spotify/spotify.service';
-import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
-import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
+import { SpotifyService } from '../../Core/Services/Spotify/spotify.service';
+import { TrackCardComponent } from '../../Shared/Components/track-card/track-card.component';
+import { AlbumCardComponent } from '../../Shared/Components/album-card/album-card.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AlbumComponent } from '../album/album.component';
 import { ArtistComponent } from '../artist/artist.component';
-import { Playlist, PlaylistTrackItem } from '../../../Shared/Models/myplaylist-response';
-import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
-import { GetSelectAlbumArtistTrackService } from '../../Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
-import { TrackCardPlaylistComponent } from "../../../Shared/Components/track-card-playlist/track-card-playlist.component";
+import { Playlist, PlaylistTrackItem } from '../../Shared/Models/myplaylist-response';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
+import { TrackCardPlaylistComponent } from "../../Shared/Components/track-card-playlist/track-card-playlist.component";
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [MatCard, MatCardHeader, MatCardContent, MatCardTitle, CommonModule, TrackCardComponent, AlbumCardComponent, MatProgressSpinnerModule, TrackCardPlaylistComponent],
+  imports: [MatCard, MatCardHeader, MatCardContent, MatCardTitle, CommonModule, AlbumCardComponent, MatProgressSpinnerModule, TrackCardPlaylistComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
