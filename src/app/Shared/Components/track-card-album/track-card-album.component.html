@@ -41,16 +41,23 @@
     <!-- Opciones (menú) -->
     <ng-container matColumnDef="...">
       <th mat-header-cell *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let track">
-        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Menú">
-          <mat-icon>more_vert</mat-icon>
+      <td mat-cell *matCellDef="let track; let i = index">
+                  <!-- Botón directo de favorito -->
+        <button mat-icon-button (click)="toggleFavorito(i, track.id)" [color]="favoritos[i] ? 'warn' : ''"
+          aria-label="Favorito directo">
+          <mat-icon>{{ favoritos[i] ? 'favorite' : 'favorite_border' }}</mat-icon>
         </button>
-        <mat-menu #menu="matMenu">
-          <button mat-menu-item>
-            <mat-icon>favorite</mat-icon>
-            <span>Marcar como favorito</span>
+          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Opciones">
+            <mat-icon>more_vert</mat-icon>
           </button>
-        </mat-menu>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="toggleFavorito(i, track.id)">
+              <mat-icon color="primary" [ngClass]="{ 'animate-fav': isAnimating[i] }">
+                {{ favoritos[i] ? 'favorite' : 'favorite_border' }}
+              </mat-icon>
+              <span>{{ favoritos[i] ? 'Quitar de favoritos' : 'Agregar a favoritos' }}</span>
+            </button>
+          </mat-menu>
       </td>
     </ng-container>
 

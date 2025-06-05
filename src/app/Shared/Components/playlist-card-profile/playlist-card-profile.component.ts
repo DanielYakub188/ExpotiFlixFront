@@ -17,7 +17,6 @@ import { DefaultImagePipe } from '../../Pipes/default-image/default-image.pipe';
 export class PlaylistCardProfileComponent {
    @Input() playlists: Playlist[] = [];
    @Input() tituloTexto : string='';
-
    ngOnInit(){
     console.log('en nginit',this.playlists);
    }

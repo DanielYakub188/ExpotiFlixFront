@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, ViewChild, AfterViewInit} from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, ViewChild, AfterViewInit } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 
@@ -23,20 +23,26 @@ import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yy
 import { RouterLink } from '@angular/router';
 import { PlaylistTrackItem } from '../../Models/myplaylist-response';
 import { FechaCortaPipePipe } from '../../Pipes/fecha-corta-pipe/fecha-corta-pipe.pipe';
+import { SpotifyService } from '../../../Core/Services/Spotify/spotify.service';
+import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
+import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+
 @Component({
   selector: 'app-track-card-playlist',
   standalone: true,
-  imports: [MatDividerModule,MatPaginator, FechaCortaPipePipe, RouterLink, MatListModule, MatMenuModule, PipeDdMmYyyyPipe, MatTableModule, MatSortModule, MatPaginatorModule, MatButtonModule, MatCard, MatCardModule, MatIconModule],
+  imports: [MatDividerModule, CommonModule, MatPaginator, FechaCortaPipePipe, RouterLink, MatListModule, MatMenuModule, PipeDdMmYyyyPipe, MatTableModule, MatSortModule, MatPaginatorModule, MatButtonModule, MatCard, MatCardModule, MatIconModule],
   templateUrl: './track-card-playlist.component.html',
   styleUrl: './track-card-playlist.component.scss'
 })
 export class TrackCardPlaylistComponent {
-
+  constructor( private addService: AddNewFavoriteSongService, private deleteService: DeleteFavoriteSongService) { }
   @Input() canciones: PlaylistTrackItem[] = [];
-  
-  @Input() tipo: string = "";
-  displayedColumns: string[] = ['position', 'title', 'album', 'added', 'duration', 'options'];
 
+  @Input() tipo: string = "";
+
+  @Input() favoritos: Boolean[] = [];
+  displayedColumns: string[] = ['position', 'title', 'album', 'added', 'duration', 'options'];
+  isAnimating: boolean[] = [];
   //Paginador
   dataSource = new MatTableDataSource<PlaylistTrackItem>();
 
@@ -56,5 +62,33 @@ export class TrackCardPlaylistComponent {
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  }
+  toggleFavorito(index: number, trackId: string): void {
+    const isFav: Boolean = this.favoritos[index];
+
+    if (isFav) {
+      this.deleteService.deleteFavoriteSong(trackId).subscribe({
+        next: () => {
+          (this.favoritos[index] = false)
+
+          this.resetAnimation(index);
+        },
+        error: (err) => console.error('Error removing favorite:', err),
+
+      });
+    } else {
+      this.addService.addNewFavoriteSong(trackId).subscribe({
+        next: () => {
+          (this.favoritos[index] = true)
+          this.resetAnimation(index);
+        },
+        error: (err) => console.error('Error adding favorite:', err),
+      });
+    }
+  }
+  resetAnimation(index: number) {
+    setTimeout(() => {
+      this.isAnimating[index] = false;
+    }, 300); // Debe coincidir con la duración del CSS
   }
 }

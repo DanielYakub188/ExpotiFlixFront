@@ -6,15 +6,9 @@
       <mat-card-content>
         <br>
         <!------>
-            <!-- SPINNER DE CARGA -->
-            <div *ngIf="isLoading" class="loading-container">
-                <mat-spinner></mat-spinner> <!-- Spinner de Angular Material -->
-                <p>Cargando...</p>
-            </div>
          <app-album-card *ngIf="resultsNewAlbums" [tipo]="tipoalbum" [albums]="resultsNewAlbums"></app-album-card>
-         <app-track-card *ngIf="resultsTopTracks" [tipo]="'Nuevos Lanzamientos'" [canciones]="resultsTopTracks"></app-track-card>
+         <app-track-card-playlist *ngIf="resultsTopTracks" [tipo]="'Nuevos Lanzamientos'" [canciones]="resultadoPlaylistTracks" [favoritos]="tracksTopFavoritos"></app-track-card-playlist>
         <!------>
       </mat-card-content>
     </mat-card>
 </div>
-  

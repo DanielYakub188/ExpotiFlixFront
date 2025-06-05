@@ -25,6 +25,9 @@
 
         <!-- Total de canciones -->
         <span class="album-details">• {{ resultadoAlbum.total_tracks }} canciones</span>
+
+        
+        <span class="album-details">• {{ totalTiempo }}</span>
       </div>
 
       <div class="artist-buttons">
@@ -39,6 +42,7 @@
   </div>
   <app-track-card-album
   [canciones]="resultadoAlbum.tracks?.items"
+  [favoritos]="tracksTopFavoritos"
   >
 </app-track-card-album>
   </div>

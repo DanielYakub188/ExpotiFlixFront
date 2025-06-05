@@ -2,22 +2,23 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 
-
-//Imports Material
+// Imports Material
 import { MatCardModule } from '@angular/material/card';
 import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput, MatInputModule } from '@angular/material/input';
 import { MatSelectionList } from '@angular/material/list';
-import { MatSelectModule } from '@angular/material/select'
+import { MatSelectModule } from '@angular/material/select';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-//Imports Web
+// Imports Web
 import { HttpClientModule } from '@angular/common/http';
 import { SpotifyService } from '../../Services/Spotify/spotify.service';
 
-//Imports Componentes
+// Imports Componentes
 import { AlbumCardComponent } from '../../../Shared/Components/album-card/album-card.component';
 import { TrackCardComponent } from '../../../Shared/Components/track-card/track-card.component';
 import { ArtistCardComponent } from '../../../Shared/Components/artist-card/artist-card.component';
@@ -25,128 +26,145 @@ import { MyPlaylistsResponse, Playlist } from '../../../Shared/Models/myplaylist
 import { PlaylistCardProfileComponent } from '../../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
 import { Album, Artist, Track } from '../../../Shared/Models/tracks';
 import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../../Shared/Models/artists';
+import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [MatCardModule, TrackCardComponent, PlaylistCardProfileComponent, AlbumCardComponent, MatProgressSpinnerModule, HttpClientModule, FormsModule, CommonModule, MatIconModule, MatFormField, MatFormFieldModule, MatInputModule, MatInput, MatSelectionList, MatSelectModule, CommonModule, ArtistCardComponent, PlaylistCardProfileComponent],
+  imports: [
+    MatCardModule,
+    TrackCardComponent,
+    PlaylistCardProfileComponent,
+    AlbumCardComponent,
+    MatProgressSpinnerModule,
+    HttpClientModule,
+    FormsModule,
+    CommonModule,
+    MatIconModule,
+    MatFormField,
+    MatFormFieldModule,
+    MatInputModule,
+    MatInput,
+    MatSelectionList,
+    MatSelectModule,
+    ArtistCardComponent,
+    PlaylistCardProfileComponent
+  ],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })
 export class SearchComponent {
-  constructor(private spotifyService: SpotifyService) { }
+    constructor(
+    private spotifyService: SpotifyService,
+    private checkfollowService: CheckUsersAnyService
+  ) {}
 
+  tracksFavoritos: boolean[] = [];
+  private searchSubject = new Subject<string>();
 
+  // Variables
+  Opciones = ['Tracks', 'Albums', 'Artists', 'Playlists'];
+  searchText = '';
+  OpcionElegida = this.Opciones[0];
+  isLoading: boolean = false;
+  results: any[] = [];
 
-  //Variables
-  Opciones =
-    [
-      'Tracks',
-      'Albums',
-      'Artists',
-      'Playlists'
-    ]
-  searchText = '';            //Texto de busqueda
-  OpcionElegida = this.Opciones[0];           //Opcion escogida
-  isLoading: boolean = false;  //Posibilidad de que esté cargando resultados
-  results: any[] = [];        //Almacen de resultados
-
-
-  resultadosTracks : Track[] = [];
-  resultadoAlbums : Album [] = [];
-  resultadosArtists : Artist[] = [];
+  resultadosTracks: Track[] = [];
+  resultadoAlbums: Album[] = [];
+  resultadosArtists: Artist[] = [];
   resultadosPlaylist: Playlist[] = [];
-  
-  //Variables
+
   borrarTexto() {
     this.searchText = '';
   }
+
   onOpcionChange() {
-    this.results = [];         // Vacía resultados
-    this.isLoading = false;    // Asegura que el spinner no quede visible
+    this.results = [];
+    this.isLoading = false;
   }
+
   buscar() {
+    this.isLoading = true;
 
-    this.isLoading = true;  //Esta cargando
-
-    //BUSQUEDA DE TRACKS CANCIONES
-
-    if (this.searchText == '') {
-
+    if (this.searchText === '') {
+      this.isLoading = false;
+      return;
     }
-    else {
-      if (this.OpcionElegida == 'Tracks') {
-        this.vaciarResultados();
-        const opcion = 'track';
-        this.spotifyService.getQuery(this.searchText, opcion, 8).subscribe(
-          {
-            next: (res: any) => {
-              this.results = res.tracks.items;
-              this.isLoading = false;
+
+    if (this.OpcionElegida === 'Tracks') {
+      this.vaciarResultados();
+      const opcion = 'track';
+      this.spotifyService.getQuery(this.searchText, opcion, 8).subscribe({
+        next: (res: any) => {
+          this.results = res.tracks.items;
+          this.isLoading = false;
+
+          // Obtener IDs de canciones del resultado
+          const trackIds = this.results.map(item => item.id).filter(Boolean);
+
+          // Verificar cuáles están en favoritos
+          this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
+            next: (res: boolean[]) => {
+              this.tracksFavoritos = res;
+              console.log('Favoritos:', res);
             },
-            error: (err) => {
-              console.log('error al solicitar', err)
+            error: err => {
+              console.error('Error al comprobar favoritos', err);
             }
           });
-      }
-      //BUSQUEDA DE TRACKS CANCIONES
+        },
+        error: (err) => {
+          console.log('error al solicitar', err);
+        }
+      });
+    }
 
-      //BUSQUEDA DE ALBUMS
-      if (this.OpcionElegida == 'Albums') {
-        this.vaciarResultados();
-        const opcion = 'album'
-        //Recojo el Observable JSON
-        this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
-          next: (res: any) => {
-            this.results = res.albums.items.slice(0, 10);
-            this.isLoading = false; // 👈 Finaliza la carga
-          },
-          error: (err) => {
-            console.log('error al solicitar', err)
-          }
-        });
-      }
-      //BUSQUEDA DE ALBUMS
+    if (this.OpcionElegida === 'Albums') {
+      this.vaciarResultados();
+      const opcion = 'album';
+      this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
+        next: (res: any) => {
+          this.results = res.albums.items.slice(0, 10);
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.log('error al solicitar', err);
+        }
+      });
+    }
 
-      //Busqueda de artistas
-      if (this.OpcionElegida == 'Artists') {
-        this.vaciarResultados();
-        const opcion = 'artist';
+    if (this.OpcionElegida === 'Artists') {
+      this.vaciarResultados();
+      const opcion = 'artist';
+      this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
+        next: (res: any) => {
+          this.results = res.artists.items;
+          this.isLoading = false;
+          console.log(res);
+        },
+        error: (err) => {
+          console.log('error al solicitar', err);
+        }
+      });
+    }
 
-        this.spotifyService.getQuery(this.searchText, opcion, 10)
-          .subscribe({
-            next: (res: any) => {
-              this.results = res.artists.items;
-              this.isLoading = false;
-              console.log(res)
-              console.log(res.items)
-            },
-            error: (err) => {
-              console.log('error al solicitar', err)
-            }
-          })
-
-      }
-      if (this.OpcionElegida == 'Playlists') {
-        this.results = [];
-        this.resultadosPlaylist = [];
-        const opcion = 'playlist'
-
-        this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
-          next: (res: { playlists: MyPlaylistsResponse }) => {
-            this.resultadosPlaylist = res.playlists.items;
-            this.isLoading = false;
-          },
-          error: (err) => {
-            console.log('error al solicitar', err);
-          }
-        })
-
-      }
+    if (this.OpcionElegida === 'Playlists') {
+      this.results = [];
+      this.resultadosPlaylist = [];
+      const opcion = 'playlist';
+      this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
+        next: (res: { playlists: MyPlaylistsResponse }) => {
+          this.resultadosPlaylist = res.playlists.items;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          console.log('error al solicitar', err);
+        }
+      });
     }
   }
-  vaciarResultados()
-  {
-    
+
+  vaciarResultados() {
     this.resultadosTracks = [];
     this.resultadoAlbums = [];
     this.resultadosArtists = [];

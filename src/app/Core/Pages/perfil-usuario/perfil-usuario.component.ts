@@ -26,6 +26,7 @@ import { GetFollowedArtistsSongsService } from '../../Services/General/Busquedas
 
 import { map, tap } from 'rxjs';
 import { TrackCardComponent } from "../../../Shared/Components/track-card/track-card.component";
+import { CheckUsersAnyService } from '../../Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 @Component({
   selector: 'app-perfil-usuario',
   standalone: true,
@@ -34,7 +35,7 @@ import { TrackCardComponent } from "../../../Shared/Components/track-card/track-
   styleUrl: './perfil-usuario.component.scss'
 })
 export class PerfilUsuarioComponent {
-  constructor(private SpotifyService: SpotifyService, private FollowedQueryService: GetFollowedArtistsSongsService, private PlaylistQueryService: GetUserPlaylistsService, private AuxiliarQueryService: GetTopUserFavoritesService) { }
+  constructor(private SpotifyService: SpotifyService, private checkfollowService: CheckUsersAnyService, private FollowedQueryService: GetFollowedArtistsSongsService, private PlaylistQueryService: GetUserPlaylistsService, private AuxiliarQueryService: GetTopUserFavoritesService) { }
 
   results: Usuario | null = null;
   resultsMasEscuchadosArtists: Artist[] = [];
@@ -42,6 +43,9 @@ export class PerfilUsuarioComponent {
   resultsTusTracksMasEscuchados: Track[] = [];
   resultsTusTracksFavoritos: any[] = [];
   resultsTusPlaylists: Playlist[] = [];
+
+  tracksFavoritos: boolean[] = [];
+  tracksTopFavoritos: boolean[] = [];
 
   profileImageUrl: string = '';
 
@@ -100,6 +104,19 @@ export class PerfilUsuarioComponent {
         next: (res: TracksResponse) => {
           this.resultsTusTracksMasEscuchados = res.items;
           // console.log('Tracks más escuchados:', this.resultsTusTracksMasEscuchados);
+          // Obtener IDs de canciones del resultado
+          const trackIds = this.resultsTusTracksMasEscuchados.map(item => item.id).filter(Boolean);
+
+          // Verificar cuáles están en favoritos
+          this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
+            next: (res: boolean[]) => {
+              this.tracksTopFavoritos = res;
+              console.log('Favoritos:', res);
+            },
+            error: err => {
+              console.error('Error al comprobar favoritos', err);
+            }
+          });
         },
         error: (err: any) => console.error(err)
       });
@@ -132,15 +149,29 @@ export class PerfilUsuarioComponent {
     // lógica futura https://api.spotify.com/v1/me/playlists 
   }
   viewFavoriteSongs() {
-  this.FollowedQueryService.GetFollowedSongs()?.subscribe({
-    next: (res: TracksResponse) => {
-      // Mapear correctamente los tracks desde los items
-      this.resultsTusTracksFavoritos = res.items.map((item: { track: any; }) => item.track);
+    this.FollowedQueryService.GetFollowedSongs()?.subscribe({
+      next: (res: TracksResponse) => {
+        // Mapear correctamente los tracks desde los items
+        this.resultsTusTracksFavoritos = res.items.map((item: { track: Track; }) => item.track);
 
-    },
-    error: (err: any) => {
-      console.log('Error al solicitar canciones favoritas', err);
-    }
-  });
-}
+
+        // Obtener IDs de canciones
+        const trackIds = this.resultsTusTracksFavoritos.map(track => track.id).filter(Boolean);
+
+        // Verificar cuáles están en favoritos
+        this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
+          next: (res: boolean[]) => {
+            this.tracksFavoritos = res;
+            console.log(res)
+          },
+          error: err => {
+            console.error('Error al comprobar favoritos', err);
+          }
+        });
+      },
+      error: (err: any) => {
+        console.log('Error al solicitar canciones favoritas', err);
+      }
+    });
+  }
 }

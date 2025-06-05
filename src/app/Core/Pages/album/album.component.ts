@@ -12,21 +12,22 @@ import { TrackCardAlbumComponent } from '../../../Shared/Components/track-card-a
 @Component({
   selector: 'app-album',
   standalone: true,
-  imports: [MatIcon,RouterLink,PipeDdMmYyyyPipe,DatePipe,CommonModule,TrackCardAlbumComponent],
+  imports: [MatIcon, RouterLink, PipeDdMmYyyyPipe, DatePipe, CommonModule, TrackCardAlbumComponent],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss'
 })
 export class AlbumComponent {
-  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService,private checkService: CheckUsersAnyService) { }
+  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkService: CheckUsersAnyService) { }
   albumId: string = '';
   resultadoAlbum: Album | null = null;
+  tracksTopFavoritos: boolean[] = [];
   tipos =
     [
       'albums',
       'artists',
       'tracks'
     ];
-    loSigo:boolean=false;
+  loSigo: boolean = false;
   totalTiempo: number = 0;
   ngOnInit() {
     this.recogerId();
@@ -35,27 +36,48 @@ export class AlbumComponent {
   }
 
   viewSelectedAlbum() {
-    this.SelectQueryService.SelectQuery<Album>('albums', this.albumId)?.subscribe({
-      next: (res: Album) => {
-        this.resultadoAlbum = res;
-      },
-      error: (err) => {
-        console.error('Error al obtener el álbum:', err);
-      }
-    });
-  }
-checkSiSigoalAlbum() {
-  this.checkService.SelectQuery<boolean[]>('me/albums/contains', {
-    ids: this.albumId
-  }).subscribe({
-    next: (res: boolean[]) => {
-      this.loSigo = res[0];
+  this.SelectQueryService.SelectQuery<Album>('albums', this.albumId)?.subscribe({
+    next: (res: Album) => {
+      this.resultadoAlbum = res;
+
+      const tracks = this.resultadoAlbum?.tracks?.items || [];
+
+      // Obtener IDs de canciones
+      const trackIds = tracks.map((track: { id: any; }) => track.id).filter(Boolean);
+
+      // Calcular duración total del álbum
+      this.totalTiempo = tracks.reduce((sum: any, track: { duration_ms: any; }) => sum + track.duration_ms, 0);
+
+      // Verificar cuáles están en favoritos
+      this.checkService.SelectQuery<boolean[]>('me/tracks/contains', {
+        ids: trackIds.slice(0, 50) // máximo 50 por petición en la API de Spotify
+      }).subscribe({
+        next: (res: boolean[]) => {
+          this.tracksTopFavoritos = res;
+          console.log(res);
+        },
+        error: err => {
+          console.error('Error al comprobar favoritos', err);
+        }
+      });
     },
     error: (err) => {
-      console.error('Error verificando si sigues el álbum:', err);
+      console.error('Error al obtener el álbum:', err);
     }
   });
 }
+  checkSiSigoalAlbum() {
+    this.checkService.SelectQuery<boolean[]>('me/albums/contains', {
+      ids: this.albumId
+    }).subscribe({
+      next: (res: boolean[]) => {
+        this.loSigo = res[0];
+      },
+      error: (err) => {
+        console.error('Error verificando si sigues el álbum:', err);
+      }
+    });
+  }
 
   recogerId() {
     this.route.paramMap.subscribe(parametro => {

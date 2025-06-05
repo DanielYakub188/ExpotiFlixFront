@@ -139,11 +139,12 @@ a:hover {
 
 // Data cell
 td.mat-cell {
-  max-width:225px;
+  max-width: 225px;
   padding: 10px 14px;
   color: #f5e9ff;
   border-bottom: 1px solid #3d1456;
   text-overflow: ellipsis;
+
   &.position,
   &.release,
   &.duration {
@@ -378,4 +379,52 @@ td.mat-cell {
 .tabla-scroll-wrapper::-webkit-scrollbar-thumb {
   background-color: #8c5cb0;
   border-radius: 4px;
+}
+
+.animate-fav {
+  animation: pop-fav 0.3s ease;
+}
+
+.custom-paginator {
+  background-color: var(--personal-background-div-color);
+  color: white;
+
+  ::ng-deep .mat-mdc-paginator {
+    color: white;
+
+    .mat-mdc-icon-button {
+      color: white;
+    }
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-arrow,
+    .mat-mdc-paginator-range-label {
+      color: white;
+    }
+
+    .mat-mdc-paginator-navigation-next,
+    .mat-mdc-paginator-navigation-previous,
+    .mat-mdc-paginator-navigation-first,
+    .mat-mdc-paginator-navigation-last {
+      color: white;
+    }
+
+    .mat-mdc-form-field-infix,
+    .mat-mdc-text-field-wrapper {
+      color: white;
+      border-color: white;
+    }
+
+    .mat-mdc-select-trigger {
+      color: white;
+    }
+
+    .mat-mdc-select {
+      color: white;
+    }
+
+    .mat-mdc-form-field-icon-suffix .mat-mdc-select-arrow {
+      color: white;
+    }
+  }
 }

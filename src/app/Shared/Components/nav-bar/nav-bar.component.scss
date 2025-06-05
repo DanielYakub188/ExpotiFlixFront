@@ -3,20 +3,20 @@ mat-toolbar {
   justify-content: space-between;
   align-items: center;
   background-color: var(--personal-background-header-footer);
-  padding-left: 6%;
+  padding-left: 3%;
   padding-right: 3%;
 }
 
 .logodiv {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 10px;
 }
 
 .toolbar-buttons {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 mat-toolbar a {
@@ -44,10 +44,26 @@ mat-toolbar a {
   object-fit: cover;
   border-radius: 50%;
 }
+@media screen and (max-width: 720px) {
+  .toolbar-buttons a {
+    transform: scale(0.9);
+    gap: 0px;
+    margin-left: 0px;
+  }
+  .toolbar-buttons
+  {
+    gap:0px;
+  }
+  mat-toolbar {
+    padding-left: 0%;
+    padding-right: 0%;
+
+  }
+}
 
 @media screen and (max-width: 600px) {
   .toolbar-buttons a {
-    transform: scale(0.9);
+    transform: scale(0.8);
     gap: 0px;
     margin-left: 0px;
   }

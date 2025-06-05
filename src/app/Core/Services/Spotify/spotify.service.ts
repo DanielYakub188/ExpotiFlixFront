@@ -2,12 +2,15 @@
 //1. AUTORIZAR: login.component.ts
 //2. Token : spotify.service.ts
 //3. Recoger Observable: spotify-callback.component.ts
+import { map } from 'rxjs/operators';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 //Imports especificos para realizar la tarea de recoger el TOKEN
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
+import { Track } from '../../../Shared/Models/tracks';
+import { TracksResponse } from '../../../Shared/Models/track-response';
 
 @Injectable({
   providedIn: 'root'
@@ -15,16 +18,16 @@ import { isPlatformBrowser } from '@angular/common';
 export class SpotifyService {
 
   //0. Datos y Credeciales, Obtener en DashBoard de Spotify Developers
-  clientId:string = '76015d073195471d9659c8692e581274';
-  url:string = 'https://accounts.spotify.com/api/token'
-  redirectURL:string = 'http://127.0.0.1:4200/Callback'
+  clientId: string = '76015d073195471d9659c8692e581274';
+  url: string = 'https://accounts.spotify.com/api/token'
+  redirectURL: string = 'http://127.0.0.1:4200/Callback'
   token!: string | null;
   //1. Encabezado de la petición : 
   headers = new HttpHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' })
 
   //2. Traigo en el constructor todos los metodos HttpClient
-  constructor(@Inject(PLATFORM_ID) private platformId: Object,private _http: HttpClient) { 
-    if (isPlatformBrowser(this.platformId)) {    
+  constructor(@Inject(PLATFORM_ID) private platformId: Object, private _http: HttpClient) {
+    if (isPlatformBrowser(this.platformId)) {
       this.token = localStorage.getItem('Auth_Token');
     }
   }
@@ -43,19 +46,15 @@ export class SpotifyService {
   }
 
   setToken(token: string) {
-      this.token = token;
-      localStorage.setItem('Auth_Token',(token))
-    }
+    this.token = token;
+    localStorage.setItem('Auth_Token', (token))
+  }
   //Buscar cualquier cosa
   getQuery(query: string, type: string, limit: number): Observable<any> {
 
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
-
-    
-
-
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
@@ -69,8 +68,6 @@ export class SpotifyService {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
-
-
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
@@ -78,8 +75,8 @@ export class SpotifyService {
 
     return this._http.get(url, { headers });
   }
-  
-  getTop50GlobalTracks():Observable<any> {
+
+  getTop50GlobalTracks(): Observable<TracksResponse> {
     if (!this.token) throw new Error('Token no encontrado');
 
     const headers = new HttpHeaders({
@@ -90,9 +87,13 @@ export class SpotifyService {
     const playlistId = '3cEYpjA9oz9GiPac4AsH4n';
     const url = `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=7`;
 
-    return this._http.get(url, { headers });
+    return this._http.get<TracksResponse>(url, { headers });
   }
-  getNewReleases():Observable<any> {
+  getFavoriteSongIds(): Observable<string[]> {
+    return this._http.get<Track[]>('/api/favorites').pipe(map((tracks) => tracks.map((track) => track.id))
+    );
+  }
+  getNewReleases(): Observable<any> {
 
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
@@ -104,13 +105,12 @@ export class SpotifyService {
 
     return this._http.get('https://api.spotify.com/v1/browse/new-releases?limit=10', { headers });
   }
-  CheckToken() 
-  {
+  CheckToken() {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
       return false;
     }
-    else {return true;}
+    else { return true; }
   }
 
 }

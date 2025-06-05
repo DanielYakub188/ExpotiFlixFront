@@ -1,7 +1,9 @@
 * {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;}
+  white-space: nowrap;
+}
+  
 .trackdiv {
   border-top: groove;
   border-width: 2px;
@@ -17,6 +19,8 @@
 
 h1 {
   text-align: left;
+  color:white;
+  padding-left:25px;
 }
 
 a {
@@ -65,9 +69,15 @@ th.mat-header-cell {
   &.title,
   &.album {
     font-size: 1.1rem;
+    
   }
 }
-
+.album-cell {
+  max-width: 300px;       // o el ancho que desees
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 // Data row styles
 tr.mat-row {
   transition: background-color 0.3s ease;

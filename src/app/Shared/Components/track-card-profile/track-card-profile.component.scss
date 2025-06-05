@@ -2,7 +2,6 @@
 .trackdiv {
   border-top: groove;
   border-width: 2px;
-  padding: 0.7rem;
   
   padding-bottom: 10px;
   padding-bottom: 0.5rem;
@@ -74,7 +73,7 @@ table {
   border-radius: 8px;
   overflow: hidden;
   color: white;
-  transform: scale(0.95);
+  transform: scale(0.98);
 }
 
 table * {
@@ -106,7 +105,10 @@ th.mat-header-cell {
     font-size: 1rem;
   }
 }
-
+mat-column-title
+{
+  width:100px;
+}
 // Data row styles
 tr.mat-row {
   transition: background-color 0.3s ease;
@@ -127,6 +129,10 @@ a:hover{text-decoration:underline;}
 
 // Data cell
 td.mat-cell {
+  
+  max-width: 220px;
+  
+  text-overflow: ellipsis;
   padding: 10px 14px;
   color: #f5e9ff;
   border-bottom: 1px solid #3d1456;
@@ -278,7 +284,7 @@ td.mat-cell {
 
   .mat-header-row,
   .mat-row {
-    grid-template-columns: 25px 2.3fr 0px 0px 40px;
+    grid-template-columns: 20px 2.2fr 0px 0px 40px;
     padding: 10px;
   }
 
@@ -288,11 +294,11 @@ td.mat-cell {
   }
 
   .song-name {
-    font-size: 0.95rem;
+    font-size: 0.8rem;
   }
 
   .artist-name {
-    font-size: 0.7rem;
+    font-size: 0.6rem;
   }
 
   // Oculta álbum y fecha
@@ -334,5 +340,48 @@ td.mat-cell {
   .mat-header-cell:nth-child(4),
   .mat-cell:nth-child(4) {
     display: none;
+  }
+}
+.custom-paginator {
+  background-color: var(--personal-background-div-color);
+  color: white;
+
+  ::ng-deep .mat-mdc-paginator {
+    color: white;
+
+    .mat-mdc-icon-button {
+      color: white;
+    }
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-arrow,
+    .mat-mdc-paginator-range-label {
+      color: white;
+    }
+
+    .mat-mdc-paginator-navigation-next,
+    .mat-mdc-paginator-navigation-previous,
+    .mat-mdc-paginator-navigation-first,
+    .mat-mdc-paginator-navigation-last {
+      color: white;
+    }
+
+    .mat-mdc-form-field-infix,
+    .mat-mdc-text-field-wrapper {
+      color: white;
+      border-color: white;
+    }
+
+    .mat-mdc-select-trigger {
+      color: white;
+    }
+
+    .mat-mdc-select {
+      color: white;
+    }
+
+    .mat-mdc-form-field-icon-suffix .mat-mdc-select-arrow {
+      color: white;
+    }
   }
 }

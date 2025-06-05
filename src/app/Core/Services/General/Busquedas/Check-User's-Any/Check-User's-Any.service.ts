@@ -25,5 +25,12 @@ export class CheckUsersAnyService {
 
     return this._http.get<T>(url, { headers });
   }
+  checkFavoritas(ids: string[]): Observable<boolean[]> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${this.token}`
+    });
 
+    const url = `https://api.spotify.com/v1/me/tracks/contains?ids=${ids.join(',')}`;
+    return this._http.get<boolean[]>(url, { headers });
+  }
 }

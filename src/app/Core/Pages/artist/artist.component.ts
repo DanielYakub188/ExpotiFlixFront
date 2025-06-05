@@ -19,32 +19,34 @@ import { Album, AlbumResponse, Track } from '../../../Shared/Models/tracks';
 @Component({
   selector: 'app-artist',
   standalone: true,
-  imports: [MatCardModule, MatIconModule, CompactNumberPipePipe, CommonModule,TrackCardProfileComponent,AlbumCardComponent,ArtistCardComponent],
+  imports: [MatCardModule, MatIconModule, CompactNumberPipePipe, TrackCardComponent, CommonModule, TrackCardProfileComponent, AlbumCardComponent, ArtistCardComponent, TrackCardComponent],
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss'
 })
 export class ArtistComponent {
   constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private CheckService: CheckUsersAnyService) { }
+
   artistId: string = '';
   resultadoArtist: Artist | null = null;
   loSigo: boolean = true;
   resultadoTopArtistTracks: Track[] = [];
-  resultadoAlbumsArtista: Album[]=[];
-  resultadoArtistasRelacionados:Artist[]=[];
+  resultadoAlbumsArtista: Album[] = [];
+  resultadoArtistasRelacionados: Artist[] = [];
+  tracksTopFavoritos: boolean[] = []; // ✅ Nueva propiedad
+
   ngOnInit() {
     this.recogerId();
   }
-recogerId() {
-  this.route.paramMap.subscribe(parametro => {
-    this.artistId = parametro.get('id') || '';
 
-    // ✅ Llamar aquí cuando ya tienes el ID
-    this.viewSelectedArtist();
-    this.checkSiSigoalArtista();
-    this.getTopTracks();
-    this.getArtistAlbums();
-  });
-}
+  recogerId() {
+    this.route.paramMap.subscribe(parametro => {
+      this.artistId = parametro.get('id') || '';
+      this.viewSelectedArtist();
+      this.checkSiSigoalArtista();
+      this.getTopTracks();
+      this.getArtistAlbums();
+    });
+  }
 
   viewSelectedArtist() {
     this.SelectQueryService.SelectQuery<Artist>('artists', this.artistId)?.subscribe({
@@ -52,10 +54,11 @@ recogerId() {
         this.resultadoArtist = res;
       },
       error: (err) => {
-        console.error('Error al obtener el álbum:', err);
+        console.error('Error al obtener el artista:', err);
       }
     });
   }
+
   checkSiSigoalArtista() {
     this.CheckService.SelectQuery<boolean[]>('me/following/contains', {
       type: 'artist',
@@ -65,38 +68,58 @@ recogerId() {
         this.loSigo = res[0];
       },
       error: (err) => {
-        console.error('Error verificando si sigue al usuario:', err);
+        console.error('Error verificando si sigue al artista:', err);
       }
     });
   }
-  getTopTracks() {
-    this.CheckService.SelectQuery<{ tracks: Track[] }>(
-      `artists/${this.artistId}/top-tracks`
-    ).subscribe({
-      next: (res) => {
-        this.resultadoTopArtistTracks = res.tracks.slice(0,5);
-      },
-      error: (err) => {
-        console.error('Error al obtener top tracks con CheckService:', err);
-      }
-    });
-  }
-getArtistAlbums() {
-  const path = `artists/${this.artistId}/albums`;
 
-  this.CheckService.SelectQuery<AlbumResponse>(path, {
-    include_groups: 'album,single,appears_on,compilation',
-    market: 'ES', // Puedes ajustar esto al país que prefieras
-    limit: '15'
+  getTopTracks() {
+  this.CheckService.SelectQuery<{ tracks: Track[] }>(`artists/${this.artistId}/top-tracks`, {
+    market: 'ES' // Puedes personalizar el mercado si es necesario
   }).subscribe({
-    next: (res: AlbumResponse) => {
-      this.resultadoAlbumsArtista = res.items;
-      // Puedes guardar los álbumes si quieres mostrarlos:
-      // this.artistAlbums = res.items;
+    next: (res) => {
+      this.resultadoTopArtistTracks = res.tracks.slice(0, 5);
+
+      // Obtener IDs de canciones
+      const trackIds = this.resultadoTopArtistTracks.map(track => track.id).filter(Boolean);
+
+      // Crear la query string correcta
+      const idsParam = trackIds.slice(0, 50).join(',');
+      const path = `me/tracks/contains?ids=${idsParam}`;
+
+      // Consultar favoritos
+      this.CheckService.SelectQuery<boolean[]>(path).subscribe({
+        next: (favoritos: boolean[]) => {
+          this.tracksTopFavoritos = favoritos;
+          console.log('Favoritos:', favoritos);
+        },
+        error: err => {
+          console.error('Error al comprobar favoritos', err);
+        }
+      });
     },
     error: (err) => {
-      console.error('Error al obtener los álbumes del artista:', err);
+      console.error('Error al obtener top tracks del artista:', err);
     }
   });
 }
+
+
+  getArtistAlbums() {
+    const path = `artists/${this.artistId}/albums`;
+
+    this.CheckService.SelectQuery<AlbumResponse>(path, {
+      include_groups: 'album,single,appears_on,compilation',
+      market: 'ES',
+      limit: '15'
+    }).subscribe({
+      next: (res: AlbumResponse) => {
+        this.resultadoAlbumsArtista = res.items;
+      },
+      error: (err) => {
+        console.error('Error al obtener los álbumes del artista:', err);
+      }
+    });
+  }
 }
+

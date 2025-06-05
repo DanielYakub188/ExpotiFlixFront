@@ -142,4 +142,111 @@
 .btn-download,
 .btn-more {
   font-size: 1.5rem;
+} 
+
+/* 🌐 Dispositivos muy pequeños (teléfonos en orientación vertical, <= 480px) */
+@media (max-width: 480px) {
+  .album-header {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1rem;
+    margin:0;
+  }
+
+  .album-cover img {
+    width: 130px;
+    height: 130px;
+    align-items: left;
+  }
+
+  .album-title {
+    font-size: 1.8rem;
+  }
+
+  .album-meta {
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+
+  .album-buttons,
+  .artist-buttons {
+    align-items: center;
+  }
+}
+
+/* 📱 Teléfonos grandes (480px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .album-header {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1.5rem;
+  }
+
+  .album-cover img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .album-title {
+    font-size: 2.2rem;
+  }
+
+  .album-meta {
+    font-size: 0.9rem;
+    justify-content: center;
+  }
+
+  .album-buttons,
+  .artist-buttons {
+    justify-content: left;
+    flex-wrap: wrap;
+  }
+}
+
+/* 💻 Tablets (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .album-header {
+    flex-direction: row;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+
+  .album-cover img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .album-title {
+    font-size: 2.5rem;
+  }
+
+  .album-meta {
+    font-size: 1rem;
+  }
+}
+
+/* 🖥️ Escritorios medianos (1025px - 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .album-title {
+    font-size: 2.8rem;
+  }
+
+  .album-cover img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* 🖥️ Escritorios grandes (1281px en adelante) */
+@media (min-width: 1281px) {
+  .album-header {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .album-title {
+    font-size: 3rem;
+  }
 }

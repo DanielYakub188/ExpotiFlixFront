@@ -10,7 +10,7 @@ import { Track } from '../../../Shared/Models/tracks';
 @Component({
   selector: 'app-playlist',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatIconModule,TrackCardPlaylistComponent],
+  imports: [CommonModule, RouterLink, MatIconModule, TrackCardPlaylistComponent],
   templateUrl: './playlist.component.html',
   styleUrl: './playlist.component.scss'
 })
@@ -21,6 +21,7 @@ export class PlaylistComponent {
   resultadoPlaylist: Playlist | null = null;
   resultadoPlaylistTracks: PlaylistTrackItem[] = [];
   meSigue: boolean = false;
+  tracksFavoritos: boolean[] = [];
   ngOnInit() {
     this.recogerId();
     this.viewSelectedPlaylist();
@@ -37,7 +38,20 @@ export class PlaylistComponent {
       next: (res: Playlist) => {
         this.resultadoPlaylist = res;
         this.resultadoPlaylistTracks = res.tracks.items;
-        console.log(this.resultadoPlaylist);
+
+        // Obtener IDs de canciones
+        const trackIds = this.resultadoPlaylistTracks.map(item => item.track.id).filter(Boolean);
+
+        // Verificar cuáles están en favoritos
+        this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
+          next: (res: boolean[]) => {
+            this.tracksFavoritos = res;
+            console.log(res)
+          },
+          error: err => {
+            console.error('Error al comprobar favoritos', err);
+          }
+        });
       },
       error: (err) => {
         console.error('Error al obtener la playlist:', err);
@@ -56,4 +70,4 @@ export class PlaylistComponent {
       }
     });
   }
-  }
+}

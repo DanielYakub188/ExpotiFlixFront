@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
 import { Input } from '@angular/core';
 //Imports de material
-import {MatDividerModule} from '@angular/material/divider';
-import {MatListModule} from '@angular/material/list';
-import {MatTableModule} from '@angular/material/table';
-import {MatSortModule } from '@angular/material/sort';
-import {MatPaginatorModule } from '@angular/material/paginator';
-import {MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatListModule } from '@angular/material/list';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCard, MatCardModule } from '@angular/material/card';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
-import {MatMenuModule} from '@angular/material/menu';
+import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
 //Import interfaz
 import { Track } from '../../Models/tracks';
@@ -19,23 +19,59 @@ import { TracksResponse } from '../../Models/track-response';
 //Import pipe
 import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 import { CommonModule } from '@angular/common';
+import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
 @Component({
   selector: 'app-track-card-album',
   standalone: true,
-  imports: [MatDividerModule,CommonModule,PipeDdMmYyyyPipe,MatListModule,RouterLink,MatMenuModule,MatTableModule,MatSortModule,MatPaginatorModule,MatButtonModule,MatCard,MatCardModule,MatIconModule],
+  imports: [MatDividerModule, CommonModule, PipeDdMmYyyyPipe, MatListModule, RouterLink, MatMenuModule, MatTableModule, MatSortModule, MatPaginatorModule, MatButtonModule, MatCard, MatCardModule, MatIconModule],
   templateUrl: './track-card-album.component.html',
   styleUrl: './track-card-album.component.scss'
 })
-  
+
 export class TrackCardAlbumComponent {
-      @Input() canciones: Track[] = [];
-      @Input() tipo : string = "";
-      displayedColumns: string[] = ['position', 'title', 'saved', 'duration', '...'];
+  constructor(private deleteService: DeleteFavoriteSongService, private addService: AddNewFavoriteSongService) { }
+  @Input() canciones: Track[] = [];
+  @Input() tipo: string = "";
+  @Input() favoritos: Boolean[] = [];
+  
+  displayedColumns: string[] = ['position', 'title', 'saved', 'duration', '...'];
+
+  isAnimating: boolean[] = [];
 
   
-    getDuration(ms: number): string {
+  toggleFavorito(index: number, trackId: string): void {
+    const isFav: Boolean = this.favoritos[index];
+    if (isFav) {
+      this.deleteService.deleteFavoriteSong(trackId).subscribe({
+        next: () => {
+          (this.favoritos[index] = false)
+
+          this.resetAnimation(index);
+        },
+        error: (err) => console.error('Error removing favorite:', err),
+
+      });
+    } else {
+      this.addService.addNewFavoriteSong(trackId).subscribe({
+        next: () => {
+          (this.favoritos[index] = true)
+          this.resetAnimation(index);
+        },
+        error: (err) => console.error('Error adding favorite:', err),
+      });
+    }
+  }
+
+
+  getDuration(ms: number): string {
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  }
+   resetAnimation(index: number) {
+    setTimeout(() => {
+      this.isAnimating[index] = false;
+    }, 300); // Debe coincidir con la duración del CSS
   }
 }
