@@ -4,10 +4,12 @@ import { SpotifyService } from '../../Core/Services/Spotify/spotify.service';
 import { GetUserPlaylistsService } from '../../Core/Services/General/Busquedas/GetUserPlaylists/GetUserPlaylists.service';
 
 //Import Material
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTabChangeEvent } from '@angular/material/tabs';
-import { MatIcon } from '@angular/material/icon';
+import { MatIconModule } from '@angular/material/icon';
+
 //Import Interfaces
 import { SpotifyArtistsResponse, Artist, Image } from '../../Shared/Models/artists';
 import { Usuario } from '../../Shared/Models/usuario';
@@ -27,15 +29,16 @@ import { GetFollowedArtistsSongsService } from '../../Core/Services/General/Busq
 import { map, tap } from 'rxjs';
 import { TrackCardComponent } from "../../Shared/Components/track-card/track-card.component";
 import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-perfil-usuario',
   standalone: true,
-  imports: [MatCardModule, MatTabsModule, ArtistCardComponent, TrackCardProfileComponent, PlaylistCardProfileComponent, TrackCardComponent],
+  imports: [MatCardModule, MatTabsModule, MatButtonModule,MatIconModule,ArtistCardComponent, TrackCardProfileComponent, PlaylistCardProfileComponent, TrackCardComponent],
   templateUrl: './perfil-usuario.component.html',
   styleUrl: './perfil-usuario.component.scss'
 })
 export class PerfilUsuarioComponent {
-  constructor(private SpotifyService: SpotifyService, private checkfollowService: CheckUsersAnyService, private FollowedQueryService: GetFollowedArtistsSongsService, private PlaylistQueryService: GetUserPlaylistsService, private AuxiliarQueryService: GetTopUserFavoritesService) { }
+  constructor(private SpotifyService: SpotifyService, private checkfollowService: CheckUsersAnyService, private FollowedQueryService: GetFollowedArtistsSongsService, private PlaylistQueryService: GetUserPlaylistsService, private AuxiliarQueryService: GetTopUserFavoritesService, private router:Router) { }
 
   results: Usuario | null = null;
   resultsMasEscuchadosArtists: Artist[] = [];
@@ -54,6 +57,10 @@ export class PerfilUsuarioComponent {
     this.viewTusMasEscuchados();
   }
 
+  logOut() {
+    this.SpotifyService.logout();
+    this.router.navigate(['/Login']);  // Redirigir a la página de Login
+  }
   onTabChange(event: MatTabChangeEvent): void {
     console.log('Tab seleccionado:', event.index);
 

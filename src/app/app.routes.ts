@@ -9,18 +9,19 @@ import { AlbumComponent } from './Pages/album/album.component';
 import { ArtistComponent } from './Pages/artist/artist.component';
 import { PlaylistComponent } from './Pages/playlist/playlist.component';
 import { UserComponent } from './Pages/user/user.component';
+import { authGuard } from './Core/Guards/auth.guard';
 export const routes: Routes =
     [
         { path: '', redirectTo: '/Login', pathMatch: 'full' },
-        { path: 'Home', component: HomeComponent },
-        { path: 'Search', component: SearchComponent },
+        { path: 'Home', component: HomeComponent, canActivate: [authGuard]},
+        { path: 'Search', component: SearchComponent, canActivate: [authGuard]},
         { path: 'Privacy', component: PrivacyComponent },
         { path: 'Login', component: LoginComponent },
-        { path: 'Callback', component: SpotifyCallbackComponent },
-        { path: 'Profile', component: PerfilUsuarioComponent },
-        { path: 'Album/:id', component: AlbumComponent }, //Ruta Album ID
-        { path: 'Artist/:id', component: ArtistComponent },//Ruta artista ID
-        { path: 'Playlist/:id', component: PlaylistComponent }, //Ruta playlist ID
-        { path: 'User/:id',component: UserComponent},
+        { path: 'Callback', component: SpotifyCallbackComponent},
+        { path: 'Profile', component: PerfilUsuarioComponent , canActivate: [authGuard]},
+        { path: 'Album/:id', component: AlbumComponent, canActivate: [authGuard]}, //Ruta Album ID
+        { path: 'Artist/:id', component: ArtistComponent, canActivate: [authGuard]},//Ruta artista ID
+        { path: 'Playlist/:id', component: PlaylistComponent , canActivate: [authGuard]}, //Ruta playlist ID
+        { path: 'User/:id',component: UserComponent, canActivate: [authGuard]},
         // Ejemplo {path: 'detail/:id', component: HeroDetailComponent },
     ];

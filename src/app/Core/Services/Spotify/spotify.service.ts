@@ -40,7 +40,6 @@ export class SpotifyService {
       .set('grant_type', 'authorization_code')
       .set('client_id', this.clientId)
       .set('code_verifier', codeVerifier)
-
     //Devuelvo como observable lo recogido mediante una petición POST
     return this._http.post<any>(this.url, body, { headers: this.headers })
   }
@@ -110,7 +109,21 @@ export class SpotifyService {
       throw new Error('Token de autenticación no encontrado en localStorage.');
       return false;
     }
-    else { return true; }
+    else {
+      return true;
+    }
+  }
+
+
+  // 🚀 NUEVO: Getter para saber si estamos logueados
+  isLoggedIn(): boolean {
+    return !!this.token;
+  }
+
+  // 🚀 NUEVO: Método logout
+  logout() {
+    this.token = null;
+    localStorage.removeItem('Auth_Token');
   }
 
 }

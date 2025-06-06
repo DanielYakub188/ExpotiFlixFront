@@ -5,11 +5,11 @@
         <mat-icon class="logo" color="accent">equalizer</mat-icon>
     </div>
     <div class="toolbar-buttons">
-        <a mat-button color="accent" routerLink="/Home"><mat-icon>home</mat-icon>Home</a>
+        <a mat-button color="accent" routerLink="/Home" ><mat-icon>home</mat-icon>Home</a>
         <a mat-button color="accent" routerLink="/Search"><mat-icon>search</mat-icon>Search</a>
         <a mat-button color="accent" routerLink="/Privacy"><mat-icon>security</mat-icon>Privacy</a>
-        <a mat-button color="accent" routerLink="/Login"> <mat-icon>login</mat-icon> Login</a>
-        <a mat-button color="accent" routerLink="/Profile"> <mat-icon>person</mat-icon> Profile</a>
+        <a mat-button color="accent" routerLink="/Login" *ngIf="!spotifyService.isLoggedIn()" > <mat-icon>login</mat-icon> Login</a>
+        <a mat-button color="accent" routerLink="/Profile" *ngIf="spotifyService.isLoggedIn()" > <mat-icon>person</mat-icon> Profile</a>
     </div>
             
 </mat-toolbar>

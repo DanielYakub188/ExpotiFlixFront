@@ -10,7 +10,12 @@
                     <div id="Profile-seguidores">
                         <h4>Profile</h4>
                         <h4> • </h4>
-                        <h4> <a> {{results?.followers?.total}} Seguidor </a> </h4>
+                        <h4> <a> {{results?.followers?.total}} Seguidor </a>
+                            
+                        </h4>
+                        <h4> • </h4>
+                        <!-- Botón de logout -->
+                        <h4><button mat-raised-button color="warn" (click)="logOut()"> <mat-icon>logout</mat-icon> Cerrar sesión</button></h4>
                     </div>
                 </div>
             </div>
@@ -19,22 +24,25 @@
 
             <mat-tab-group color="accent" class="white-tab-theme" (selectedTabChange)="onTabChange($event)">
                 <mat-tab label="Tus más escuchados">
-                    <app-artist-card  [tituloTexto]="'¡Tus Artistas mas escuchados! :'" [artistas]="resultsMasEscuchadosArtists"></app-artist-card>
-                    <app-track-card  [tipo]="'Tus Canciones mas escuchadas'" [favoritos]="tracksTopFavoritos" [canciones]="resultsTusTracksMasEscuchados"></app-track-card>
+                    <app-artist-card [tituloTexto]="'¡Tus Artistas mas escuchados! :'"
+                        [artistas]="resultsMasEscuchadosArtists"></app-artist-card>
+                    <app-track-card [tipo]="'Tus Canciones mas escuchadas'" [favoritos]="tracksTopFavoritos"
+                        [canciones]="resultsTusTracksMasEscuchados"></app-track-card>
                 </mat-tab>
                 <mat-tab label="Los Artistas que sigues">
-                    <app-artist-card [tituloTexto]="'¡Tus Artistas Seguidos : !'" [artistas]="resultsArtistasSeguidos"></app-artist-card>
+                    <app-artist-card [tituloTexto]="'¡Tus Artistas Seguidos : !'"
+                        [artistas]="resultsArtistasSeguidos"></app-artist-card>
                 </mat-tab>
-                 <mat-tab label="Tus Playlist">
+                <mat-tab label="Tus Playlist">
                     <app-playlist-card-profile [playlists]="resultsTusPlaylists"></app-playlist-card-profile>
-                </mat-tab> 
+                </mat-tab>
                 <mat-tab label="Tus Favoritos">
-                    <app-track-card-profile [tipo]="'¡Tus Favoritas!'" [favoritos]="tracksFavoritos" [canciones]="resultsTusTracksFavoritos"></app-track-card-profile>
+                    <app-track-card-profile [tipo]="'¡Tus Favoritas!'" [favoritos]="tracksFavoritos"
+                        [canciones]="resultsTusTracksFavoritos"></app-track-card-profile>
 
                 </mat-tab>
-                 
-            </mat-tab-group>
 
+            </mat-tab-group>
         </mat-card-content>
     </mat-card>
 </div>

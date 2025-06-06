@@ -26,7 +26,7 @@ import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-re
 import { PlaylistCardProfileComponent } from '../../Shared/Components/playlist-card-profile/playlist-card-profile.component';
 import { Album, Artist, Track } from '../../Shared/Models/tracks';
 import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../Shared/Models/artists';
-import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User's-Any/Check-User's-Any.service';
+import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 
 @Component({
   selector: 'app-search',
@@ -125,7 +125,7 @@ export class SearchComponent implements OnInit {
               this.tracksFavoritos = res;
               console.log('Favoritos:', res);
             },
-            error: err => {
+            error: (err) => {
               console.error('Error al comprobar favoritos', err);
             }
           });
