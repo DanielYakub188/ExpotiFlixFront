@@ -10,15 +10,17 @@ import { Pipe } from '@angular/core';
 import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 import { TrackCardAlbumComponent } from '../../Shared/Components/track-card-album/track-card-album.component';
 import { DurationPipePipe } from '../../Shared/Pipes/duration-time/durationPipe.pipe';
+import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
 @Component({
   selector: 'app-album',
   standalone: true,
-  imports: [MatIcon, RouterLink, PipeDdMmYyyyPipe,DurationPipePipe, DatePipe, CommonModule, TrackCardAlbumComponent],
+  imports: [MatIcon, RouterLink, DurationPipePipe, DatePipe, CommonModule, TrackCardAlbumComponent],
   templateUrl: './album.component.html',
   styleUrl: './album.component.scss'
 })
 export class AlbumComponent {
-  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkService: CheckUsersAnyService) { }
+  constructor(private unfollowService:UnfollowServiceService, private followService: FollowServiceService,  private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkService: CheckUsersAnyService) { }
   albumId: string = '';
   resultadoAlbum: Album | null = null;
   tracksTopFavoritos: boolean[] = [];
@@ -85,5 +87,31 @@ export class AlbumComponent {
       this.albumId = parametro.get('id') || '';
     })
   }
+  followUnfollow() {
+  const ids = [this.albumId];
+
+  if (this.loSigo) {
+    // Unfollow
+    this.unfollowService.unfollow('albums', ids).subscribe({
+      next: () => {
+        this.loSigo = false;
+      },
+      error: (err) => {
+        console.error('Error al dejar de seguir el álbum', err);
+      }
+    });
+  } else {
+    // Follow
+    this.followService.follow('albums', ids).subscribe({
+      next: () => {
+        this.loSigo = true;
+      },
+      error: (err) => {
+        console.error('Error al seguir el álbum', err);
+      }
+    });
+  }
+}
+
 }
 

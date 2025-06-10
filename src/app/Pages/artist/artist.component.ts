@@ -16,6 +16,8 @@ import { AlbumCardComponent } from '../../Shared/Components/album-card/album-car
 import { ArtistCardComponent } from '../../Shared/Components/artist-card/artist-card.component';
 //Import interfaces
 import { Album, AlbumResponse, Track } from '../../Shared/Models/tracks';
+import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
 @Component({
   selector: 'app-artist',
   standalone: true,
@@ -24,7 +26,7 @@ import { Album, AlbumResponse, Track } from '../../Shared/Models/tracks';
   styleUrl: './artist.component.scss'
 })
 export class ArtistComponent {
-  constructor(private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private CheckService: CheckUsersAnyService) { }
+  constructor(private unfollowService:UnfollowServiceService, private followService: FollowServiceService,private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private CheckService: CheckUsersAnyService) { }
 
   artistId: string = '';
   resultadoArtist: Artist | null = null;
@@ -121,5 +123,30 @@ export class ArtistComponent {
       }
     });
   }
+  followUnfollow() {
+  const ids = [this.artistId];
+
+  if (this.loSigo) {
+    // Unfollow
+    this.unfollowService.unfollow('artist', ids).subscribe({
+      next: () => {
+        this.loSigo = false;
+      },
+      error: (err) => {
+        console.error('Error al dejar de seguir el artista', err);
+      }
+    });
+  } else {
+    // Follow
+    this.followService.follow('artist', ids).subscribe({
+      next: () => {
+        this.loSigo = true;
+      },
+      error: (err) => {
+        console.error('Error al seguir el artista', err);
+      }
+    });
+  }
+}
 }
 

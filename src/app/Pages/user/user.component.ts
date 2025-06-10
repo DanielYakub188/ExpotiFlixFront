@@ -18,24 +18,28 @@ import { MatIconModule } from '@angular/material/icon';
 //Import interfaces
 import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-response';
 import { Usuario } from '../../Shared/Models/usuario';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
+import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [MatTabsModule, MatCardModule, CommonModule, MatIconModule,PlaylistCardProfileComponent],
+  imports: [MatTabsModule, MatCardModule, CommonModule, MatIconModule, PlaylistCardProfileComponent],
   templateUrl: './user.component.html',
   styleUrl: './user.component.scss'
 })
 export class UserComponent {
-  constructor(private route: ActivatedRoute, private checkService: CheckUsersAnyService, private SelectQueryService: GetSelectAlbumArtistTrackService, private ViewUserPlaylistService : GetUserFollowedPlaylistService) { }
-  
-  
+  constructor(private followService: FollowServiceService, private unfollowService: UnfollowServiceService, private route: ActivatedRoute, private checkService: CheckUsersAnyService, private SelectQueryService: GetSelectAlbumArtistTrackService, private ViewUserPlaylistService: GetUserFollowedPlaylistService) { }
+
+
   resultadoUsuario: Usuario | null = null;
   userId: string = ''
+
+  type : string = ''
 
   totalPlaylists: number = 10; // ➜ debes obtenerlo desde Spotify
   meSigue: boolean = true;     // Debo conseguirlo con los check
 
-  ResultadoPlaylist: Playlist [] = [];
+  ResultadoPlaylist: Playlist[] = [];
 
   ngOnInit() {
     this.recogerId();
@@ -52,36 +56,58 @@ export class UserComponent {
     this.SelectQueryService.SelectQuery<Usuario>('users', this.userId)?.subscribe({
       next: (res: Usuario) => {
         this.resultadoUsuario = res;
+        this.type=res.type;
       },
       error: (err) => {
         console.error('Error al obtener el álbum:', err);
       }
     });
   }
-   checkSiSigoAlUsuario() {
+  checkSiSigoAlUsuario() {
     this.checkService.SelectQuery<boolean[]>('me/following/contains', {
       type: 'user',
       ids: this.userId
     }).subscribe({
       next: (res: boolean[]) => {
         this.meSigue = res[0];
-        console.log(this.meSigue)
       },
       error: (err) => {
         console.error('Error verificando si sigue al usuario:', err);
       }
     });
   }
-    viewUserPlaylists()
-    {
-      this.ViewUserPlaylistService.GetUserFollowedPlaylist(this.userId).subscribe({
-        next:(res: MyPlaylistsResponse)=>
-          {
-            this.ResultadoPlaylist = res.items;
-            console.log(this.ResultadoPlaylist)
+  viewUserPlaylists() {
+    this.ViewUserPlaylistService.GetUserFollowedPlaylist(this.userId).subscribe({
+      next: (res: MyPlaylistsResponse) => {
+        this.ResultadoPlaylist = res.items;
 
-          } 
-      })
+      }
+    })
+  }
+  followUnfollow() {
+    const ids = [this.userId];
+
+    if (this.meSigue) {
+      // Unfollow
+      this.unfollowService.unfollow('user', ids).subscribe({
+        next: () => {
+          this.meSigue = false;
+        },
+        error: (err) => {
+          console.error('Error al dejar de seguir el artista', err);
+        }
+      });
+    } else {
+      // Follow
+      this.followService.follow('user', ids).subscribe({
+        next: () => {
+          this.meSigue = true;
+        },
+        error: (err) => {
+          console.error('Error al seguir el artista', err);
+        }
+      });
     }
-    
+  }
+
 }

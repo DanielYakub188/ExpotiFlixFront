@@ -18,7 +18,7 @@
             </div>
 
             <div class="perfil-buttons">
-                <button mat-button mat-icon-button color="accent" class="follow-button">{{ meSigue ? 'Siguiendo' : 'Seguir' }}</button>
+                <button mat-button mat-icon-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ meSigue ? 'Siguiendo' : 'Seguir' }}</button>
                 <button mat-button mat-icon-button color="accent" class="more-button">
                     <mat-icon>more_vert</mat-icon>
                 </button>

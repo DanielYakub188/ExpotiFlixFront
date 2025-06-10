@@ -315,7 +315,7 @@ td.mat-cell.song-title-cell {
 
   .mat-header-row,
   .mat-row {
-    grid-template-columns: 20px 2fr 0px 0px 35px;
+    grid-template-columns: 20px 2fr 35px; /* Solo 3 columnas visibles */
     padding: 8px;
   }
 
@@ -332,11 +332,29 @@ td.mat-cell.song-title-cell {
     font-size: 0.65rem;
   }
 
-  // Oculta álbum y fecha
+  /* Oculta Álbum, Fecha de lanzamiento y Duración */
   .mat-header-cell:nth-child(3),
   .mat-cell:nth-child(3),
   .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
+  .mat-cell:nth-child(4),
+  .mat-header-cell:nth-child(5),
+  .mat-cell:nth-child(5) {
     display: none;
   }
+
+  /* Si las columnas están en distinto orden, puedes ajustar el nth-child correspondiente */
+
+  /* Además, puedes hacer que el título se vea bien en móviles */
+  .title-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .title-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
 }

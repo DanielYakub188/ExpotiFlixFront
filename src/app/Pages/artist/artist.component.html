@@ -13,7 +13,7 @@
 
     <div class="artist-buttons">
       <button mat-button mat-raised-button color="accent" class="play-button">▶</button>
-      <button mat-button mat-raised-button color="accent" class="follow-button">{{ loSigo ? 'Siguiendo' : 'Seguir' }}</button>
+      <button mat-button mat-raised-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ loSigo ? 'Siguiendo' : 'Seguir' }}</button>
       <button mat-button mat-icon-button color="accent" class="more-button">
         <mat-icon>more_vert</mat-icon>
       </button>
