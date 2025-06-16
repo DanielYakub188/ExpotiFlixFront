@@ -3,11 +3,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-  
+
 .trackdiv {
   border-top: groove;
   border-width: 2px;
-  padding: 1rem;
+  padding: 0.7rem;
 
   padding-bottom: 10px;
   padding-bottom: 0.5rem;
@@ -19,8 +19,8 @@
 
 h1 {
   text-align: left;
-  color:white;
-  padding-left:25px;
+  color: white;
+  padding-left: 25px;
 }
 
 a {
@@ -56,7 +56,7 @@ tr.mat-header-row {
 
 // Header cell styles
 th.mat-header-cell {
-  padding: 12px 16px;
+  padding: 12px 15px;
   border-bottom: 1px solid #af92c1;
 
   &.position,
@@ -69,15 +69,17 @@ th.mat-header-cell {
   &.title,
   &.album {
     font-size: 1.1rem;
-    
+
   }
 }
+
 .album-cell {
-  max-width: 300px;       // o el ancho que desees
+  max-width: 300px; // o el ancho que desees
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 // Data row styles
 tr.mat-row {
   transition: background-color 0.3s ease;
@@ -161,12 +163,17 @@ td.mat-cell {
 }
 
 .song-name {
+  max-width: 110px;
   font-weight: bold;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: 1rem;
   color: #ffffff;
 }
 
 .artist-name {
+
   font-size: 0.8rem;
   color: #b0b0b0;
 }
@@ -184,7 +191,9 @@ td.mat-cell.song-title-cell {
   /* necesario para que ellipsis funcione correctamente */
 }
 
-
+.song-name a:hover {
+  text-decoration: none;
+}
 
 .title-cell {
   flex-wrap: nowrap;
@@ -245,16 +254,16 @@ td.mat-cell.song-title-cell {
 
   .mat-header-row,
   .mat-row {
-    grid-template-columns: 30px 2fr 1.5fr 0px 50px;
+    grid-template-columns: 25px 2fr 1.5fr 0px 45px;
   }
 
   .cover-img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .song-name {
-    font-size: 1rem;
+    font-size: rem;
   }
 
   .artist-name {
@@ -299,13 +308,7 @@ td.mat-cell.song-title-cell {
     font-size: 0.7rem;
   }
 
-  // Oculta álbum y fecha
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
-  }
+
 }
 
 /* ------------------------------------ */
@@ -313,10 +316,8 @@ td.mat-cell.song-title-cell {
 /* ------------------------------------ */
 @media (max-width: 480px) {
 
-  .mat-header-row,
-  .mat-row {
-    grid-template-columns: 20px 2fr 35px; /* Solo 3 columnas visibles */
-    padding: 8px;
+  h1 {
+    font-size: 1.2rem;
   }
 
   .cover-img {
@@ -325,36 +326,18 @@ td.mat-cell.song-title-cell {
   }
 
   .song-name {
-    font-size: 0.9rem;
+    max-width: 105px;
+    font-size: 0.80rem;
   }
 
   .artist-name {
-    font-size: 0.65rem;
+    font-size: 0.57rem;
   }
 
-  /* Oculta Álbum, Fecha de lanzamiento y Duración */
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4),
-  .mat-header-cell:nth-child(5),
-  .mat-cell:nth-child(5) {
-    display: none;
-  }
-
-  /* Si las columnas están en distinto orden, puedes ajustar el nth-child correspondiente */
-
-  /* Además, puedes hacer que el título se vea bien en móviles */
-  .title-cell {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
-
-  .title-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+  @media (max-width:433px) {
+    .corazon {
+      display: none;
+    }
   }
 
 }

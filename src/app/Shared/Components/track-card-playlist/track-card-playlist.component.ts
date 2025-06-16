@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { MatTableModule } from '@angular/material/table';
-import { MatSortModule } from '@angular/material/sort';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCard, MatCardModule } from '@angular/material/card';
@@ -26,6 +26,7 @@ import { FechaCortaPipePipe } from '../../Pipes/fecha-corta-pipe/fecha-corta-pip
 import { SpotifyService } from '../../../Core/Services/Spotify/spotify.service';
 import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
 import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-track-card-playlist',
@@ -35,7 +36,7 @@ import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete
   styleUrl: './track-card-playlist.component.scss'
 })
 export class TrackCardPlaylistComponent {
-  constructor( private addService: AddNewFavoriteSongService, private deleteService: DeleteFavoriteSongService) { }
+  constructor(private addService: AddNewFavoriteSongService, private deleteService: DeleteFavoriteSongService, private breakpointObserver: BreakpointObserver) { }
   @Input() canciones: PlaylistTrackItem[] = [];
 
   @Input() tipo: string = "";
@@ -47,9 +48,42 @@ export class TrackCardPlaylistComponent {
   dataSource = new MatTableDataSource<PlaylistTrackItem>();
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-
+  @ViewChild(MatSort) sort!: MatSort;
+  ngOnInit(): void {
+    this.breakpointObserver.observe([
+      '(max-width: 480px)',          // Móviles pequeños
+      '(max-width: 767px)',          // Móviles grandes
+      '(max-width: 1023px)',         // Tablets
+      '(min-width: 1024px)'          // Desktop / Ultra
+    ]).subscribe((state: BreakpointState) => {
+      if (state.breakpoints['(max-width: 480px)']) {
+        // Solo título y botones
+        this.displayedColumns = ['position', 'title', 'options'];
+      } else if (state.breakpoints['(max-width: 767px)']) {
+        // Ocultar álbum y fecha
+        this.displayedColumns = ['position', 'title', 'duration', 'options'];
+      } else if (state.breakpoints['(max-width: 1023px)']) {
+        // Ocultar fecha
+        this.displayedColumns = ['position', 'title', 'album', 'duration', 'options'];
+      } else {
+        // Desktop completo
+        this.displayedColumns = ['position', 'title', 'album', 'added', 'duration', 'options'];
+      }
+    });
+  }
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
+
+    this.dataSource.sort = this.sort;  // 👈 Añadir esto
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case 'title': return item.track.name;
+        case 'album': return item.track.album.name;
+        case 'duration': return item.track.duration_ms;
+        case 'position': return this.dataSource.data.indexOf(item); // ordena por posición original
+        default: return '';
+      }
+    };
   }
 
   ngOnChanges() {

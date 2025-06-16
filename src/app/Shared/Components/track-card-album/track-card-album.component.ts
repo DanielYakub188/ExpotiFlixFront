@@ -21,6 +21,7 @@ import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yy
 import { CommonModule } from '@angular/common';
 import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
 import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 @Component({
   selector: 'app-track-card-album',
   standalone: true,
@@ -30,16 +31,37 @@ import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut
 })
 
 export class TrackCardAlbumComponent {
-  constructor(private deleteService: DeleteFavoriteSongService, private addService: AddNewFavoriteSongService) { }
+  constructor(private deleteService: DeleteFavoriteSongService, private addService: AddNewFavoriteSongService, private breakpointObserver: BreakpointObserver) { }
   @Input() canciones: Track[] = [];
   @Input() tipo: string = "";
   @Input() favoritos: Boolean[] = [];
-  
-  displayedColumns: string[] = ['position', 'title', 'saved', 'duration', '...'];
+
+  displayedColumns: string[] = ['position', 'title', 'duration', '...'];
 
   isAnimating: boolean[] = [];
+  ngOnInit(): void {
+    this.breakpointObserver.observe([
+      '(max-width: 480px)',          // Móviles pequeños
+      '(max-width: 767px)',          // Móviles grandes
+      '(max-width: 1023px)',         // Tablets
+      '(min-width: 1024px)'          // Desktop / Ultra
+    ]).subscribe((state: BreakpointState) => {
+      if (state.breakpoints['(max-width: 480px)']) {
+        // Solo título y botones
+        this.displayedColumns = ['position', 'title', '...'];
+      } else if (state.breakpoints['(max-width: 767px)']) {
+        // Ocultar álbum y fecha
+        this.displayedColumns = ['position', 'title', 'duration', '...'];
+      } else if (state.breakpoints['(max-width: 1023px)']) {
+        // Ocultar fecha
+        this.displayedColumns = ['position', 'title', 'duration', '...'];
+      } else {
+        // Desktop completo
+        this.displayedColumns = ['position','title','duration', '...'];
+      }
+    });
+  }
 
-  
   toggleFavorito(index: number, trackId: string): void {
     const isFav: Boolean = this.favoritos[index];
     if (isFav) {
@@ -69,7 +91,7 @@ export class TrackCardAlbumComponent {
     const seconds = Math.floor((ms % 60000) / 1000);
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
   }
-   resetAnimation(index: number) {
+  resetAnimation(index: number) {
     setTimeout(() => {
       this.isAnimating[index] = false;
     }, 300); // Debe coincidir con la duración del CSS

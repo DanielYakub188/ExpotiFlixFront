@@ -2,7 +2,7 @@
   <h1 *ngIf="tituloTexto">{{tituloTexto}}</h1>
   <div class="playlist-scroll-container">
     <div class="playlist-grid">
-      <div class="playlist-card"  *ngFor="let playlist of playlists">
+      <div class="playlist-card" *ngFor="let playlist of playlists">
         <a [href]="playlist?.external_urls?.spotify" target="_blank">
           <img
             [src]="playlist?.images?.at(0)?.url | defaultimage"

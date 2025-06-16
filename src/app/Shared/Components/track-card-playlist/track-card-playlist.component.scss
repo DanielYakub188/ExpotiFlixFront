@@ -49,6 +49,7 @@ h1 {
 }
 
 .song-name {
+  max-width:135px;
   font-weight: bold;
   font-size: 1rem;
   color: #ffffff;
@@ -278,11 +279,6 @@ td.mat-cell {
     font-size: 0.75rem;
   }
 
-  // Oculta fecha
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
-  }
 }
 
 /* ------------------------------------ */
@@ -309,13 +305,7 @@ td.mat-cell {
     font-size: 0.7rem;
   }
 
-  // Oculta álbum y fecha
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
-  }
+
 }
 
 /* ------------------------------------ */
@@ -325,7 +315,7 @@ td.mat-cell {
 
   .mat-header-row,
   .mat-row {
-    grid-template-columns: 20px 2fr 0px 0px 35px;
+    grid-template-columns: 15px 2fr 0px 0px 30px;
     padding: 8px;
   }
 
@@ -335,22 +325,20 @@ td.mat-cell {
   }
 
   .song-name {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
   }
 
   .artist-name {
-    font-size: 0.65rem;
-  }
-
-  // Oculta álbum y fecha
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
+    font-size: 0.60rem;
   }
 }
-
+@media (max-width:433px)
+{
+  .corazon
+  {
+    display:none;
+  }
+}
 
 .tabla-scroll-wrapper {
   max-height: 600px; // ajustá según tu diseño (500-700px suele ser ideal)

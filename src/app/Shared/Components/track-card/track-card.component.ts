@@ -2,7 +2,7 @@ import { Component, Input,ChangeDetectionStrategy } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 
-
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 //Imports de material
 import {MatDividerModule} from '@angular/material/divider';
 import {MatListModule} from '@angular/material/list';
@@ -29,14 +29,37 @@ import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut
   styleUrl: './track-card.component.scss'
 })
 export class TrackCardComponent {
-  constructor (private deleteService:DeleteFavoriteSongService, private addService:AddNewFavoriteSongService){}
+  constructor (private deleteService:DeleteFavoriteSongService, private addService:AddNewFavoriteSongService,private breakpointObserver: BreakpointObserver){}
   @Input() canciones: Track[] = [];
   @Input() tipo : string = "";
   displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration','...'];
   
   @Input() favoritos: Boolean[] = [];
   isAnimating: boolean[] = [];
-  
+    
+    ngOnInit(): void {
+    this.breakpointObserver.observe([
+      '(max-width: 480px)',          // Móviles pequeños
+      '(max-width: 767px)',          // Móviles grandes
+      '(max-width: 1023px)',         // Tablets
+      '(min-width: 1024px)'          // Desktop / Ultra
+    ]).subscribe((state: BreakpointState) => {
+      if (state.breakpoints['(max-width: 480px)']) {
+        // Solo título y botones
+        this.displayedColumns = ['position', 'title', '...'];
+      } else if (state.breakpoints['(max-width: 767px)']) {
+        // Ocultar álbum y fecha
+        this.displayedColumns = ['position', 'title', 'duration', '...'];
+      } else if (state.breakpoints['(max-width: 1023px)']) {
+        // Ocultar fecha
+        this.displayedColumns = ['position', 'title', 'album', 'duration', '...'];
+      } else {
+        // Desktop completo
+        this.displayedColumns = ['position', 'title', 'album', 'release', 'duration', '...'];
+      }
+    });
+  }
+
    toggleFavorito(index: number, trackId: string): void {
     const isFav: Boolean = this.favoritos[index];
 

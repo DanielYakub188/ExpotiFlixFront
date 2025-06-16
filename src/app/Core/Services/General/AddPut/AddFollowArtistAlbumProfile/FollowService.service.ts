@@ -36,8 +36,8 @@ export class FollowServiceService {
     } else {
       throw new Error(`Tipo '${type}' no soportado para follow.`);
     }
-
     // Hacer PUT para "seguir"
+    
     return this.http.put<void>(url, { ids }, { headers });
   }
 }

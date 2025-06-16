@@ -47,6 +47,7 @@ h1 {
 
 .song-name {
   font-weight: bold;
+  width:100px;
   font-size: 1rem;
   color: #ffffff;
   overflow: hidden;
@@ -267,12 +268,6 @@ td.mat-cell {
   .artist-name {
     font-size: 0.75rem;
   }
-
-  // Oculta fecha
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
-  }
 }
 
 /* ------------------------------------ */
@@ -282,7 +277,7 @@ td.mat-cell {
 
   .mat-header-row,
   .mat-row {
-    grid-template-columns: 25px 2.3fr 0px 0px 40px;
+    grid-template-columns: 25px 2fr 0px 0px 40px;
     padding: 10px;
   }
 
@@ -299,13 +294,6 @@ td.mat-cell {
     font-size: 0.7rem;
   }
 
-  // Oculta álbum y fecha
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
-  }
 }
 
 /* ------------------------------------ */
@@ -330,13 +318,5 @@ td.mat-cell {
 
   .artist-name {
     font-size: 0.65rem;
-  }
-
-  // Oculta álbum y fecha
-  .mat-header-cell:nth-child(3),
-  .mat-cell:nth-child(3),
-  .mat-header-cell:nth-child(4),
-  .mat-cell:nth-child(4) {
-    display: none;
   }
 }
