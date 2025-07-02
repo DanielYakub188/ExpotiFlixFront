@@ -95,7 +95,6 @@ export class PerfilUsuarioComponent {
       })
   }
   viewTusMasEscuchados() {
-
     this.AuxiliarQueryService.getTopUserFavoritesArtists()
       .subscribe({
         next: (res: SpotifyArtistsResponse) => {

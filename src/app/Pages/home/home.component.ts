@@ -46,7 +46,7 @@ export class HomeComponent implements AfterViewInit {
 
     this.spotifyService.getNewReleases().subscribe({
       next: (res: any) => {
-        this.resultsNewAlbums = res.albums.items
+        this.resultsNewAlbums = res.items
 
         this.isLoading = false;
       },

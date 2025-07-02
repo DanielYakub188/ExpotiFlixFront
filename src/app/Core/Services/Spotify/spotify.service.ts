@@ -9,7 +9,7 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
-import { Track } from '../../../Shared/Models/tracks';
+import { AlbumResponse, Track } from '../../../Shared/Models/tracks';
 import { TracksResponse } from '../../../Shared/Models/track-response';
 
 @Injectable({
@@ -70,7 +70,7 @@ export class SpotifyService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
-    const url = `https://api.spotify.com/v1/me`;
+    const url = `http://127.0.0.1:8080/me/profile`;
 
     return this._http.get(url, { headers });
   }
@@ -92,8 +92,8 @@ export class SpotifyService {
     return this._http.get<Track[]>('/api/favorites').pipe(map((tracks) => tracks.map((track) => track.id))
     );
   }
-  getNewReleases(): Observable<any> {
-
+  getNewReleases(): Observable<AlbumResponse> 
+  {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
@@ -101,9 +101,10 @@ export class SpotifyService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`,
     });
-
-    return this._http.get('https://api.spotify.com/v1/browse/new-releases?limit=10', { headers });
+    //https://api.spotify.com/v1/browse/new-releases?limit=10
+    return this._http.get<AlbumResponse>('http://127.0.0.1:8080/browse/new-releases', { headers });
   }
+  
   CheckToken() {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');

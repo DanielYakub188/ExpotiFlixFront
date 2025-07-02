@@ -25,7 +25,7 @@ constructor(private _http: HttpClient, private spotifyService:SpotifyService) { 
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this._http.get<SpotifyArtistsResponse>(`https://api.spotify.com/v1/me/top/artists`, { headers });
+    return this._http.get<SpotifyArtistsResponse>(`http://localhost:8080/me/top/artists`, { headers });
   }
   
   getTopUserFavoriteTracks()
@@ -38,6 +38,6 @@ constructor(private _http: HttpClient, private spotifyService:SpotifyService) { 
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this._http.get<TracksResponse>(`https://api.spotify.com/v1/me/top/tracks?limit=10`, { headers });
+    return this._http.get<TracksResponse>(`http://localhost:8080/me/top/tracks`, { headers });
   }
 }
