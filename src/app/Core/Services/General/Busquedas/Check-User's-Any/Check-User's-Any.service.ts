@@ -30,7 +30,7 @@ export class CheckUsersAnyService {
       Authorization: `Bearer ${this.token}`
     });
 
-    const url = `https://api.spotify.com/v1/me/tracks/contains?ids=${ids.join(',')}`;
+      const url = `http://localhost:8080/me/tracks/contains?ids=${ids.join(',')}`;
     return this._http.get<boolean[]>(url, { headers });
   }
 }

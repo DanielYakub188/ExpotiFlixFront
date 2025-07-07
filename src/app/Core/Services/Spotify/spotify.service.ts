@@ -70,7 +70,7 @@ export class SpotifyService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
-    const url = `http://127.0.0.1:8080/me/profile`;
+    const url = `http://localhost:8080/me/profile`;
 
     return this._http.get(url, { headers });
   }
@@ -102,7 +102,7 @@ export class SpotifyService {
       Authorization: `Bearer ${this.token}`,
     });
     //https://api.spotify.com/v1/browse/new-releases?limit=10
-    return this._http.get<AlbumResponse>('http://127.0.0.1:8080/browse/new-releases', { headers });
+    return this._http.get<AlbumResponse>('http://localhost:8080/browse/new-releases', { headers });
   }
   
   CheckToken() {

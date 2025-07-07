@@ -9,30 +9,30 @@
     </ng-container>
 
     <!-- Título con imagen -->
-<ng-container matColumnDef="title">
-  <th mat-header-cell *matHeaderCellDef class="header-title">Título</th>
-  <td mat-cell class="mat-cell song-title-cell" *matCellDef="let track">
-    <div class="title-cell">
-      <img [src]="track.album.images[0]?.url" alt="Portada" class="cover-img" />
-      <div class="title-text">
-        <div class="song-name">
-          <a href="">{{ track.name }}</a>
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef class="header-title">Título</th>
+      <td mat-cell class="mat-cell song-title-cell" *matCellDef="let track">
+        <div class="title-cell">
+          <img [src]="track.album.images[0]?.url" alt="Portada" class="cover-img" />
+          <div class="title-text">
+            <div class="song-name">
+              <a href="">{{ track.name }}</a>
+            </div>
+            <div class="artist-name">
+              <a [routerLink]="['/Artist', track.artists[0]?.id]">{{ track.artists[0]?.name }}</a>
+            </div>
+          </div>
         </div>
-        <div class="artist-name">
-          <a [routerLink]="['/Artist', track.artists[0]?.id]">{{ track.artists[0]?.name }}</a>
-        </div>
-      </div>
-    </div>
-  </td>
-</ng-container>
+      </td>
+    </ng-container>
 
-<!-- Álbum -->
-<ng-container matColumnDef="album">
-  <th mat-header-cell *matHeaderCellDef>Álbum</th>
-  <td mat-cell class="mat-cell album-cell" *matCellDef="let track">
-    <a [routerLink]="['/Album', track.album.id]">{{ track.album.name }}</a>
-  </td>
-</ng-container>
+    <!-- Álbum -->
+    <ng-container matColumnDef="album">
+      <th mat-header-cell *matHeaderCellDef>Álbum</th>
+      <td mat-cell class="mat-cell album-cell" *matCellDef="let track">
+        <a [routerLink]="['/Album', track.album.id]">{{ track.album.name }}</a>
+      </td>
+    </ng-container>
 
     <!-- Fecha de Lanzamiento -->
     <ng-container matColumnDef="release">
@@ -53,12 +53,20 @@
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="toggleFavorito(i, track.id)">
-              <mat-icon color="primary">
-                {{ favoritos[i] ? 'favorite' : 'favorite_border' }}
-              </mat-icon>
-              <span>{{ favoritos[i] ? 'Quitar de favoritos' : 'Agregar a favoritos' }}</span>
-            </button>
+          <button mat-menu-item (click)="toggleFavorito(i, track.id)">
+            <mat-icon color="primary">
+              {{ favoritos[i] ? 'favorite' : 'favorite_border' }}
+            </mat-icon>
+            <span>{{ favoritos[i] ? 'Quitar de favoritos' : 'Agregar a favoritos' }}</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon color="primary">album</mat-icon>
+            <span [routerLink]="['/Album', track.track.album.id]">Ir al álbum</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon color="primary">person</mat-icon>
+            <span [routerLink]="['/Artist',track.track.artists[0].id]">Ir al artista</span>
+          </button>
         </mat-menu>
       </td>
     </ng-container>

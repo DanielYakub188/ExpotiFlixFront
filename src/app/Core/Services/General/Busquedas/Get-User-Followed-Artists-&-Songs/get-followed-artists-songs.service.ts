@@ -17,9 +17,8 @@ export class GetFollowedArtistsSongsService {
       Authorization: `Bearer ${this.token}`,
     });
 
-    const url = "https://api.spotify.com/v1/me/following?type=artist";
-    return this._http.get<{ artists: SpotifyArtistsResponse }>(url, { headers }).pipe(
-      map(response => response.artists)) // 🔁 Accedemos a la propiedad `artists`
+    const url = "http://localhost:8080/me/followed-artists";
+    return this._http.get<SpotifyArtistsResponse>(url, { headers })
   }
   GetFollowedSongs() {
     if (!this.token) {
@@ -28,7 +27,7 @@ export class GetFollowedArtistsSongsService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`,
     });
-    const url = 'https://api.spotify.com/v1/me/tracks';
+    const url = 'http://localhost:8080/me/tracks';
     return this._http.get<TracksResponse>(url, { headers });
   }
 }

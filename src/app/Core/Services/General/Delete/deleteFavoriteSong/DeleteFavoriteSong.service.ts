@@ -15,12 +15,15 @@ export class DeleteFavoriteSongService {
   token: string | null = this.spotifyService.token;
 
   deleteFavoriteSong(trackId: string): Observable<void> {
+
+    const url=`http://localhost:8080/me/tracks?ids=${trackId}`;
+
     const headers: HttpHeaders = new HttpHeaders({
       Authorization: `Bearer ${this.token}`,
     });
 
     return this.http.delete<void>(
-      `https://api.spotify.com/v1/me/tracks?ids=${trackId}`,
+      url,
       { headers }
     );
   }

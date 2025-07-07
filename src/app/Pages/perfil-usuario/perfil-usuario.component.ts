@@ -159,7 +159,7 @@ export class PerfilUsuarioComponent {
       next: (res: TracksResponse) => {
         // Mapear correctamente los tracks desde los items
         this.resultsTusTracksFavoritos = res.items.map((item: { track: Track; }) => item.track);
-
+        
 
         // Obtener IDs de canciones
         const trackIds = this.resultsTusTracksFavoritos.map(track => track.id).filter(Boolean);

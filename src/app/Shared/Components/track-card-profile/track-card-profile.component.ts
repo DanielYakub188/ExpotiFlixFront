@@ -24,6 +24,7 @@ import { RouterLink } from '@angular/router';
 import { PlaylistTrackItem } from '../../Models/myplaylist-response';
 import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
 import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 @Component({
   selector: 'app-track-card-profile',
   standalone: true,
@@ -32,7 +33,7 @@ import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete
   styleUrl: './track-card-profile.component.scss'
 })
 export class TrackCardProfileComponent {
-  constructor(private addService: AddNewFavoriteSongService, private deleteService: DeleteFavoriteSongService) { }
+  constructor(private addService: AddNewFavoriteSongService, private deleteService: DeleteFavoriteSongService,private breakpointObserver: BreakpointObserver) { }
   @Input() canciones: Track[] = [];
   @Input() tipo: string = "";
   displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration', '...'];
@@ -41,6 +42,28 @@ export class TrackCardProfileComponent {
   @Input() favoritos: Boolean[] = [];
   //Paginador
 
+    ngOnInit(): void {
+      this.breakpointObserver.observe([
+        '(max-width: 480px)',          // Móviles pequeños
+        '(max-width: 767px)',          // Móviles grandes
+        '(max-width: 1023px)',         // Tablets
+        '(min-width: 1024px)'          // Desktop / Ultra
+      ]).subscribe((state: BreakpointState) => {
+        if (state.breakpoints['(max-width: 480px)']) {
+          // Solo título y botones
+          this.displayedColumns = ['position', 'title', '...'];
+        } else if (state.breakpoints['(max-width: 767px)']) {
+          // Ocultar álbum y fecha
+          this.displayedColumns = ['position', 'title', 'duration', '...'];
+        } else if (state.breakpoints['(max-width: 1023px)']) {
+          // Ocultar fecha
+          this.displayedColumns = ['position', 'title', 'album', 'duration', '...'];
+        } else {
+          // Desktop completo
+          this.displayedColumns = ['position', 'title', 'album', 'release', 'duration', '...'];
+        }
+      });
+    }
 
   getDuration(ms: number): string {
     const minutes = Math.floor(ms / 60000);

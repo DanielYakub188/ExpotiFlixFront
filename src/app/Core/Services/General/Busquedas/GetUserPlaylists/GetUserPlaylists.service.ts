@@ -20,7 +20,7 @@ GetMyPersonalPlaylists(): Observable<MyPlaylistsResponse> {
     Authorization: `Bearer ${this.token}`,
   });
 
-  const url = "https://api.spotify.com/v1/me/playlists";
+  const url = "http://localhost:8080/me/playlists";
   return this._http.get<MyPlaylistsResponse>(url, { headers });
 }
 
