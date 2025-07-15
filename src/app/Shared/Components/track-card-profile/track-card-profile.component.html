@@ -61,11 +61,11 @@
           </button>
           <button mat-menu-item>
             <mat-icon color="primary">album</mat-icon>
-            <span [routerLink]="['/Album', track.track.album.id]">Ir al álbum</span>
+            <span [routerLink]="['/Album',track.album.id]">Ir al álbum</span>
           </button>
           <button mat-menu-item>
             <mat-icon color="primary">person</mat-icon>
-            <span [routerLink]="['/Artist',track.track.artists[0].id]">Ir al artista</span>
+            <span [routerLink]="['/Artist',track.artists[0].id]">Ir al artista</span>
           </button>
         </mat-menu>
       </td>

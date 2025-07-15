@@ -64,15 +64,12 @@ export class UserComponent {
     });
   }
   checkSiSigoAlUsuario() {
-    this.checkService.SelectQuery<boolean[]>('me/following/contains', {
-      type: 'user',
-      ids: this.userId
-    }).subscribe({
+    this.checkService.checkIfFollowing('artist', [this.userId]).subscribe({
       next: (res: boolean[]) => {
         this.meSigue = res[0];
       },
       error: (err) => {
-        console.error('Error verificando si sigue al usuario:', err);
+        console.error('Error verificando si sigue al artista:', err);
       }
     });
   }

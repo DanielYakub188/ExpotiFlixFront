@@ -11,6 +11,7 @@ export class CheckUsersAnyService {
   constructor(private spotifyService: SpotifyService, private _http: HttpClient) { }
 
   private token = this.spotifyService.token;
+
   tipos = ['albums', 'artists', 'playlists']
 
 
@@ -25,12 +26,24 @@ export class CheckUsersAnyService {
 
     return this._http.get<T>(url, { headers });
   }
-  checkFavoritas(ids: string[]): Observable<boolean[]> {
+  
+  // Verificar si sigue a artista o usuario
+  checkIfFollowing(type: 'artist' | 'user', ids: string[]): Observable<boolean[]> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    const url = `http://localhost:8080/me/following?type=${type}&ids=${ids.join(',')}`;
+    return this._http.get<boolean[]>(url, { headers });
+  }
+
+  checkFavoritas(ids: string[]): Observable<boolean[]>{
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
 
-      const url = `http://localhost:8080/me/tracks/contains?ids=${ids.join(',')}`;
+    const url = `http://localhost:8080/me/tracks/contains?ids=${ids.join(',')}`;
     return this._http.get<boolean[]>(url, { headers });
   }
+
 }

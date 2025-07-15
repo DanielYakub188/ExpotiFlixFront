@@ -17,7 +17,7 @@ export class AddNewFavoriteSongService {
     });
 
     return this.http.put<void>(
-      `https://api.spotify.com/v1/me/tracks?ids=${trackId}`,
+      `http://localhost:8080/me/tracks?ids=${trackId}`,
       null,
       { headers }
     );

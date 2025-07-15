@@ -17,7 +17,7 @@ import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFoll
   styleUrl: './playlist.component.scss'
 })
 export class PlaylistComponent {
-  constructor(private followService: FollowServiceService, private unfollowService: UnfollowServiceService,private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
+  constructor(private followService: FollowServiceService, private unfollowService: UnfollowServiceService, private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
 
   playlistId: string = ' ';
   resultadoPlaylist: Playlist | null = null;
@@ -36,7 +36,7 @@ export class PlaylistComponent {
     })
   }
   viewSelectedPlaylist() {
-    this.SelectQueryService.SelectQuery<Playlist>('playlists', this.playlistId)?.subscribe({
+    this.SelectQueryService.getPlaylistInfo(this.playlistId).subscribe({
       next: (res: Playlist) => {
         this.resultadoPlaylist = res;
         this.resultadoPlaylistTracks = res.tracks.items;
@@ -60,18 +60,17 @@ export class PlaylistComponent {
     });
   }
   checkSiSigoLaPlaylist() {
-    this.checkfollowService.SelectQuery<boolean[]>(
-      `playlists/${this.playlistId}/followers/contains`,
-    ).subscribe({
-      next: (res: boolean[]) => {
-        this.meSigue = res[0]; // true si sigue la playlist
+    this.SelectQueryService.checkIfIfollowPlaylist(this.playlistId).subscribe({
+      next: (res: boolean) => {
+        this.meSigue = res; // true si sigue la playlist
       },
       error: (err) => {
         console.error('Error verificando si sigue la playlist:', err);
       }
     });
   }
-   followUnfollow() {
+
+  followUnfollow() {
     const ids = [this.playlistId];
 
     if (this.meSigue) {

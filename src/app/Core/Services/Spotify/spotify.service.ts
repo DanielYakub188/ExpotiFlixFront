@@ -16,7 +16,9 @@ import { TracksResponse } from '../../../Shared/Models/track-response';
   providedIn: 'root'
 })
 export class SpotifyService {
-
+  
+  private readonly API_URL = 'http://localhost:8080/browse/search';
+  
   //0. Datos y Credeciales, Obtener en DashBoard de Spotify Developers
   clientId: string = '76015d073195471d9659c8692e581274';
   url: string = 'https://accounts.spotify.com/api/token'
@@ -48,19 +50,21 @@ export class SpotifyService {
     this.token = token;
     localStorage.setItem('Auth_Token', (token))
   }
-  //Buscar cualquier cosa
   getQuery(query: string, type: string, limit: number): Observable<any> {
-
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
+
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`
     });
 
-    const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=${type}&limit=${limit}`;
+    const params = {
+      q: query,
+      type: type
+    };
 
-    return this._http.get(url, { headers });
+    return this._http.get(this.API_URL, { headers, params });
   }
   //Auto busqueda
   getQueryMe(): Observable<any> {
@@ -92,8 +96,7 @@ export class SpotifyService {
     return this._http.get<Track[]>('/api/favorites').pipe(map((tracks) => tracks.map((track) => track.id))
     );
   }
-  getNewReleases(): Observable<AlbumResponse> 
-  {
+  getNewReleases(): Observable<AlbumResponse> {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
     }
@@ -104,7 +107,7 @@ export class SpotifyService {
     //https://api.spotify.com/v1/browse/new-releases?limit=10
     return this._http.get<AlbumResponse>('http://localhost:8080/browse/new-releases', { headers });
   }
-  
+
   CheckToken() {
     if (!this.token) {
       throw new Error('Token de autenticación no encontrado en localStorage.');
