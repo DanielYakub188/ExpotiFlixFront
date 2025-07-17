@@ -15,7 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // Imports Web
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { SpotifyService } from '../../Core/Services/Spotify/spotify.service';
 
 // Imports Componentes
@@ -56,10 +56,11 @@ import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Chec
 export class SearchComponent implements OnInit {
   constructor(
     private spotifyService: SpotifyService,
-    private checkfollowService: CheckUsersAnyService
+    private checkfollowService: CheckUsersAnyService,
+    private http: HttpClient
   ) { }
 
-  
+
   private searchSubject = new Subject<string>();
   ngOnInit(): void {
     this.searchSubject.pipe(
@@ -102,7 +103,15 @@ export class SearchComponent implements OnInit {
 
   buscar() {
     this.isLoading = true;
-
+    this.http.post('http://localhost:8080/api/busquedas', null, {
+      params: {
+        query: this.searchText,
+        tipo: this.OpcionElegida
+      }
+    }).subscribe({
+      next: () => console.log('Búsqueda registrada'),
+      error: err => console.error('Error al registrar búsqueda', err)
+    });
     if (this.searchText === '') {
       this.isLoading = false;
       return;
@@ -187,8 +196,8 @@ export class SearchComponent implements OnInit {
     this.resultadosArtists = [];
     this.resultadosPlaylist = [];
   }
-  
+
   onSearchTextChanged(text: string): void {
-  this.searchSubject.next(text);
-}
+    this.searchSubject.next(text);
+  }
 }

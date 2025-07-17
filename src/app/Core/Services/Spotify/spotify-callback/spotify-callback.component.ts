@@ -3,7 +3,7 @@
 //2. Token : spotify.service.ts
 //3. Recoger Observable: spotify-callback.component.ts
 
-import { Component,OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 //Imports especificos de router y el servicio de acceso a token (spotify.service.ts)
 import { Router } from '@angular/router';
@@ -17,9 +17,8 @@ import { SpotifyService } from '../spotify.service';
   styleUrl: './spotify-callback.component.scss'
 })
 export class SpotifyCallbackComponent {
-  constructor(private accessTokenService: SpotifyService, private _router: Router){}
-  ngOnInit()
-  {
+  constructor(private accessTokenService: SpotifyService, private _router: Router) { }
+  ngOnInit() {
     //Autorización del estado
     const previousState = localStorage.getItem('auth-state');
     const previousCodeVerifier = localStorage.getItem('code-verifier');
@@ -31,37 +30,41 @@ export class SpotifyCallbackComponent {
 
     //Condicion 1
     if
-    (
+      (
       returnedState &&
       returnedCode &&
       previousState &&
       previousCodeVerifier
-    )
-    { //Condicion 2
-      if(returnedState != previousState)
-        {
-          //If state mismatch, dejas de intentar autenticar
-          this._router.navigate(['']);
-        }
+    ) { //Condicion 2
+      if (returnedState != previousState) {
+        //If state mismatch, dejas de intentar autenticar
+        this._router.navigate(['']);
+      }
       else {
-        this.accessTokenService.getData(returnedCode,previousCodeVerifier)
-        .subscribe({
-          next: result=>{
-            console.log(result)
-            this.accessTokenService.setToken(result.access_token)
-            console.log(localStorage.getItem('Auth_Token'))
-          },//Fin Nexxt
-          complete: () =>{
-
-            console.log('Hecho, token recibido')
-            this._router.navigate(['']);  //Al completar redirecciona a home
-          }//Fin Complete
-        })//Fin Subscribe
+        this.accessTokenService.getData(returnedCode, previousCodeVerifier)
+          .subscribe({
+            next: result => {
+              console.log(result)
+              this.accessTokenService.setToken(result.access_token)
+              console.log(localStorage.getItem('Auth_Token'))
+            },//Fin Nexxt
+            complete: () => {
+              // Enviar token al backend
+              this.accessTokenService.registrarInicioSesion()
+                .subscribe({
+                  next: () => console.log('Inicio de sesión registrado en backend'),
+                  error: (err) => console.error('Error al registrar inicio de sesión:', err)
+                });
+              console.log('Hecho, token recibido')
+              this._router.navigate(['']);  //Al completar redirecciona a home
+            }//Fin Complete
+          })//Fin Subscribe
       }
     }
-    else{
+    else {
       //Si falla la primera condicion, entonces redirecciona a home.
       this._router.navigate(['']);
     }
   }
+
 }

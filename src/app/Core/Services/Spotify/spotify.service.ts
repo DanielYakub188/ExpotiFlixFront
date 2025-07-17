@@ -18,7 +18,7 @@ import { TracksResponse } from '../../../Shared/Models/track-response';
 export class SpotifyService {
   
   private readonly API_URL = 'http://localhost:8080/browse/search';
-  
+
   //0. Datos y Credeciales, Obtener en DashBoard de Spotify Developers
   clientId: string = '76015d073195471d9659c8692e581274';
   url: string = 'https://accounts.spotify.com/api/token'
@@ -117,7 +117,17 @@ export class SpotifyService {
       return true;
     }
   }
+  registrarInicioSesion(): Observable<any> {
+  if (!this.token) {
+    throw new Error('Token no encontrado');
+  }
 
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${this.token}`
+  });
+
+  return this._http.post('http://localhost:8080/api/sesiones', null, { headers });
+}
 
   // 🚀 NUEVO: Getter para saber si estamos logueados
   isLoggedIn(): boolean {
