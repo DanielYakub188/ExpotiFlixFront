@@ -6,12 +6,12 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-album-card',
   standalone: true,
-  imports: [MatCardModule,CommonModule,RouterLink],
+  imports: [MatCardModule, CommonModule, RouterLink],
   templateUrl: './album-card.component.html',
   styleUrl: './album-card.component.scss'
 })
 export class AlbumCardComponent {
 
-  @Input() albums: Album [] = []
-  @Input() tipo : string = "";
+  @Input() albums: Album[] = []
+  @Input() type: string = "";
 }

@@ -28,15 +28,15 @@ import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFoll
   styleUrl: './artist.component.scss'
 })
 export class ArtistComponent {
-  constructor(private unfollowService: UnfollowServiceService, private followService: FollowServiceService, private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private CheckService: CheckUsersAnyService) { }
+  constructor(private unfollowService: UnfollowServiceService, private followService: FollowServiceService, private route: ActivatedRoute, private selectQueryService: GetSelectAlbumArtistTrackService, private checkService: CheckUsersAnyService) { }
 
   artistId: string = '';
-  resultadoArtist: Artist | null = null;
-  loSigo: boolean = true;
-  resultadoTopArtistTracks: Track[] = [];
-  resultadoAlbumsArtista: Album[] = [];
-  resultadoArtistasRelacionados: Artist[] = [];
-  tracksTopFavoritos: boolean[] = []; // ✅ Nueva propiedad
+  resultArtist: Artist | null = null;
+  isFollowed: boolean = true;
+  resultsTopArtistTracks: Track[] = [];
+  resultsArtistAlbums: Album[] = [];
+  resultsRelatedArtists: Artist[] = [];
+  topFavoriteTracks: boolean[] = []; // ✅ Nueva propiedad
 
   ngOnInit() {
     this.recogerId();
@@ -53,9 +53,9 @@ export class ArtistComponent {
   }
 
   viewSelectedArtist() {
-    this.SelectQueryService.getArtistInfo(this.artistId).subscribe({
+    this.selectQueryService.getArtistInfo(this.artistId).subscribe({
       next: (res: Artist) => {
-        this.resultadoArtist = res;
+        this.resultArtist = res;
       },
       error: (err) => {
         console.error('Error al obtener el artista:', err);
@@ -64,9 +64,9 @@ export class ArtistComponent {
   }
 
   checkSiSigoalArtista() {
-    this.CheckService.checkIfFollowing('artist', [this.artistId]).subscribe({
+    this.checkService.checkIfFollowing('artist', [this.artistId]).subscribe({
       next: (res: boolean[]) => {
-        this.loSigo = res[0];
+        this.isFollowed = res[0];
       },
       error: (err) => {
         console.error('Error verificando si sigue al artista:', err);
@@ -75,21 +75,20 @@ export class ArtistComponent {
   }
 
   getTopTracks() {
-  this.SelectQueryService.getArtistTopTracks(this.artistId).subscribe({
+  this.selectQueryService.getArtistTopTracks(this.artistId).subscribe({
     next: (res) => {
-      this.resultadoTopArtistTracks = res.tracks.slice(0, 5);
+      this.resultsTopArtistTracks = res.tracks.slice(0, 5);
 
       // Obtener IDs de canciones
-      const trackIds = this.resultadoTopArtistTracks.map(track => track.id).filter(Boolean);
+      const trackIds = this.resultsTopArtistTracks.map(track => track.id).filter(Boolean);
 
       // Crear la query string correcta
       const idsParam = trackIds.slice(0, 50).join(',');
 
       // Verificar cuáles están en favoritos
-      this.CheckService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
+      this.checkService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
         next: (res: boolean[]) => {
-          this.tracksTopFavoritos = res;
-          console.log(res);
+          this.topFavoriteTracks = res;
         },
         error: err => {
           console.error('Error al comprobar favoritos', err);
@@ -103,9 +102,9 @@ export class ArtistComponent {
 }
   getArtistAlbums() {
 
-    this.SelectQueryService.getArtistAlbums(this.artistId).subscribe({
+    this.selectQueryService.getArtistAlbums(this.artistId).subscribe({
       next: (res: AlbumResponse) => {
-        this.resultadoAlbumsArtista = res.items;
+        this.resultsArtistAlbums = res.items;
       },
       error: (err) => {
         console.error('Error al obtener los álbumes del artista:', err);
@@ -114,11 +113,11 @@ export class ArtistComponent {
   }
   followUnfollow() {
     const ids = [this.artistId];
-    if (this.loSigo) {
+    if (this.isFollowed) {
       // Unfollow
       this.unfollowService.unfollow('artist', ids).subscribe({
         next: () => {
-          this.loSigo = false;
+          this.isFollowed = false;
         },
         error: (err) => {
           console.error('Error al dejar de seguir el artista', err);
@@ -128,7 +127,7 @@ export class ArtistComponent {
       // Follow
       this.followService.follow('artist', ids).subscribe({
         next: () => {
-          this.loSigo = true;
+          this.isFollowed = true;
         },
         error: (err) => {
           console.error('Error al seguir el artista', err);

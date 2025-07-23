@@ -38,35 +38,33 @@ import { Router } from '@angular/router';
   styleUrl: './perfil-usuario.component.scss'
 })
 export class PerfilUsuarioComponent {
-  constructor(private SpotifyService: SpotifyService, private checkfollowService: CheckUsersAnyService, private FollowedQueryService: GetFollowedArtistsSongsService, private PlaylistQueryService: GetUserPlaylistsService, private AuxiliarQueryService: GetTopUserFavoritesService, private router:Router) { }
+  constructor(private spotifyService: SpotifyService, private checkfollowService: CheckUsersAnyService, private followedQueryService: GetFollowedArtistsSongsService, private playlistQueryService: GetUserPlaylistsService, private auxiliarQueryService: GetTopUserFavoritesService, private router:Router) { }
 
   results: Usuario | null = null;
-  resultsMasEscuchadosArtists: Artist[] = [];
-  resultsArtistasSeguidos: Artist[] = []
-  resultsTusTracksMasEscuchados: Track[] = [];
-  resultsTusTracksFavoritos: any[] = [];
-  resultsTusPlaylists: Playlist[] = [];
+  resultsTopArtists: Artist[] = [];
+  resultsFollowedArtists: Artist[] = []
+  resultsTopTracks: Track[] = [];
+  resultsFavTracks: any[] = [];
+  resultsOwnedPlaylists: Playlist[] = [];
 
-  tracksFavoritos: boolean[] = [];
-  tracksTopFavoritos: boolean[] = [];
+  favoriteTracks: boolean[] = [];
+  topFavoriteTracks: boolean[] = [];
 
   profileImageUrl: string = '';
 
   ngOnInit() {
     this.getMyUserData();
-    this.viewTusMasEscuchados();
+    this.viewTopTracks();
   }
 
   logOut() {
-    this.SpotifyService.logout();
+    this.spotifyService.logout();
     this.router.navigate(['/Login']);  // Redirigir a la página de Login
   }
   onTabChange(event: MatTabChangeEvent): void {
-    console.log('Tab seleccionado:', event.index);
-
     switch (event.index) {
       case 0:
-        this.viewTusMasEscuchados();
+        this.viewTopTracks();
         break;
       case 1:
         this.viewFollowedArtists();
@@ -82,42 +80,38 @@ export class PerfilUsuarioComponent {
 
   getMyUserData() {
     //Recoger mi Perfil
-    this.SpotifyService.getQueryMe()
+    this.spotifyService.getQueryMe()
       .subscribe({
         next: (res: any) => {
           this.results = res;
           this.profileImageUrl = res.images?.[0]?.url //Direccion de la imagen
-          // console.log(this.results)
         },
         error: (err) => {
-          console.log('error al solicitar', err)
+          console.error('error al solicitar', err)
         }
       })
   }
-  viewTusMasEscuchados() {
-    this.AuxiliarQueryService.getTopUserFavoritesArtists()
+  viewTopTracks() {
+    this.auxiliarQueryService.getTopUserFavoritesArtists()
       .subscribe({
         next: (res: SpotifyArtistsResponse) => {
-          this.resultsMasEscuchadosArtists = res.items;
-          // console.log('result mas escuchado : ', this.resultsMasEscuchadosArtists);
+          this.resultsTopArtists = res.items;
         },
         error: (err) => {
-          console.log('error al solicitar', err);
+          console.error('error al solicitar', err);
         }
       });
-    this.AuxiliarQueryService.getTopUserFavoriteTracks()
+    this.auxiliarQueryService.getTopUserFavoriteTracks()
       .subscribe({
         next: (res: TracksResponse) => {
-          this.resultsTusTracksMasEscuchados = res.items;
-          // console.log('Tracks más escuchados:', this.resultsTusTracksMasEscuchados);
+          this.resultsTopTracks = res.items;
           // Obtener IDs de canciones del resultado
-          const trackIds = this.resultsTusTracksMasEscuchados.map(item => item.id).filter(Boolean);
+          const trackIds = this.resultsTopTracks.map(item => item.id).filter(Boolean);
 
           // Verificar cuáles están en favoritos
           this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
             next: (res: boolean[]) => {
-              this.tracksTopFavoritos = res;
-              console.log('Favoritos:', res);
+              this.topFavoriteTracks = res;
             },
             error: err => {
               console.error('Error al comprobar favoritos', err);
@@ -130,45 +124,42 @@ export class PerfilUsuarioComponent {
 
 
   viewFollowedArtists() {
-    this.FollowedQueryService.GetFollowedArtists().pipe(
+    this.followedQueryService.GetFollowedArtists().pipe(
       tap((res: SpotifyArtistsResponse) => {
-        this.resultsArtistasSeguidos = res.items;
-        console.log(res)
+        this.resultsFollowedArtists = res.items;
       })
     ).subscribe({
       error: (err: any) => {
-        console.log('error al solicitar artistas seguidos', err);
+        console.error('error al solicitar artistas seguidos', err);
       }
     });
   }
 
   viewOwnedPlaylists() {
 
-    this.PlaylistQueryService.GetMyPersonalPlaylists()?.subscribe({
+    this.playlistQueryService.GetMyPersonalPlaylists()?.subscribe({
       next: (res: MyPlaylistsResponse) => {
-        this.resultsTusPlaylists = res.items;
+        this.resultsOwnedPlaylists = res.items;
       },
       error: (err) => {
-        console.log('error al recoger playlists personales', err)
+        console.error('error al recoger playlists personales', err)
       }
     })
     // lógica futura https://api.spotify.com/v1/me/playlists 
   }
   viewFavoriteSongs() {
-    this.FollowedQueryService.GetFollowedSongs()?.subscribe({
+    this.followedQueryService.GetFollowedSongs()?.subscribe({
       next: (res: TracksResponse) => {
         // Mapear correctamente los tracks desde los items
-        this.resultsTusTracksFavoritos = res.items.map((item: { track: Track; }) => item.track);
+        this.resultsFavTracks = res.items.map((item: { track: Track; }) => item.track);
         
-
         // Obtener IDs de canciones
-        const trackIds = this.resultsTusTracksFavoritos.map(track => track.id).filter(Boolean);
+        const trackIds = this.resultsFavTracks.map(track => track.id).filter(Boolean);
 
         // Verificar cuáles están en favoritos
         this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
           next: (res: boolean[]) => {
-            this.tracksFavoritos = res;
-            console.log(res)
+            this.favoriteTracks = res;
           },
           error: err => {
             console.error('Error al comprobar favoritos', err);
@@ -176,7 +167,7 @@ export class PerfilUsuarioComponent {
         });
       },
       error: (err: any) => {
-        console.log('Error al solicitar canciones favoritas', err);
+        console.error('Error al solicitar canciones favoritas', err);
       }
     });
   }

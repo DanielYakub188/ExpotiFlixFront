@@ -1,5 +1,5 @@
 <div class="home-container" >
- <mat-card class="artist-card" *ngIf="resultadoArtist?.images?.length" [ngStyle]="{'background-image': 'url(' + resultadoArtist?.images?.at(0)?.url}">
+ <mat-card class="artist-card" *ngIf="resultArtist?.images?.length" [ngStyle]="{'background-image': 'url(' + resultArtist?.images?.at(0)?.url}">
   <div class="overlay"></div>
 
   <div class="artist-content">
@@ -8,18 +8,18 @@
       Artista verificado
     </span>
 
-    <h1 class="artist-name">{{resultadoArtist?.name}}</h1>
-    <p class="monthly-listeners">{{resultadoArtist?.followers?.total | compactnumber}} Seguidores</p>
+    <h1 class="artist-name">{{resultArtist?.name}}</h1>
+    <p class="monthly-listeners">{{resultArtist?.followers?.total | compactnumber}} Seguidores</p>
 
     <div class="artist-buttons">
       <button mat-button mat-raised-button color="accent" class="play-button">▶</button>
-      <button mat-button mat-raised-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ loSigo ? 'Siguiendo' : 'Seguir' }}</button>
+      <button mat-button mat-raised-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ isFollowed ? 'Siguiendo' : 'Seguir' }}</button>
       <button mat-button mat-icon-button color="accent" class="more-button">
         <mat-icon>more_vert</mat-icon>
       </button>
     </div>
   </div>
 </mat-card>
-<app-track-card [tipo]="'Populares :'" [canciones]="resultadoTopArtistTracks" [favoritos]="tracksTopFavoritos"></app-track-card>
-<app-album-card [tipo]="'Discografía'" [albums]="resultadoAlbumsArtista"></app-album-card>
+<app-track-card [type]="'Populares :'" [tracks]="resultsTopArtistTracks" [favoritos]="topFavoriteTracks"></app-track-card>
+<app-album-card [type]="'Discografía'" [albums]="resultsArtistAlbums"></app-album-card>
 </div>

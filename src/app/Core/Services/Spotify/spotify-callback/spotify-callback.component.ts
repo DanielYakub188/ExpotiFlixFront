@@ -38,33 +38,28 @@ export class SpotifyCallbackComponent {
     ) { //Condicion 2
       if (returnedState != previousState) {
         //If state mismatch, dejas de intentar autenticar
-        this._router.navigate(['']);
+        this._router.navigate(['Home']);
       }
       else {
         this.accessTokenService.getData(returnedCode, previousCodeVerifier)
           .subscribe({
             next: result => {
-              console.log(result)
               this.accessTokenService.setToken(result.access_token)
-              console.log(localStorage.getItem('Auth_Token'))
+              console.log(localStorage.getItem('Auth_Token')) //Removible para Demos
             },//Fin Nexxt
             complete: () => {
               // Enviar token al backend
               this.accessTokenService.registrarInicioSesion()
                 .subscribe({
-                  next: () => console.log('Inicio de sesión registrado en backend'),
+                  next: () => {},
                   error: (err) => console.error('Error al registrar inicio de sesión:', err)
                 });
-              console.log('Hecho, token recibido')
-              this._router.navigate(['']);  //Al completar redirecciona a home
+              this._router.navigate(['Home']);  //Al completar redirecciona a home
             }//Fin Complete
           })//Fin Subscribe
       }
     }
-    else {
-      //Si falla la primera condicion, entonces redirecciona a home.
-      this._router.navigate(['']);
-    }
+
   }
 
 }

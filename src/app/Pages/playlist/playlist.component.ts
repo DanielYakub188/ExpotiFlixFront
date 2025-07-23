@@ -78,7 +78,6 @@ export class PlaylistComponent {
       this.unfollowService.unfollow('playlists', ids).subscribe({
         next: () => {
           this.meSigue = false;
-          console.log('Unfollowed');
         },
         error: (err) => {
           console.error('Error al dejar de seguir el artista', err);
@@ -89,7 +88,6 @@ export class PlaylistComponent {
       this.followService.follow('playlists', ids).subscribe({
         next: () => {
           this.meSigue = true;
-          console.log('followed')
         },
         error: (err) => {
           console.error('Error al seguir el artista', err);

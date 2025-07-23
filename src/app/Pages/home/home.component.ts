@@ -20,22 +20,19 @@ import { TrackCardPlaylistComponent } from "../../Shared/Components/track-card-p
 })
 export class HomeComponent implements AfterViewInit {
 
+  constructor(private spotifyService: SpotifyService, private selectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
+  resultsTopTracks: [] = [];
+  resultsNewAlbums: [] = [];
+  
   //Objetos principales, el usuario autentificado y el auth object
   authObject: string | null = null
   userAuthenticated: boolean = false;
 
   playlistId: string = '';
-  resultadoPlaylist: any | null = null;
-  resultadoPlaylistTracks: PlaylistTrackItem[] = [];
+  resultsPlaylist: any | null = null;
+  resultsPlaylistTracks: PlaylistTrackItem[] = [];
 
-
-  tipoalbum = "Nuevos Lanzamientos :";
-  tipoTrack = "Las mas escuchadas : ";
-  tracksTopFavoritos: boolean[] = [];
-
-  constructor(private spotifyService: SpotifyService, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
-  resultsTopTracks: [] = [];
-  resultsNewAlbums: [] = [];
+  topTracks: boolean[] = [];
 
   isLoading: boolean = false;
 
@@ -47,11 +44,10 @@ export class HomeComponent implements AfterViewInit {
     this.spotifyService.getNewReleases().subscribe({
       next: (res: any) => {
         this.resultsNewAlbums = res.items
-
         this.isLoading = false;
       },
       error: (err) => {
-        console.log('error al solicitar new releases', err)
+        console.error('error al solicitar new releases', err)
         this.isLoading = false;
       }
     })
@@ -59,19 +55,18 @@ export class HomeComponent implements AfterViewInit {
   }
 
   viewSelectedPlaylist() {
-    this.SelectQueryService.SelectQuery<Playlist>('playlists', '3cEYpjA9oz9GiPac4AsH4n')?.subscribe({
+    this.selectQueryService.selectQuery<Playlist>('playlists', '3cEYpjA9oz9GiPac4AsH4n')?.subscribe({
       next: (res: Playlist) => {
-        this.resultadoPlaylist = res;
-        this.resultadoPlaylistTracks = res.tracks.items;
+        this.resultsPlaylist = res;
+        this.resultsPlaylistTracks = res.tracks.items;
 
         // Obtener IDs de canciones
-        const trackIds = this.resultadoPlaylistTracks.map(item => item.track.id).filter(Boolean);
+        const trackIds = this.resultsPlaylistTracks.map(item => item.track.id).filter(Boolean);
 
         // Verificar cuáles están en favoritos
         this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
           next: (res: boolean[]) => {
-            this.tracksTopFavoritos = res;
-            console.log(res)
+            this.topTracks = res;
           },
           error: err => {
             console.error('Error al comprobar favoritos', err);

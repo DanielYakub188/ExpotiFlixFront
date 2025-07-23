@@ -53,7 +53,7 @@ export class UserComponent {
     })
   }
   viewSelectedUser() {
-    this.SelectQueryService.SelectQuery<Usuario>('users', this.userId)?.subscribe({
+    this.SelectQueryService.selectQuery<Usuario>('users', this.userId)?.subscribe({
       next: (res: Usuario) => {
         this.resultadoUsuario = res;
         this.type=res.type;

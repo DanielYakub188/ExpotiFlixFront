@@ -72,7 +72,7 @@ export class GetSelectAlbumArtistTrackService {
     const url = `http://localhost:8080/playlist/${playlistId}/followers/contains`;
     return this._http.get<boolean>(url,{headers});
   }
-  SelectQuery<T>(type: string, id: string): Observable<T> {
+  selectQuery<T>(type: string, id: string): Observable<T> {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${this.token}`,
     });

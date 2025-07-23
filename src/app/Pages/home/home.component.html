@@ -6,8 +6,8 @@
       <mat-card-content>
         <br>
         <!------>
-         <app-album-card *ngIf="resultsNewAlbums" [tipo]="tipoalbum" [albums]="resultsNewAlbums"></app-album-card>
-         <app-track-card-playlist *ngIf="resultsTopTracks" [tipo]="'Nuevos Lanzamientos'" [canciones]="resultadoPlaylistTracks" [favoritos]="tracksTopFavoritos"></app-track-card-playlist>
+         <app-album-card *ngIf="resultsNewAlbums" [type]="'Nuevos Lanzamientos : '" [albums]="resultsNewAlbums"></app-album-card>
+         <app-track-card-playlist *ngIf="resultsTopTracks" [tipo]="'Nuevos Lanzamientos'" [canciones]="resultsPlaylistTracks" [favoritos]="topTracks"></app-track-card-playlist>
         <!------>
       </mat-card-content>
     </mat-card>

@@ -30,8 +30,8 @@ import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut
 })
 export class TrackCardComponent {
   constructor (private deleteService:DeleteFavoriteSongService, private addService:AddNewFavoriteSongService,private breakpointObserver: BreakpointObserver){}
-  @Input() canciones: Track[] = [];
-  @Input() tipo : string = "";
+  @Input() tracks: Track[] = [];
+  @Input() type : string = "";
   displayedColumns: string[] = ['position', 'title', 'album', 'release', 'duration','...'];
   
   @Input() favoritos: Boolean[] = [];

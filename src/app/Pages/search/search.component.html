@@ -40,9 +40,9 @@
 
             <!-- RESULTADOS -->
             <app-album-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Albums'"
-                [tipo]="OpcionElegida" [albums]="results"></app-album-card>
+                [type]="OpcionElegida" [albums]="results"></app-album-card>
             <app-track-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Tracks'"
-                [tipo]="OpcionElegida" [favoritos]="tracksFavoritos" [canciones]="results"></app-track-card>
+                [type]="OpcionElegida" [favoritos]="tracksFavoritos" [tracks]="results"></app-track-card>
             <app-artist-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Artists'"
                 [tituloTexto]="'Artistas Encontrados : '" [artistas]="results"></app-artist-card>
             <app-playlist-card-profile *ngIf="!isLoading && this.resultadosPlaylist.at(0)?.id"

@@ -66,17 +66,12 @@ export class SearchComponent implements OnInit {
     this.searchSubject.pipe(
       debounceTime(400),               // Espera 400ms después de la última tecla
       distinctUntilChanged(),          // Solo si cambia el texto
-      filter(text => text.length >= 3) // Solo si tiene al menos 2 letras
+      filter(text => text.length >= 3) // Solo si tiene al menos 3 letras
     ).subscribe(text => {
       this.buscar(); // Llama a tu función de búsqueda
     });
   }
-
-
-
-
-
-
+  
   tracksFavoritos: boolean[] = [];
 
 
@@ -109,7 +104,7 @@ export class SearchComponent implements OnInit {
         tipo: this.OpcionElegida
       }
     }).subscribe({
-      next: () => console.log('Búsqueda registrada'),
+      next: () => {},
       error: err => console.error('Error al registrar búsqueda', err)
     });
     if (this.searchText === '') {
@@ -132,7 +127,6 @@ export class SearchComponent implements OnInit {
           this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
             next: (res: boolean[]) => {
               this.tracksFavoritos = res;
-              console.log('Favoritos:', res);
             },
             error: (err) => {
               console.error('Error al comprobar favoritos', err);
@@ -140,7 +134,7 @@ export class SearchComponent implements OnInit {
           });
         },
         error: (err) => {
-          console.log('error al solicitar', err);
+          console.error('error al solicitar', err);
         }
       });
     }
@@ -154,7 +148,7 @@ export class SearchComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.log('error al solicitar', err);
+          console.error('error al solicitar', err);
         }
       });
     }
@@ -166,10 +160,9 @@ export class SearchComponent implements OnInit {
         next: (res: any) => {
           this.results = res.artists.items;
           this.isLoading = false;
-          console.log(res);
         },
         error: (err) => {
-          console.log('error al solicitar', err);
+          console.error('error al solicitar', err);
         }
       });
     }
@@ -184,7 +177,7 @@ export class SearchComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.log('error al solicitar', err);
+          console.error('error al solicitar', err);
         }
       });
     }
