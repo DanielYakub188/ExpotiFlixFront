@@ -1,36 +1,36 @@
-<div class="home-container" *ngIf="resultadoPlaylist">
+<div class="home-container" *ngIf="resultPlaylist">
   <div class="playlist-header">
     <!-- Imagen de la playlist -->
     <div class="playlist-cover">
-      <img src="{{ resultadoPlaylist?.images?.at(0)?.url }}" alt="Cover Image">
+      <img src="{{ resultPlaylist?.images?.at(0)?.url }}" alt="Cover Image">
     </div>
 
     <!-- Información de la playlist -->
     <div class="playlist-info">
       <span class="playlist-type">Playlist</span>
 
-      <h1 class="playlist-title">{{ resultadoPlaylist?.name }}</h1>
+      <h1 class="playlist-title">{{ resultPlaylist?.name }}</h1>
       
-      <span class="playlist-type">{{resultadoPlaylist.description}}</span>
+      <span class="playlist-type">{{resultPlaylist?.description}}</span>
       <div class="playlist-meta">
         <!-- Nombre del creador/artista -->
-        <ng-container *ngIf="resultadoPlaylist?.owner?.display_name">
-          <a class="owner-name" [routerLink]="['/User',resultadoPlaylist.owner.id]">{{ resultadoPlaylist?.owner?.display_name }}</a>
+        <ng-container *ngIf="resultPlaylist?.owner?.display_name">
+          <a class="owner-name" [routerLink]="['/User',resultPlaylist?.owner?.id]">{{ resultPlaylist?.owner?.display_name }}</a>
         </ng-container>
 
         <!-- Total de canciones -->
         <span class="playlist-details">
-          • {{ resultadoPlaylist?.tracks?.total }} canciones
+          • {{ resultPlaylist?.tracks?.total }} canciones
         </span>
       </div>
 
        <div class="perfil-buttons">
-                <button mat-button mat-icon-button color="accent" class="follow-button"(click)="followUnfollow()">{{ meSigue ? 'Siguiendo' : 'Seguir' }}</button>
+                <button mat-button mat-icon-button color="accent" class="follow-button"(click)="followUnfollow()">{{ followed ? 'Siguiendo' : 'Seguir' }}</button>
                 <button mat-button mat-icon-button color="accent" class="more-button">
                     <mat-icon>more_vert</mat-icon>
                 </button>
             </div>
     </div>
   </div>
-  <app-track-card-playlist [canciones]="resultadoPlaylistTracks" [favoritos]="tracksFavoritos"></app-track-card-playlist>
+  <app-track-card-playlist [canciones]="resultPlaylistTracks" [favoritos]="favoriteTracks"></app-track-card-playlist>
 </div>

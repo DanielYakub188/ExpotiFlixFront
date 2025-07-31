@@ -9,10 +9,10 @@
                 <mat-form-field class="example-full-width">
                     <mat-label>¿Qué deseas reproducir?</mat-label>
                     <input [(ngModel)]="searchText" matInput (ngModelChange)="onSearchTextChanged($event)"
-                        (keyup.enter)="buscar()" placeholder="Buscar...">
+                        (keyup.enter)="search()" placeholder="Buscar...">
                     <!--Boton Borrado-->
                     <button class="round" *ngIf="searchText" mat-icon-button matSuffix aria-label="Borrar"
-                        (click)="borrarTexto()">
+                        (click)="clearText()">
                         <mat-icon color="primary">close</mat-icon>
                     </button>
                     <!--Boton Borrado-->
@@ -22,8 +22,8 @@
                 <!--Select-->
                 <mat-form-field class="select">
                     <mat-label>Tracks, Albums... </mat-label>
-                    <mat-select [(ngModel)]="OpcionElegida" (ngModelChange)="onOpcionChange()">
-                        <mat-option *ngFor="let opcion of Opciones" [value]="opcion">{{opcion}}</mat-option>
+                    <mat-select [(ngModel)]="defaultOption" (ngModelChange)="onOpcionChange()">
+                        <mat-option *ngFor="let option of options" [value]="option">{{option}}</mat-option>
                     </mat-select>
                 </mat-form-field>
                 <!--Select-->
@@ -39,14 +39,14 @@
             </div>
 
             <!-- RESULTADOS -->
-            <app-album-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Albums'"
-                [type]="OpcionElegida" [albums]="results"></app-album-card>
-            <app-track-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Tracks'"
-                [type]="OpcionElegida" [favoritos]="tracksFavoritos" [tracks]="results"></app-track-card>
-            <app-artist-card *ngIf="!isLoading && results.length > 0 && OpcionElegida === 'Artists'"
+            <app-album-card *ngIf="!isLoading && results.length > 0 && defaultOption === 'Albums'"
+                [type]="defaultOption" [albums]="results"></app-album-card>
+            <app-track-card *ngIf="!isLoading && results.length > 0 && defaultOption === 'Tracks'"
+                [type]="defaultOption" [favoritos]="favoriteTracks" [tracks]="results"></app-track-card>
+            <app-artist-card *ngIf="!isLoading && results.length > 0 && defaultOption === 'Artists'"
                 [tituloTexto]="'Artistas Encontrados : '" [artistas]="results"></app-artist-card>
-            <app-playlist-card-profile *ngIf="!isLoading && this.resultadosPlaylist.at(0)?.id"
-                [tituloTexto]="'Playlists :'" [playlists]="this.resultadosPlaylist">
+            <app-playlist-card-profile *ngIf="!isLoading && this.resultsPlaylist.at(0)?.id"
+                [tituloTexto]="'Playlists :'" [playlists]="this.resultsPlaylist">
 
             </app-playlist-card-profile>
         </mat-card-content>

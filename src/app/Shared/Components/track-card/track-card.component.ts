@@ -19,8 +19,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 import { RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
-import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
-import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
+import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/deleteFavoriteSong.service';
+import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/addNewFavoriteSong.service';
 @Component({
   selector: 'app-track-card',
   standalone: true,

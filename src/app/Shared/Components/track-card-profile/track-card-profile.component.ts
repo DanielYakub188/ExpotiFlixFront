@@ -22,8 +22,8 @@ import { TracksResponse } from '../../Models/track-response';
 import { PipeDdMmYyyyPipe } from '../../Pipes/formato-dia-mes-año/pipe-dd-mm-yyyy.pipe';
 import { RouterLink } from '@angular/router';
 import { PlaylistTrackItem } from '../../Models/myplaylist-response';
-import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
-import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/addNewFavoriteSong.service';
+import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/deleteFavoriteSong.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 @Component({
   selector: 'app-track-card-profile',

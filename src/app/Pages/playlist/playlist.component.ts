@@ -8,7 +8,7 @@ import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Chec
 import { TrackCardPlaylistComponent } from '../../Shared/Components/track-card-playlist/track-card-playlist.component';
 import { Track } from '../../Shared/Models/tracks';
 import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
-import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/followService.service';
 @Component({
   selector: 'app-playlist',
   standalone: true,
@@ -20,17 +20,17 @@ export class PlaylistComponent {
   constructor(private followService: FollowServiceService, private unfollowService: UnfollowServiceService, private route: ActivatedRoute, private SelectQueryService: GetSelectAlbumArtistTrackService, private checkfollowService: CheckUsersAnyService) { }
 
   playlistId: string = ' ';
-  resultadoPlaylist: Playlist | null = null;
-  resultadoPlaylistTracks: PlaylistTrackItem[] = [];
-  meSigue: boolean = false;
-  tracksFavoritos: boolean[] = [];
+  resultPlaylist: Playlist | null = null;
+  resultPlaylistTracks: PlaylistTrackItem[] = [];
+  followed: boolean = false;
+  favoriteTracks: boolean[] = [];
   ngOnInit() {
-    this.recogerId();
+    this.getId();
     this.viewSelectedPlaylist();
-    this.checkSiSigoLaPlaylist();
+    this.checkIfIfollowPlaylist();
   }
 
-  recogerId() {
+  getId() {
     this.route.paramMap.subscribe(parametro => {
       this.playlistId = parametro.get('id') || '';
     })
@@ -38,16 +38,16 @@ export class PlaylistComponent {
   viewSelectedPlaylist() {
     this.SelectQueryService.getPlaylistInfo(this.playlistId).subscribe({
       next: (res: Playlist) => {
-        this.resultadoPlaylist = res;
-        this.resultadoPlaylistTracks = res.tracks.items;
+        this.resultPlaylist = res;
+        this.resultPlaylistTracks = res.tracks.items;
 
         // Obtener IDs de canciones
-        const trackIds = this.resultadoPlaylistTracks.map(item => item.track.id).filter(Boolean);
+        const trackIds = this.resultPlaylistTracks.map(item => item.track.id).filter(Boolean);
 
         // Verificar cuáles están en favoritos
         this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
           next: (res: boolean[]) => {
-            this.tracksFavoritos = res;
+            this.favoriteTracks = res;
           },
           error: err => {
             console.error('Error al comprobar favoritos', err);
@@ -59,10 +59,10 @@ export class PlaylistComponent {
       }
     });
   }
-  checkSiSigoLaPlaylist() {
+  checkIfIfollowPlaylist() {
     this.SelectQueryService.checkIfIfollowPlaylist(this.playlistId).subscribe({
       next: (res: boolean) => {
-        this.meSigue = res; // true si sigue la playlist
+        this.followed = res; // true si sigue la playlist
       },
       error: (err) => {
         console.error('Error verificando si sigue la playlist:', err);
@@ -73,11 +73,11 @@ export class PlaylistComponent {
   followUnfollow() {
     const ids = [this.playlistId];
 
-    if (this.meSigue) {
+    if (this.followed) {
       // Unfollow
       this.unfollowService.unfollow('playlists', ids).subscribe({
         next: () => {
-          this.meSigue = false;
+          this.followed = false;
         },
         error: (err) => {
           console.error('Error al dejar de seguir el artista', err);
@@ -87,7 +87,7 @@ export class PlaylistComponent {
       // Follow
       this.followService.follow('playlists', ids).subscribe({
         next: () => {
-          this.meSigue = true;
+          this.followed = true;
         },
         error: (err) => {
           console.error('Error al seguir el artista', err);

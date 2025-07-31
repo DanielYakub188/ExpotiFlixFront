@@ -11,6 +11,7 @@ import { Playlist, PlaylistTrackItem } from '../../Shared/Models/myplaylist-resp
 import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
 import { GetSelectAlbumArtistTrackService } from '../../Core/Services/General/Busquedas/Get-Select-Album-Artist-Track/Get-Select-Album-Artist-Track.service';
 import { TrackCardPlaylistComponent } from "../../Shared/Components/track-card-playlist/track-card-playlist.component";
+import { TracksResponse } from '../../Shared/Models/track-response';
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -55,7 +56,7 @@ export class HomeComponent implements AfterViewInit {
   }
 
   viewSelectedPlaylist() {
-    this.selectQueryService.selectQuery<Playlist>('playlists', '3cEYpjA9oz9GiPac4AsH4n')?.subscribe({
+    this.spotifyService.getTop50GlobalTracks().subscribe({
       next: (res: Playlist) => {
         this.resultsPlaylist = res;
         this.resultsPlaylistTracks = res.tracks.items;

@@ -6,6 +6,7 @@ import { SpotifyArtistsResponse, Artist,Image } from '../../../../../Shared/Mode
 import { Track } from '../../../../../Shared/Models/tracks';
 import { TracksResponse } from '../../../../../Shared/Models/track-response';
 import { SpotifyService } from '../../../Spotify/spotify.service';
+import { environment } from '../../../../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
@@ -17,27 +18,12 @@ constructor(private _http: HttpClient, private spotifyService:SpotifyService) { 
 
   getTopUserFavoritesArtists()
   { 
-    if (!this.token) {
-      throw new Error('Token de autenticación no encontrado en localStorage.');
-    } 
 
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this._http.get<SpotifyArtistsResponse>(`http://localhost:8080/me/top/artists`, { headers });
+    return this._http.get<SpotifyArtistsResponse>(`${environment.baseApiUrl}/me/top/artists`);
   }
   
   getTopUserFavoriteTracks()
   { 
-    if (!this.token) {
-      throw new Error('Token de autenticación no encontrado en localStorage.');
-    } 
-
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this._http.get<TracksResponse>(`http://localhost:8080/me/top/tracks`, { headers });
+    return this._http.get<TracksResponse>(`${environment.baseApiUrl}/me/top/tracks`);
   }
 }

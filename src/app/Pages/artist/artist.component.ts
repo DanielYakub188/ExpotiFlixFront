@@ -19,7 +19,7 @@ import { ArtistCardComponent } from '../../Shared/Components/artist-card/artist-
 import { Artist } from '../../Shared/Models/artists';
 import { Album, AlbumResponse, Track } from '../../Shared/Models/tracks';
 import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
-import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/followService.service';
 @Component({
   selector: 'app-artist',
   standalone: true,
@@ -46,7 +46,7 @@ export class ArtistComponent {
     this.route.paramMap.subscribe(parametro => {
       this.artistId = parametro.get('id') || '';
       this.viewSelectedArtist();
-      this.checkSiSigoalArtista();
+      this.checkIfIFollowArtist();
       this.getTopTracks();
       this.getArtistAlbums();
     });
@@ -63,7 +63,7 @@ export class ArtistComponent {
     });
   }
 
-  checkSiSigoalArtista() {
+  checkIfIFollowArtist() {
     this.checkService.checkIfFollowing('artist', [this.artistId]).subscribe({
       next: (res: boolean[]) => {
         this.isFollowed = res[0];

@@ -27,6 +27,7 @@ import { PlaylistCardProfileComponent } from '../../Shared/Components/playlist-c
 import { Album, Artist, Track } from '../../Shared/Models/tracks';
 import { SpotifyArtistResponse0, SpotifyArtistsResponse } from '../../Shared/Models/artists';
 import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Check-User\'s-Any/Check-User\'s-Any.service';
+import { TracksResponse, TracksWrapper } from '../../Shared/Models/track-response';
 
 @Component({
   selector: 'app-search',
@@ -68,26 +69,26 @@ export class SearchComponent implements OnInit {
       distinctUntilChanged(),          // Solo si cambia el texto
       filter(text => text.length >= 3) // Solo si tiene al menos 3 letras
     ).subscribe(text => {
-      this.buscar(); // Llama a tu función de búsqueda
+      this.search(); // Llama a tu función de búsqueda
     });
   }
   
-  tracksFavoritos: boolean[] = [];
+  favoriteTracks: boolean[] = [];
 
 
   // Variables
-  Opciones = ['Tracks', 'Albums', 'Artists', 'Playlists'];
+  options = ['Tracks', 'Albums', 'Artists', 'Playlists'];
   searchText = '';
-  OpcionElegida = this.Opciones[0];
+  defaultOption = this.options[0];
   isLoading: boolean = false;
   results: any[] = [];
 
-  resultadosTracks: Track[] = [];
-  resultadoAlbums: Album[] = [];
-  resultadosArtists: Artist[] = [];
-  resultadosPlaylist: Playlist[] = [];
+  resultsTracks: Track[] = [];
+  resultsAlbum: Album[] = [];
+  resultsArtists: Artist[] = [];
+  resultsPlaylist: Playlist[] = [];
 
-  borrarTexto() {
+  clearText() {
     this.searchText = '';
   }
 
@@ -96,27 +97,19 @@ export class SearchComponent implements OnInit {
     this.isLoading = false;
   }
 
-  buscar() {
+  search() {
     this.isLoading = true;
-    this.http.post('http://localhost:8080/api/busquedas', null, {
-      params: {
-        query: this.searchText,
-        tipo: this.OpcionElegida
-      }
-    }).subscribe({
-      next: () => {},
-      error: err => console.error('Error al registrar búsqueda', err)
-    });
+
     if (this.searchText === '') {
       this.isLoading = false;
       return;
     }
 
-    if (this.OpcionElegida === 'Tracks') {
-      this.vaciarResultados();
+    if (this.defaultOption === 'Tracks') {
+      this.clearResults();
       const opcion = 'track';
       this.spotifyService.getQuery(this.searchText, opcion, 8).subscribe({
-        next: (res: any) => {
+        next: (res: TracksWrapper) => {
           this.results = res.tracks.items;
           this.isLoading = false;
 
@@ -126,7 +119,7 @@ export class SearchComponent implements OnInit {
           // Verificar cuáles están en favoritos
           this.checkfollowService.checkFavoritas(trackIds.slice(0, 50)).subscribe({
             next: (res: boolean[]) => {
-              this.tracksFavoritos = res;
+              this.favoriteTracks = res;
             },
             error: (err) => {
               console.error('Error al comprobar favoritos', err);
@@ -139,10 +132,10 @@ export class SearchComponent implements OnInit {
       });
     }
 
-    if (this.OpcionElegida === 'Albums') {
-      this.vaciarResultados();
-      const opcion = 'album';
-      this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
+    if (this.defaultOption === 'Albums') {
+      this.clearResults();
+      const option = 'album';
+      this.spotifyService.getQuery(this.searchText, option, 10).subscribe({
         next: (res: any) => {
           this.results = res.albums.items.slice(0, 10);
           this.isLoading = false;
@@ -153,8 +146,8 @@ export class SearchComponent implements OnInit {
       });
     }
 
-    if (this.OpcionElegida === 'Artists') {
-      this.vaciarResultados();
+    if (this.defaultOption === 'Artists') {
+      this.clearResults();
       const opcion = 'artist';
       this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
         next: (res: any) => {
@@ -167,13 +160,13 @@ export class SearchComponent implements OnInit {
       });
     }
 
-    if (this.OpcionElegida === 'Playlists') {
+    if (this.defaultOption === 'Playlists') {
       this.results = [];
-      this.resultadosPlaylist = [];
+      this.resultsPlaylist = [];
       const opcion = 'playlist';
       this.spotifyService.getQuery(this.searchText, opcion, 10).subscribe({
         next: (res: { playlists: MyPlaylistsResponse }) => {
-          this.resultadosPlaylist = res.playlists.items;
+          this.resultsPlaylist = res.playlists.items;
           this.isLoading = false;
         },
         error: (err) => {
@@ -183,11 +176,11 @@ export class SearchComponent implements OnInit {
     }
   }
 
-  vaciarResultados() {
-    this.resultadosTracks = [];
-    this.resultadoAlbums = [];
-    this.resultadosArtists = [];
-    this.resultadosPlaylist = [];
+  clearResults() {
+    this.resultsTracks = [];
+    this.resultsAlbum = [];
+    this.resultsArtists = [];
+    this.resultsPlaylist = [];
   }
 
   onSearchTextChanged(text: string): void {

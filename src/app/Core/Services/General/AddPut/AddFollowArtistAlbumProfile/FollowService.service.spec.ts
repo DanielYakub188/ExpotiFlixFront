@@ -1,7 +1,7 @@
 /* tslint:disable:no-unused-variable */
 
 import { TestBed, async, inject } from '@angular/core/testing';
-import { FollowServiceService } from './FollowService.service';
+import { FollowServiceService } from './followService.service';
 
 describe('Service: FollowService', () => {
   beforeEach(() => {

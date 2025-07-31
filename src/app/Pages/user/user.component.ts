@@ -18,7 +18,7 @@ import { MatIconModule } from '@angular/material/icon';
 //Import interfaces
 import { MyPlaylistsResponse, Playlist } from '../../Shared/Models/myplaylist-response';
 import { Usuario } from '../../Shared/Models/usuario';
-import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/followService.service';
 import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
 @Component({
   selector: 'app-user',
@@ -31,23 +31,23 @@ export class UserComponent {
   constructor(private followService: FollowServiceService, private unfollowService: UnfollowServiceService, private route: ActivatedRoute, private checkService: CheckUsersAnyService, private SelectQueryService: GetSelectAlbumArtistTrackService, private ViewUserPlaylistService: GetUserFollowedPlaylistService) { }
 
 
-  resultadoUsuario: Usuario | null = null;
+  resultUser: Usuario | null = null;
   userId: string = ''
 
   type : string = ''
 
   totalPlaylists: number = 10; // ➜ debes obtenerlo desde Spotify
-  meSigue: boolean = true;     // Debo conseguirlo con los check
+  followed: boolean = true;     // Debo conseguirlo con los check
 
-  ResultadoPlaylist: Playlist[] = [];
+  resultPlaylist: Playlist[] = [];
 
   ngOnInit() {
-    this.recogerId();
+    this.getId();
     this.viewSelectedUser();
-    this.checkSiSigoAlUsuario();
+    this.checkIfIfollowUser();
     this.viewUserPlaylists()
   }
-  recogerId() {
+  getId() {
     this.route.paramMap.subscribe(parametro => {
       this.userId = parametro.get('id') || '';
     })
@@ -55,7 +55,7 @@ export class UserComponent {
   viewSelectedUser() {
     this.SelectQueryService.selectQuery<Usuario>('users', this.userId)?.subscribe({
       next: (res: Usuario) => {
-        this.resultadoUsuario = res;
+        this.resultUser = res;
         this.type=res.type;
       },
       error: (err) => {
@@ -63,12 +63,12 @@ export class UserComponent {
       }
     });
   }
-  checkSiSigoAlUsuario() {
+  checkIfIfollowUser() {
     this.checkService.checkIfFollowing('artist', [this.userId]).subscribe({
       next: (res: boolean[]) => {
-        this.meSigue = res[0];
+        this.followed = res[0];
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error verificando si sigue al artista:', err);
       }
     });
@@ -76,7 +76,7 @@ export class UserComponent {
   viewUserPlaylists() {
     this.ViewUserPlaylistService.GetUserFollowedPlaylist(this.userId).subscribe({
       next: (res: MyPlaylistsResponse) => {
-        this.ResultadoPlaylist = res.items;
+        this.resultPlaylist = res.items;
 
       }
     })
@@ -84,11 +84,11 @@ export class UserComponent {
   followUnfollow() {
     const ids = [this.userId];
 
-    if (this.meSigue) {
+    if (this.followed) {
       // Unfollow
       this.unfollowService.unfollow('user', ids).subscribe({
         next: () => {
-          this.meSigue = false;
+          this.followed = false;
         },
         error: (err) => {
           console.error('Error al dejar de seguir el artista', err);
@@ -98,7 +98,7 @@ export class UserComponent {
       // Follow
       this.followService.follow('user', ids).subscribe({
         next: () => {
-          this.meSigue = true;
+          this.followed = true;
         },
         error: (err) => {
           console.error('Error al seguir el artista', err);

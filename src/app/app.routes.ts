@@ -10,13 +10,14 @@ import { ArtistComponent } from './Pages/artist/artist.component';
 import { PlaylistComponent } from './Pages/playlist/playlist.component';
 import { UserComponent } from './Pages/user/user.component';
 import { authGuard } from './Core/Guards/auth.guard';
+import { authGuardLoginGuard } from './Core/Guards/auth-guard-login';
 export const routes: Routes =
     [
         { path: '', redirectTo: '/Login', pathMatch: 'full' },
         { path: 'Home', component: HomeComponent, canActivate: [authGuard]},
         { path: 'Search', component: SearchComponent, canActivate: [authGuard]},
         { path: 'Privacy', component: PrivacyComponent },
-        { path: 'Login', component: LoginComponent },
+        { path: 'Login', component: LoginComponent, canActivate: [authGuardLoginGuard]},
         { path: 'Callback', component: SpotifyCallbackComponent},
         { path: 'Profile', component: PerfilUsuarioComponent , canActivate: [authGuard]},
         { path: 'Album/:id', component: AlbumComponent, canActivate: [authGuard]}, //Ruta Album ID

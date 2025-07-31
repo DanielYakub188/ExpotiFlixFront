@@ -4,6 +4,7 @@ import { SpotifyService } from '../../../Spotify/spotify.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MyPlaylistsResponse } from '../../../../../Shared/Models/myplaylist-response';
+import { environment } from '../../../../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
@@ -14,14 +15,9 @@ export class GetUserPlaylistsService {
   private token = this.spotifyService.token
 
 GetMyPersonalPlaylists(): Observable<MyPlaylistsResponse> {
-  if (!this.token) throw new Error('Token no encontrado');
-
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${this.token}`,
-  });
-
-  const url = "http://localhost:8080/me/playlists";
-  return this._http.get<MyPlaylistsResponse>(url, { headers });
+  
+  const url = `${environment.baseApiUrl}/me/playlists`;
+  return this._http.get<MyPlaylistsResponse>(url);
 }
 
   GetUsersPlayList(user: string) { }

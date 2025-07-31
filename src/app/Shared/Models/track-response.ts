@@ -1,6 +1,7 @@
 import { Track } from "./tracks";
 export interface TracksResponse {
-  href: string;items: {
+  href: string; 
+  items: {
     added_at: string;
     track: Track | any;
   }[] | any;
@@ -9,4 +10,7 @@ export interface TracksResponse {
   offset: number;
   previous: string | null;
   total: number;
+}
+export interface TracksWrapper {
+  tracks: TracksResponse
 }

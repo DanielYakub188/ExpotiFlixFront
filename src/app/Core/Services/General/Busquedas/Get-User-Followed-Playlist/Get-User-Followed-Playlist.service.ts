@@ -15,11 +15,7 @@ export class GetUserFollowedPlaylistService {
 
   GetUserFollowedPlaylist(userId:string):Observable<MyPlaylistsResponse> {
 
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${this.token}`,
-    });
-
     const url = `https://api.spotify.com/v1/users/${userId}/playlists`;
-    return this._http.get<MyPlaylistsResponse>(url, { headers })
+    return this._http.get<MyPlaylistsResponse>(url)
   }
 }

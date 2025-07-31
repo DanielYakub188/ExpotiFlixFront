@@ -24,8 +24,8 @@ import { RouterLink } from '@angular/router';
 import { PlaylistTrackItem } from '../../Models/myplaylist-response';
 import { FechaCortaPipePipe } from '../../Pipes/fecha-corta-pipe/fecha-corta-pipe.pipe';
 import { SpotifyService } from '../../../Core/Services/Spotify/spotify.service';
-import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/AddNewFavoriteSong.service';
-import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/DeleteFavoriteSong.service';
+import { AddNewFavoriteSongService } from '../../../Core/Services/General/AddPut/addNewFavoriteSong/addNewFavoriteSong.service';
+import { DeleteFavoriteSongService } from '../../../Core/Services/General/Delete/deleteFavoriteSong/deleteFavoriteSong.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 
 @Component({

@@ -1,7 +1,7 @@
 /* tslint:disable:no-unused-variable */
 
 import { TestBed, async, inject } from '@angular/core/testing';
-import { AddNewFavoriteSongService } from './AddNewFavoriteSong.service';
+import { AddNewFavoriteSongService } from './addNewFavoriteSong.service';
 
 describe('Service: AddNewFavoriteSong', () => {
   beforeEach(() => {

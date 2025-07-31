@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { SpotifyService } from '../../../Spotify/spotify.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -16,15 +17,10 @@ export class DeleteFavoriteSongService {
 
   deleteFavoriteSong(trackId: string): Observable<void> {
 
-    const url=`http://localhost:8080/me/tracks?ids=${trackId}`;
-
-    const headers: HttpHeaders = new HttpHeaders({
-      Authorization: `Bearer ${this.token}`,
-    });
+    const url=`${environment.baseApiUrl}/me/tracks?ids=${trackId}`;
 
     return this.http.delete<void>(
-      url,
-      { headers }
+      url
     );
   }
 

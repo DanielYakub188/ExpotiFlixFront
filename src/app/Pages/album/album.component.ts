@@ -11,7 +11,7 @@ import { CheckUsersAnyService } from '../../Core/Services/General/Busquedas/Chec
 import { TrackCardAlbumComponent } from '../../Shared/Components/track-card-album/track-card-album.component';
 import { DurationPipePipe } from '../../Shared/Pipes/duration-time/durationPipe.pipe';
 import { UnfollowServiceService } from '../../Core/Services/General/Delete/UnfollowService/UnfollowService.service';
-import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/FollowService.service';
+import { FollowServiceService } from '../../Core/Services/General/AddPut/AddFollowArtistAlbumProfile/followService.service';
 
 @Component({
   selector: 'app-album',
@@ -25,7 +25,7 @@ export class AlbumComponent {
     private unfollowService: UnfollowServiceService,
     private followService: FollowServiceService,
     private route: ActivatedRoute,
-    private SelectQueryService: GetSelectAlbumArtistTrackService,
+    private selectQueryService: GetSelectAlbumArtistTrackService,
     private checkService: CheckUsersAnyService
   ) {}
 
@@ -42,7 +42,7 @@ export class AlbumComponent {
   }
 
   viewSelectedAlbum() {
-    this.SelectQueryService.getAlbumInfoBackend(this.albumId).subscribe({
+    this.selectQueryService.getAlbumInfoBackend(this.albumId).subscribe({
       next: (res: Album) => {
         this.resultadoAlbum = res;
 
@@ -71,7 +71,7 @@ export class AlbumComponent {
   }
 
   checkSiSigoalAlbum() {
-    this.SelectQueryService.checkIfUserFollowsAlbum(this.albumId).subscribe({
+    this.selectQueryService.checkIfUserFollowsAlbum(this.albumId).subscribe({
       next: (res: boolean) => {
         this.loSigo = res;
       },

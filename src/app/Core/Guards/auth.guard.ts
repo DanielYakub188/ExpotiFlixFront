@@ -10,7 +10,7 @@ export const authGuard: CanActivateFn = (route, state) => {
     {
       return router.parseUrl('/Login');   
     }
-
+  
 
   return true;
 };

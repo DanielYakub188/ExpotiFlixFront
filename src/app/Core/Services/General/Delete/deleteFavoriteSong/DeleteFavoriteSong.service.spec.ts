@@ -1,7 +1,7 @@
 /* tslint:disable:no-unused-variable */
 
 import { TestBed, async, inject } from '@angular/core/testing';
-import { DeleteFavoriteSongService } from './DeleteFavoriteSong.service';
+import { DeleteFavoriteSongService } from './deleteFavoriteSong.service';
 
 describe('Service: DeleteFavoriteSong', () => {
   beforeEach(() => {

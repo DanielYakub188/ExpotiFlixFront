@@ -1,29 +1,29 @@
-<div class="home-container" *ngIf="resultadoUsuario">
+<div class="home-container" *ngIf="resultUser">
     <div class="perfil-header">
         <!-- Imagen de perfil -->
         <div class="perfil-cover">
-            <img [src]="resultadoUsuario?.images?.[0]?.url || 'assets/defaultuser.png'" alt="Imagen de perfil" />
+            <img [src]="resultUser?.images?.[0]?.url || 'assets/defaultuser.png'" alt="Imagen de perfil" />
         </div>
 
         <!-- Información del usuario -->
         <div class="perfil-info">
             <span class="perfil-label">Perfil</span>
 
-            <h1 class="perfil-title">{{ resultadoUsuario?.display_name }}</h1>
+            <h1 class="perfil-title">{{ resultUser?.display_name }}</h1>
 
             <div class="perfil-meta">
                 <span>{{ totalPlaylists }} listas públicas</span>
-                <span>• {{ resultadoUsuario?.followers?.total }} seguidores</span>
-                <span *ngIf="meSigue">• <i> {{ meSigue ? 'Siguiendo' :'' }} </i></span> <!---Pipe con check--->
+                <span>• {{ resultUser?.followers?.total }} seguidores</span>
+                <span *ngIf="followed">• <i> {{ followed ? 'Siguiendo' :'' }} </i></span> <!---Pipe con check--->
             </div>
 
             <div class="perfil-buttons">
-                <button mat-button mat-icon-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ meSigue ? 'Siguiendo' : 'Seguir' }}</button>
+                <button mat-button mat-icon-button color="accent" class="follow-button" (click)="followUnfollow()" >{{ followed ? 'Siguiendo' : 'Seguir' }}</button>
                 <button mat-button mat-icon-button color="accent" class="more-button">
                     <mat-icon>more_vert</mat-icon>
                 </button>
             </div>
         </div>
     </div>
-    <app-playlist-card-profile [tituloTexto]="'Playlists'" [playlists]="this.ResultadoPlaylist"></app-playlist-card-profile>
+    <app-playlist-card-profile [tituloTexto]="'Playlists'" [playlists]="this.resultPlaylist"></app-playlist-card-profile>
 </div>
