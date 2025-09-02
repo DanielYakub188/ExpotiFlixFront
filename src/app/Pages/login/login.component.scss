@@ -1,45 +1,72 @@
 .form-container {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2d0a48, #400f65, #6d1e91);
+}
 
-    padding: 0px;
-    background: var(--personal-background-color);
-    min-height: 84vh;
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #2d0a48;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: fadeInUp 1s ease;
+}
+
+.login-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: gold;
+  margin-left: 10px;
+}
+
+.login-icon {
+  font-size: 2rem;
+  color: gold;
+}
+
+.login-subtitle {
+  font-size: 1rem;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  color: #ddd;
+  font-style: italic;
+}
+
+.login-btn {
+  width: 100%;
+  height: 3.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #6d1e91, #a83279);
+  color: gold !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(90deg, #a83279, #6d1e91);
+}
+
+/* Animación entrada */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
   }
-  mat-card-title
-  {
-    mat-icon
-    {
-        color: gold;
-    }
-    font-size:1rem;
-    color:white;
-    margin-bottom:10px;
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
-  mat-card {
-    width: 100%;
-    height:32vh;
-    max-width: 400px;
-    padding: 24px;
-    gap:5px;
-    background: #2d0a48;
-    color: white;
-    border-radius: 15px;
-    margin-top:10%;
-  }
-  
-  .full-width {
-    width: 100%;
-    color:gold;
-    margin-bottom: 0px;
-    height:7rem;
-  }
-  button
-  {
-    transition:1.3s;
-  }
-  button:hover
-  {
-    transform: scale(1.07);
-    background-color:#400f65;
-  }
+}

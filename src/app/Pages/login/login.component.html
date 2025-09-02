@@ -1,14 +1,21 @@
-
-<div class="form-container" > <!--Formulario Login-->
-    <mat-card>
+<div class="form-container">
+  <mat-card class="login-card">
+    <mat-card-header>
       <mat-card-title>
-        <mat-icon matSuffix color="primary">person</mat-icon>
-        Inicia Sesión en ExpotiFlix  
-        <mat-icon matSuffix color="primary">person</mat-icon>
-    </mat-card-title>
-        <!--Boton de envio-->
-        <button mat-raised-button color="primary" class="full-width" (click)="onAuthClick()" >Iniciar Sesión</button>
-       
-  
-    </mat-card>
+        <mat-icon color="accent" class="login-icon">account_circle</mat-icon>
+        <span class="login-title">Bienvenido a ExpotiFlix</span>
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="login-subtitle">Tu música, tus artistas, tu mundo 🎶</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" class="login-btn" (click)="onAuthClick()">
+        <mat-icon>login</mat-icon>
+        Iniciar Sesión
+      </button>
+    </mat-card-actions>
+  </mat-card>
 </div>
